@@ -15,6 +15,7 @@ The audit and check programs were written from the paper and the notes only. The
 | Character basis: every non-constant component is an isolated character or a triangle, with eigenvalues in {r,s}; counts of Table 1 | `C/srg768_182_20261212/audit/characters.py`, `C/*/audit/rebuild.py` | `characters.log`, `rebuild.log` |
 | Random family members are srg and pairwise non-isomorphic (59, 32, 22, 29 graphs); automorphism group orders | `C/*/audit/family.py` (nauty canonical labelings) | `C/*/audit/family.log` |
 | Clique numbers in Table 3 | `checks/cliques.py` | `checks/cliques.log` |
+| Translation classes and ranks ρ in Table 2 (site translations act on the families) | `checks/translations.py` | `checks/translations.log` |
 | A₄ labeling of the 768/182 sites; every transversal triple of sites carries one skeleton triangle | `checks/a4.py` | `checks/verify_all.log` |
 
 ## Families (Section 4, Table 2)
@@ -33,16 +34,16 @@ The audit and check programs were written from the paper and the notes only. The
 
 | claim | check | log |
 |---|---|---|
-| Top-bit rows reach only 704/190, 768/177, 768/182 (Proposition 11.1) | `sweep/stageA.py`, `stageA2.py`, `stageC.py`, `stageC2.py`, `stageL.py` | `sweep/stageL.log` (and the other stage logs) |
-| Steps 1–3 of the flat-block screen; Table 4 | `sweep/stageG.py` (Parseval), `stageH.py` (traces, multiplicity), `stageP.py` (block parity) | `stageG.log`, `stageH.log`, `stageP.log` |
+| Top-bit rows reach only 704/190, 768/177, 768/182 (Proposition 11.4) | `sweep/stageA.py`, `stageA2.py`, `stageC.py`, `stageC2.py`, `stageL.py` | `sweep/stageL.log` (and the other stage logs) |
+| Steps 1–3 of the flat-block screen; Table 4 (Section 11.3) | `sweep/stageG.py` (Parseval), `stageH.py` (traces, multiplicity), `stageP.py` (block parity) | `stageG.log`, `stageH.log`, `stageP.log` |
 | Step 4 (exact local search, sites of size ≤ 64) | `sweep/stageG2s.py`, `stageH_m56.py` | `stageG2s.log`, `stageH_m56.log` |
 | Block degrees per site type | `sweep/blocks576.py` | `sweep/blocks576.log` |
-| 960/137: type (1,0) infeasible with its plane cover (presolve on and off), type (0,3) feasible | `sweep/t960b.py` | `sweep/t960b.log` |
-| 288: eight planes of PG(4,2) pairwise meeting in a point are unique; stabilizer 168; uncovered points a line | `sweep/t288/skew.py`; independent maximum 8 by `maxplanes.py` | `skew.log`, `maxplanes.log` |
+| Proposition 11.6, 960/137: type (1,0) infeasible with its plane cover (presolve on and off), type (0,3) feasible | `sweep/t960b.py` | `sweep/t960b.log` |
+| Proposition 11.7, 288: eight planes of PG(4,2) pairwise meeting in a point are unique; stabilizer 168; uncovered points a line | `sweep/t288/skew.py`; independent maximum 8 by `maxplanes.py` | `skew.log`, `maxplanes.log` |
 | 288: 640/1408 local sets; no Fano-consistent labeling (240 classes per site; 1344 for site 1, none for site 2 without reduction) | `sweep/t288/setup288.py`, `global288.py`, `check3.py` | `setup288.log`, `global288.log`, `check3.log` |
-| Theorem 11.5: exactly five A-sets in F₂⁶ (11780 orbits of 15-subsets of PG(5,2)) | `sweep/flat24/orderly.py` | `sweep/flat24/orderly.log` |
-| Theorem 11.5: the 64 sign vectors of each 6-dimensional A-set form one translation orbit (so no A-set spans ≥ 7 dimensions) | `sweep/flat24/signs.py` | `sweep/flat24/signs.log` |
-| NL₉(24): two A-sets can meet in ≤ 2 points; single-site models UNKNOWN | `sweep/flat24/nl9site.py` | `site_a.log`, `site_b.log`, `site_a_fix.log` |
+| Theorem 11.8: exactly five flat 15-sets in F₂⁶ (11780 orbits of 15-subsets of PG(5,2)) | `sweep/flat24/orderly.py`; orbit count independently by Burnside in GAP `checks/burnside15.g` | `sweep/flat24/orderly.log`, `checks/burnside15.log` |
+| Theorem 11.8: the 64 sign vectors of each 6-dimensional flat 15-set form one translation orbit (so no flat 15-set spans ≥ 7 dimensions) | `sweep/flat24/signs.py` | `sweep/flat24/signs.log` |
+| NL₉(24): two flat 15-sets can meet in ≤ 2 points; single-site models UNKNOWN | `sweep/flat24/nl9site.py` | `site_a.log`, `site_b.log`, `site_a_fix.log` |
 
 The sweep scripts read their inputs from the JSON files written by the previous stage, so they run in the order
 A, A′, C, C2, L, G, H, G2s, H_m56, P. The canonical-form keys in `sweep/t288/skew.py` and `sweep/flat24/orderly.py`

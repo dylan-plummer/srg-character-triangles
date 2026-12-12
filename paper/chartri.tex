@@ -4,7 +4,7 @@
 \usepackage[margin=1.1in]{geometry}
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage{amssymb,amsmath,mathtools}
-\usepackage{booktabs}
+\usepackage{booktabs,array}
 \usepackage{graphicx}
 \usepackage{tikz}
 \usepackage[hidelinks]{hyperref}
@@ -28,7 +28,9 @@
 \newcommand{\Aut}{\mathrm{Aut}}
 \newcommand{\Cay}{\mathrm{Cay}}
 \newcommand{\pg}{\mathrm{pg}}
-\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+\newcommand{\NL}{\mathrm{NL}}
+\newcommand{\PG}{\mathrm{PG}}
+\newcommand{\GL}{\mathrm{GL}}
 
 \title[Strongly regular graphs from character triangles]{Strongly regular graphs from triangles of binary characters}
 \author{Dylan Plummer}
@@ -40,7 +42,7 @@
 
 \begin{abstract}
 \sloppy
-We construct strongly regular graphs with parameters $(768,182,46,42)$, $(768,177,36,42)$, $(704,190,54,50)$ and $(672,183,54,48)$, and hence with the complementary parameters. None of these eight parameter sets was previously realized. The vertex set is a union of copies (sites) of $\F_2^6$ or $\F_2^5$, with a Cayley graph inside each site and blocks between sites defined by a few affine equations $u\cdot x+v\cdot y=q$. In the basis of binary characters the adjacency matrix splits into isolated characters and \emph{character triangles}, $3\times3$ blocks with entries $\pm8$, and a triangle lemma reads off the spectrum from the diagonal and the sign product of each triangle. Signs and matchings of characters satisfy linear equations over $\F_2$, giving families of $2^{132}$ to $2^{232}$ labeled graphs. Sampled members are pairwise non-isomorphic, and no witness is vertex-transitive. No member of the $(704,190,54,50)$ family is the point graph of a partial geometry $\pg(19,9,5)$. Counting and parity lemmas for blocks whose couplings have constant size turn the method into a screen of Brouwer's table, which leaves only a handful of open parameter sets, among them $\mathrm{NL}_g(24)$ for $g=6,8,9,10$.
+We construct strongly regular graphs with parameters $(768,182,46,42)$, $(768,177,36,42)$, $(704,190,54,50)$ and $(672,183,54,48)$. None of these parameter sets, nor their complements, was previously realized. The vertex set is a union of copies (sites) of $\F_2^6$ or $\F_2^5$, with a Cayley graph inside each site and blocks between sites defined by a few affine equations $u\cdot x+v\cdot y=q$. In the basis of binary characters the adjacency matrix splits into isolated characters and \emph{character triangles}, $3\times3$ blocks with entries $\pm8$, and a triangle lemma reads off the spectrum from the diagonal and the sign product of each triangle. Signs and matchings of characters satisfy linear equations over $\F_2$, so each construction comes in a large family. The graphs constructed are not vertex-transitive, and no member of the $(704,190,54,50)$ family is the point graph of a partial geometry $\pg(19,9,5)$. Counting and parity lemmas for blocks whose couplings have constant size turn the method into a screen of Brouwer's table. The screen leaves only a handful of open parameter sets, among them $\NL_g(24)$ for $g=6,8,9,10$.
 \end{abstract}
 
 \maketitle
@@ -48,88 +50,91 @@ We construct strongly regular graphs with parameters $(768,182,46,42)$, $(768,17
 %=====================================================================
 \section{Introduction}\label{sec:intro}
 
-A strongly regular graph $\srg(v,k,\lambda,\mu)$ is a $k$-regular graph on $v$ vertices, neither complete nor edgeless, in which two adjacent vertices have $\lambda$ common neighbors and two distinct non-adjacent vertices have $\mu$. Background is in~\cite{BvM2022}. Brouwer's table~\cite{BrouwerTable} records, for $v\le1300$, which feasible parameter sets are realized, ruled out or open.
+A strongly regular graph $\srg(v,k,\lambda,\mu)$ is a $k$-regular graph on $v$ vertices, neither complete nor edgeless, in which two adjacent vertices have $\lambda$ common neighbors and two distinct non-adjacent vertices have $\mu$~\cite{BvM2022,BrouwerHaemers2012}. Brouwer's table~\cite{BrouwerTable} records, for $v\le1300$, which feasible parameter sets are realized, ruled out or open.
 
 \begin{theorem}\label{thm:main}
 Strongly regular graphs with the following parameters exist.
 \begin{center}
-\footnotesize\setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{lccccc}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llcccc}
 \toprule
-Parameters & Complement & Eigenvalues & Labeled family & Classes found & $|\Aut|$ observed\\
+parameters & eigenvalues & bits & classes up to & non-isomorphic & $|\Aut|$\\
+ & & & translation & members found & observed\\
 \midrule
-$(768,182,46,42)$ & $(768,585,444,450)$ & $182,\ 14^{312},\ (-10)^{455}$ & $2^{180}$ & $\ge 59$ & $1,2,6$\\
-$(768,177,36,42)$ & $(768,590,454,450)$ & $177,\ 9^{472},\ (-15)^{295}$ & $2^{157}$, $2^{168}$ & $\ge 32$ & $1,6$\\
-$(704,190,54,50)$ & $(704,513,372,378)$ & $190,\ 14^{285},\ (-10)^{418}$ & $2^{132}$ & $\ge 22$ & $1,11$\\
-$(672,183,54,48)$ & $(672,488,352,360)$ & $183,\ 15^{244},\ (-9)^{427}$ & $2^{232}$ & $\ge 29$ & $1,2,21,42$\\
+$(768,182,46,42)$ & $182,\ 14^{312},\ (-10)^{455}$ & $180$ & $2^{132}$ & $59$ & $1,2,6$\\
+$(768,177,36,42)$ & $177,\ 9^{472},\ (-15)^{295}$ & $157$, $168$ & $2^{85}$, $2^{96}$ & $32$ & $1,6$\\
+$(704,190,54,50)$ & $190,\ 14^{285},\ (-10)^{418}$ & $132$ & $2^{66}$ & $22$ & $1,11$\\
+$(672,183,54,48)$ & $183,\ 15^{244},\ (-9)^{427}$ & $232$ per table & $2^{127}$ & $29$ & $1,2,21,42$\\
 \bottomrule
 \end{tabular}
 \end{center}
-All eight parameter sets are listed as open in~\cite{BrouwerTable} (checked 12 December 2026). The labeled family sizes are proved in Section~\ref{sec:families}. The lower bounds on isomorphism classes come from canonical labelings of random members (Section~\ref{sec:iso}). No member of the $(704,190,54,50)$ family contains a $20$-clique (Proposition~\ref{prop:clique}), so none is the point graph of a partial geometry $\pg(19,9,5)$.
+These parameter sets and their complements are listed as open in~\cite{BrouwerTable}. No member of the $(704,190,54,50)$ family contains a $20$-clique, so none is the point graph of a partial geometry $\pg(19,9,5)$.
 \end{theorem}
 
-The constructions share one mechanism, which we isolate as a lemma (Theorem~\ref{thm:triangle}). Fix sites, each a copy of $\F_2^m$. Inside a site we take a Cayley graph. Between sites, a block of adjacency is the solution set of a small system of affine equations in $(x,y)\in\F_2^m\times\F_2^m$. Such a block is not translation invariant in the diagonal sense: it links the character $\chi_u$ at one site to a \emph{different} character $\chi_v$ at the other. There is therefore no regular group in sight, and indeed most of our graphs are asymmetric. Nevertheless the binary characters at all sites still diagonalize the problem down to $3\times3$ blocks (Table~\ref{tab:bookkeeping}), and a $3\times3$ block with constant diagonal and off-diagonal entries $\pm w$ has only two eigenvalues once its sign product is right (Lemma~\ref{lem:signedK3}). Searches for partial difference sets or Cayley graphs cannot find these graphs, since their automorphism groups are too small.
+The parameter bits index distinct labeled graphs (Proposition~\ref{prop:count}). Site translations are isomorphisms that act on each family, and the next column gives the number of translation classes, up to a factor $2$ (Section~\ref{sec:families}). This is only an upper bound for the number of isomorphism classes. As a lower bound we have only the numbers of pairwise non-isomorphic members found by sampling (Section~\ref{sec:iso}). The table was consulted in its snapshot of 9 December 2026, and the eight sets were rechecked on 12 December 2026.
+
+The four constructions share one mechanism, isolated in Theorem~\ref{thm:triangle}. Fix sites, each a copy of $\F_2^m$. Inside a site we take a Cayley graph. Between sites, a block of adjacency is the solution set of a small system of affine equations in $(x,y)\in\F_2^m\times\F_2^m$. Such a block is not translation invariant in the diagonal sense: it links the character $\chi_u$ at one site to a \emph{different} character $\chi_v$ at the other. Nevertheless the binary characters at all sites diagonalize the problem down to $3\times3$ blocks, and a $3\times3$ block with constant diagonal and off-diagonal entries $\pm w$ has only two eigenvalues once its sign product is right (Figure~\ref{fig:lift}). The site layouts of the four constructions are drawn in Figure~\ref{fig:sites}. The graphs constructed here are not Cayley graphs: their automorphism groups have order at most $42$.
+
+Building strongly regular graphs from copies of an affine structure joined by blocks is an old idea. The constructions of Wallis~\cite{Wallis1971} and Fon-Der-Flaass~\cite{FonDerFlaass2002}, generalized by Muzychuk~\cite{Muzychuk2007}, produce prolific families in this way. There the blocks between copies come from affine designs and the analysis is combinatorial. Here the blocks are affine subspaces of $\F_2^m\times\F_2^m$ that match different characters, and the analysis is spectral.
 
 \subsection*{Organization}
-Section~\ref{sec:frame} sets up sites, characters and the kinds of blocks we use. Section~\ref{sec:triangle} proves the triangle lemma and two parity constraints. Section~\ref{sec:families} describes the binary linear system of signs and lifts and proves the family sizes. Sections~\ref{sec:768-182}--\ref{sec:672} give the four constructions. Section~\ref{sec:iso} reports automorphisms and isomorphism classes, Section~\ref{sec:clique} proves the clique bound, and Section~\ref{sec:reach} uses a counting lemma for flat blocks to screen the table and lists the open parameter sets that remain within reach. Section~\ref{sec:verification} describes the verification.
+Section~\ref{sec:frame} sets up sites, characters and blocks, and Section~\ref{sec:triangle} proves the triangle lemma. Section~\ref{sec:families} describes the linear system of signs and lifts. Sections~\ref{sec:768-182}--\ref{sec:672} give the constructions, Section~\ref{sec:iso} their automorphisms, and Section~\ref{sec:clique} the clique bound. Section~\ref{sec:reach} screens Brouwer's table for parameter sets within reach of the method, and Section~\ref{sec:open} lists open questions. Section~\ref{sec:verification} lists the computer-assisted steps.
 
 %=====================================================================
 \section{Sites, characters and blocks}\label{sec:frame}
 
-Let $m\ge2$. Encode $x\in\F_2^m$ as an integer $\sum_b x_b2^b$, so that addition is bitwise XOR and $u\cdot x$ is the parity of the bitwise AND. Write $h=2^{m-1}$ for the top unit vector and $t(x)=h\cdot x$ for the top bit. A label $u$ is \emph{low} if $t(u)=0$.
+Let $m\ge3$. Encode $x\in\F_2^m$ as the integer $\sum_bx_b2^b$, so that addition is bitwise XOR and $u\cdot x$ is the parity of the bitwise AND. Write $h=2^{m-1}$ for the top unit vector and $t(x)=h\cdot x$ for the top bit. A label $u$ is \emph{low} if $t(u)=0$.
 
-The vertex set is $V=I\times\F_2^m$ for a finite set $I$ of $n$ \emph{sites}. An adjacency matrix $M$ is a family of $2^m\times2^m$ blocks $M_{ij}$. At each site use the orthonormal basis $\chi_u/2^{m/2}$, $\chi_u(x)=(-1)^{u\cdot x}$, and write
+The vertex set is $V=I\times\F_2^m$ for a finite set $I$ of $n$ \emph{sites}, and the adjacency matrix $M$ is a family of $2^m\times2^m$ blocks $M_{ij}$. At each site use the orthonormal basis $\chi_u/2^{m/2}$, $\chi_u(x)=(-1)^{u\cdot x}$, and write
 \[
- T=\Big(\bigoplus_{i\in I}H\Big)\,M\,\Big(\bigoplus_{i\in I}H\Big)^{\!\top},\qquad H_{u,x}=2^{-m/2}\chi_u(x),
+ T=\Big(\bigoplus_{i\in I}W\Big)\,M\,\Big(\bigoplus_{i\in I}W\Big)^{\!\top},\qquad W_{u,x}=2^{-m/2}\chi_u(x),
 \]
-indexing rows and columns of $T$ by pairs $(i,u)$. We call $(i,u)$ a \emph{character}. The constant characters are $(i,0)$.
+indexing rows and columns of $T$ by pairs $(i,u)$, which we call \emph{characters}. The constant characters are the $(i,0)$.
 
 \begin{lemma}[Local blocks]\label{lem:local}
-If $M_{ii}$ is the Cayley graph $\Cay(\F_2^m,D_i)$, then the $(i,i)$ block of $T$ is diagonal with entries $\lambda_i(u)=\sum_{z\in D_i}\chi_u(z)$.
+If $M_{ii}$ is the Cayley graph $\Cay(\F_2^m,D_i)$, then the $(i,i)$ block of $T$ is diagonal with entries $\theta_i(u)=\sum_{z\in D_i}\chi_u(z)$.
 \end{lemma}
 
 \begin{definition}[Flat blocks]\label{def:flat}
-Let $w>0$. A block $M_{ij}$, $i\ne j$, is \emph{$w$-flat} if every vertex of site $i$ has the same number $\delta_{ij}$ of neighbors in site $j$ and every non-zero entry $T_{(i,u),(j,v)}$ with $(u,v)\ne(0,0)$ equals $\pm w$. Its non-zero entries with $(u,v)\ne(0,0)$ are its \emph{couplings}.
+Let $w>0$ and $i\ne j$. The block $M_{ij}$ is \emph{$w$-flat} if every vertex of site $i$ has the same number $Q_{ij}$ of neighbors in site $j$, every vertex of site $j$ has $Q_{ji}=Q_{ij}$ neighbors in site $i$, and every non-zero entry $T_{(i,u),(j,v)}$ with $(u,v)\ne(0,0)$ equals $\pm w$. These entries are the \emph{couplings} of the block.
 \end{definition}
 
-Constant row and column sums give $T_{(i,0),(j,v)}=T_{(i,u),(j,0)}=0$ for $u,v\ne0$, so couplings join non-constant characters. All blocks in this paper are flat, with $w=8$. They are of the following four kinds.
+Constant row and column sums give $T_{(i,0),(j,v)}=T_{(i,u),(j,0)}=0$ for $u,v\ne0$, so couplings join non-constant characters. All blocks of the four constructions are flat with $w=8$. They are of the following four kinds.
 
 \begin{lemma}[Subspace blocks]\label{lem:subspace}
 Let $U\le\F_2^m$ have dimension $c$ and let $M_{ij}(x,y)=[x+y\in U]$. Then $T_{(i,u),(j,v)}=2^c$ if $u=v\in U^\perp$, and $0$ otherwise.
 \end{lemma}
 
 \begin{definition}[Rows]\label{def:row}
-A \emph{row} between distinct sites $i,j$ consists of three entries $(u_a,v_a,q_a)$, $a=1,2,3$, with $u_a,v_a\in\F_2^m$ and $q_a\in\F_2$, such that $u_1+u_2+u_3=0$, $v_1+v_2+v_3=0$ and $q_1+q_2+q_3=0$. It is of one of two types.
+A \emph{row} between distinct sites $i,j$ consists of three entries $(u_a,v_a,q_a)$, $a=1,2,3$, with $u_a,v_a\in\F_2^m$, $q_a\in\F_2$, $u_1+u_2+u_3=0$, $v_1+v_2+v_3=0$ and $q_1+q_2+q_3=0$. It is of one of two types.
 \begin{enumerate}
 \item[(a)] A \emph{plain row}: $u_1,u_2$ are linearly independent, and so are $v_1,v_2$. It contributes the block $R(x,y)=\prod_{a}[u_a\cdot x+v_a\cdot y=q_a]$.
 \item[(b)] A \emph{top-bit row} carries in addition a bit $e\in\F_2$: the low parts of $u_1,u_2$ are linearly independent, and so are the low parts of $v_1,v_2$. It contributes the block $R(x,y)=[t(x)+t(y)=e]\prod_{a}[u_a\cdot x+v_a\cdot y=q_a]$.
 \end{enumerate}
 \end{definition}
 
-In both cases the third equation is the sum of the first two. The independence conditions make the remaining two equations, together with the top-bit condition in case (b), independent in $y$ for fixed $x$, and in $x$ for fixed $y$. So a plain row is $2^{m-2}$-regular between the two sites and a top-bit row is $2^{m-3}$-regular.
+The third equation is the sum of the first two. The independence conditions make the remaining equations independent in $y$ for fixed $x$, and in $x$ for fixed $y$. So a plain row is $2^{m-2}$-regular between the two sites, and a top-bit row is $2^{m-3}$-regular.
 
 \begin{lemma}[Row couplings]\label{lem:row}
-A plain row is $\tfrac14\bigl(1+\sum_{a}(-1)^{q_a}\chi_{u_a}(x)\chi_{v_a}(y)\bigr)$, so with $w=2^{m-2}$ it contributes $w$ at $((i,0),(j,0))$ and $(-1)^{q_a}w$ at $((i,u_a),(j,v_a))$ for $a=1,2,3$. For a top-bit row,
+A plain row is $\tfrac14\bigl(1+\sum_{a}(-1)^{q_a}\chi_{u_a}(x)\chi_{v_a}(y)\bigr)$. So with $w=2^{m-2}$ it contributes $w$ at $((i,0),(j,0))$ and $(-1)^{q_a}w$ at $((i,u_a),(j,v_a))$. A top-bit row is
 \[
- R(x,y)=\tfrac18\bigl(1+(-1)^e\chi_h(x)\chi_h(y)\bigr)\Bigl(1+\sum_{a=1}^3(-1)^{q_a}\chi_{u_a}(x)\chi_{v_a}(y)\Bigr).
+ \tfrac18\bigl(1+(-1)^e\chi_h(x)\chi_h(y)\bigr)\Bigl(1+\sum_{a=1}^3(-1)^{q_a}\chi_{u_a}(x)\chi_{v_a}(y)\Bigr),
 \]
-Consequently, with $w=2^{m-3}$, the row contributes to $T$ exactly
+so with $w=2^{m-3}$ it contributes $w$ at $((i,0),(j,0))$, $(-1)^ew$ at $((i,h),(j,h))$, and
 \[
- w\ \text{at}\ \bigl((i,0),(j,0)\bigr),\qquad (-1)^e w\ \text{at}\ \bigl((i,h),(j,h)\bigr),
+ (-1)^{q_a}w\ \text{at}\ \bigl((i,u_a),(j,v_a)\bigr),\qquad (-1)^{q_a+e}w\ \text{at}\ \bigl((i,u_a+h),(j,v_a+h)\bigr)\qquad(a=1,2,3).
 \]
-\[
- (-1)^{q_a}w\ \text{at}\ \bigl((i,u_a),(j,v_a)\bigr),\qquad (-1)^{q_a+e}w\ \text{at}\ \bigl((i,u_a+h),(j,v_a+h)\bigr)\quad(a=1,2,3).
-\]
+These eight positions are distinct, since each $u_a$ has non-zero low part.
 \end{lemma}
 
 \begin{proof}
-$[t(x)+t(y)=e]=\frac12(1+(-1)^e\chi_h(x)\chi_h(y))$. The product of the first two equation indicators is $\frac14(1+(-1)^{q_1}\chi_{u_1}\chi_{v_1})(1+(-1)^{q_2}\chi_{u_2}\chi_{v_2})$, and since the third entry is the sum of the first two, the cross term is $(-1)^{q_3}\chi_{u_3}(x)\chi_{v_3}(y)$. A term $\chi_a(x)\chi_b(y)$ in $M_{ij}$ contributes $2^{-m}\cdot2^m\cdot2^m=2^m$ times its coefficient at $((i,a),(j,b))$, and $2^m/8=w$.
+$[t(x)+t(y)=e]=\frac12(1+(-1)^e\chi_h(x)\chi_h(y))$. The product of the first two equation indicators is $\frac14(1+(-1)^{q_1}\chi_{u_1}\chi_{v_1})(1+(-1)^{q_2}\chi_{u_2}\chi_{v_2})$, and its cross term is $(-1)^{q_3}\chi_{u_3}(x)\chi_{v_3}(y)$. A term $\chi_a(x)\chi_b(y)$ of $M_{ij}$ contributes $2^m$ times its coefficient at $((i,a),(j,b))$.
 \end{proof}
 
-Two top-bit rows between the same sites with opposite values of $e$ cancel the $(h,h)$ term and give constant coupling $2w$. This is how all cross-group pairs are joined in Sections~\ref{sec:768-182}--\ref{sec:704}.
+Two top-bit rows between the same sites with opposite values of $e$ cancel the $(h,h)$ term and form a block of degree $2w$ with $12$ couplings. This is how all cross-group pairs are joined in Sections~\ref{sec:768-182}--\ref{sec:704}.
 
 \begin{lemma}[Orientation and lifts]\label{lem:orient}
-Write an entry as $(\bar u,\bar v+dh,q)$ with $\bar u,\bar v$ low and $d\in\F_2$.
+Write an entry of a top-bit row as $(\bar u,\bar v+dh,q)$ with $\bar u,\bar v$ low and $d\in\F_2$.
 \begin{enumerate}
 \item Viewed from site $j$, the same block is given by the entry $(\bar v,\bar u+dh,q+ed)$ in a row with the same $e$.
 \item The entry couples $(i,\bar u+fh)$ to $(j,\bar v+(f+d)h)$ with coefficient $(-1)^{q+ef}w$, for $f\in\F_2$.
@@ -140,26 +145,20 @@ Write an entry as $(\bar u,\bar v+dh,q)$ with $\bar u,\bar v$ low and $d\in\F_2$
 (1) On the support $t(y)=t(x)+e$, so $\bar u\cdot x+(\bar v+dh)\cdot y=q$ is equivalent to $(\bar u+dh)\cdot x+\bar v\cdot y=q+ed$. (2) is Lemma~\ref{lem:row} with $u=\bar u$, $v=\bar v+dh$.
 \end{proof}
 
-For top-bit rows we always normalize entries so that the label at the first site is low. Figure~\ref{fig:lift}(a,b) shows the two cases $d=0$ and $d=1$.
+We normalize entries of top-bit rows so that the label at the first site is low. The two \emph{lifts} of a low label $\bar u$ are $\bar u$ and $\bar u+h$ (Figure~\ref{fig:lift}(a,b)).
 
 \begin{lemma}[Plane blocks]\label{lem:plane}
-Let $P\subseteq\F_2^m$ be an affine plane not through $0$ (four labels with sum $0$ spanning a $3$-dimensional space), and let $q_p\in\F_2$ for $p\in P$ with $\sum_p q_p=1$. Then
-\[
- R(x,y)=\tfrac14\Bigl(2+\sum_{p\in P}(-1)^{q_p}\chi_p(x)\chi_p(y)\Bigr)
-\]
-is $0/1$-valued. It is $2^{m-1}$-regular, and with $w=2^{m-2}$ it couples $(i,p)$ to $(j,p)$ by $(-1)^{q_p}w$.
+Let $P\subseteq\F_2^m$ be an affine plane not through $0$ (four labels with sum $0$ spanning a $3$-dimensional space), and let $q_p\in\F_2$ for $p\in P$ with $\sum_p q_p=1$. Then $R(x,y)=\tfrac14\bigl(2+\sum_{p\in P}(-1)^{q_p}\chi_p(x)\chi_p(y)\bigr)$ is $0/1$-valued and $2^{m-1}$-regular, and with $w=2^{m-2}$ it couples $(i,p)$ to $(j,p)$ by $(-1)^{q_p}w$.
 \end{lemma}
 
 \begin{proof}
 For $z=x+y$ the four values $(-1)^{p\cdot z}$, $p\in P$, have product $1$, since $\sum_pp=0$. With $\sum q_p$ odd, the four signs $(-1)^{q_p+p\cdot z}$ have product $-1$, so their sum is $\pm2$.
 \end{proof}
 
-For instance, with $q_p=1$ at a single $p_0$ the block joins $x,y$ when exactly one of the four tests $p\cdot(x+y)=[p=p_0]$ fails.
-
 \begin{figure}[t]
 \centering
 \input{figures/fig_lift.tikz}
-\caption{The mechanism in four steps. Blue and orange mark the two lifts $f=0$ and $f=1$ of a low label; $h$ is the top unit vector. (a,b) One entry $(\bar u,\bar v+dh,q)$ of a row couples both lifts of $\bar u$ at site $i$ to both lifts of $\bar v$ at site $j$, straight or crossed according to $d$ (Lemma~\ref{lem:orient}). (c) Three entries on the sides of a triple of sites close up into two character triangles when $d_{ij}+d_{jk}+d_{ik}=0$ (here $d_{ij}=d_{jk}=1$, $d_{ik}=0$). (d) In the character basis each triangle is a $3\times3$ block, and Lemma~\ref{lem:signedK3} gives its eigenvalues.}
+\caption{The mechanism in four steps. Blue and orange mark the two lifts $f=0$ and $f=1$ of a low label. (a,b) One entry $(\bar u,\bar v+dh,q)$ of a top-bit row couples both lifts of $\bar u$ at site $i$ to both lifts of $\bar v$ at site $j$, straight or crossed according to $d$ (Lemma~\ref{lem:orient}). (c) Three entries on the sides of a triple of sites close up into two character triangles when $d_{ij}+d_{jk}+d_{ik}=0$ (here $d_{ij}=d_{jk}=1$, $d_{ik}=0$). (d) In the character basis each triangle is a $3\times3$ block, and Lemma~\ref{lem:signedK3} gives its eigenvalues.}
 \label{fig:lift}
 \end{figure}
 
@@ -177,59 +176,22 @@ Conjugating by a diagonal $\pm1$ matrix changes the signs of the off-diagonal en
 \begin{theorem}[Triangle lemma]\label{thm:triangle}
 Let $M$ be the adjacency matrix of a graph on $I\times\F_2^m$, and let $r>s$ be integers with $r-s=3w$, $w>0$. Suppose:
 \begin{enumerate}
-\item every vertex of site $i$ has the same number $Q_{ij}$ of neighbors in site $j$, for all $i,j$, and the matrix $Q$ has the simple eigenvalue $k$ on the all-ones vector and all other eigenvalues in $\{r,s\}$;
+\item the partition into sites is equitable, with quotient matrix $Q$ ($Q_{ij}$ neighbors in site $j$ for every vertex of site $i$), and $Q$ has the simple eigenvalue $k\notin\{r,s\}$ on the all-ones vector and all other eigenvalues in $\{r,s\}$;
 \item the graph on non-constant characters joining $(i,u)\ne(j,v)$ when $T_{(i,u),(j,v)}\neq0$ has only two kinds of components:
 \begin{enumerate}
 \item isolated characters $(i,u)$ with $T_{(i,u),(i,u)}\in\{r,s\}$;
 \item triangles whose three characters have the same diagonal entry $\delta$ and off-diagonal entries $\pm w$, where either $\delta=r-w$ and the sign product is $-1$, or $\delta=s+w$ and the sign product is $+1$.
 \end{enumerate}
 \end{enumerate}
-Then $M$ is the adjacency matrix of a strongly regular graph with eigenvalues $k,r,s$ and parameters
-\[
- v=n2^m,\qquad \mu=k+rs,\qquad \lambda=\mu+r+s.
-\]
+Then $M$ is the adjacency matrix of a strongly regular graph with eigenvalues $k,r,s$ and parameters $v=n2^m$, $\mu=k+rs$, $\lambda=\mu+r+s$.
 \end{theorem}
 
 \begin{proof}
-By (1) the span of the constant characters is invariant, and $T$ acts on it as $Q$ in the orthonormal basis $(i,0)$, since $T_{(i,0),(j,0)}=Q_{ij}$ (each block's row sums are constant). The orthogonal complement is also invariant, and (2) decomposes it into $1\times1$ and $3\times3$ blocks. By Lemma~\ref{lem:signedK3}, a triangle with $\delta=r-w$ and $\pi=-1$ has eigenvalues $r,r,r-3w=s$, and one with $\delta=s+w$, $\pi=+1$ has eigenvalues $s,s,s+3w=r$. So $M$ has the simple eigenvalue $k$ with eigenvector $\mathbf 1$ and all other eigenvalues in $\{r,s\}$. Hence $(M-rI)(M-sI)=\frac{(k-r)(k-s)}{v}J$, which is the strong regularity condition with the stated $\lambda,\mu$.
+For an equitable partition the span of the constant characters is invariant, and $T$ acts on it as $Q$ in the orthonormal basis $(i,0)$~\cite[Ch.~9]{GodsilRoyle2001},~\cite{Haemers1995}. The orthogonal complement is also invariant, and (2) decomposes it into $1\times1$ and $3\times3$ blocks. By Lemma~\ref{lem:signedK3}, a triangle with $\delta=r-w$ and $\pi=-1$ has eigenvalues $r,r,r-3w=s$, and one with $\delta=s+w$, $\pi=+1$ has eigenvalues $s,s,s+3w=r$. So $M$ has the simple eigenvalue $k$ with eigenvector $\mathbf 1$ and all other eigenvalues in $\{r,s\}$, and $(M-rI)(M-sI)=\frac{(k-r)(k-s)}{v}J$.
 \end{proof}
-
-\begin{remark}
-Only the gap $r-s=3w$ enters. Both top-bit rows on $\F_2^6$ and plain rows and plane blocks on $\F_2^5$ have $w=8$, so all four constructions have gap $24$. The same proof allows larger components whose $\pm w$-signed graphs have exactly two eigenvalues, for instance $K_t$ with all products negative (gap $tw$). We have not needed them.
-\end{remark}
-
-\subsection{Counting and parity}
-
-\begin{lemma}[Coupling count]\label{lem:count}
-A $w$-flat block of degree $\delta$ on sites of size $2^m$ has exactly $\delta(2^m-\delta)/w^2$ couplings.
-\end{lemma}
-
-\begin{proof}
-Parseval for the block: $2^m\delta=\sum_{u,v}T_{(i,u),(j,v)}^2=\delta^2+(\text{number of couplings})\,w^2$.
-\end{proof}
-
-Under Theorem~\ref{thm:triangle} every character in a triangle has exactly two couplings, at two different sites, and every isolated character has none. So if all blocks are $w$-flat, site $i$ has exactly $\frac12\sum_{j\ne i}\delta_{ij}(2^m-\delta_{ij})/w^2$ characters in triangles.
-
-\begin{lemma}[Origin parity]\label{lem:origin}
-Let $i\ne j$. Suppose the $(i,j)$ block of $T$ has constant entry $c_{ij}$ at $((i,0),(j,0))$ and $N_{ij}$ further non-zero entries, all equal to $\pm w$, of which $\nu_{ij}$ are negative. Then $c_{ij}+w(N_{ij}-2\nu_{ij})\in\{0,2^m\}$.
-\end{lemma}
-
-\begin{proof}
-$M_{ij}(0,0)=2^{-m}\sum_{u,v}T_{(i,u),(j,v)}$, which is $0$ or $1$.
-\end{proof}
-
-\begin{corollary}[Block parity]\label{cor:parity}
-Let every block be $w$-flat, where $w$ divides $2^{m-2}$. Then the parity of the number $\nu_{ij}$ of negative couplings of the block between $i$ and $j$ depends only on its degree $\delta_{ij}$. Under Theorem~\ref{thm:triangle}, the number of triangles with sign product $-1$ is congruent to $\sum_{i<j}\nu_{ij}$ modulo $2$.
-\end{corollary}
-
-\begin{proof}
-By Lemmas~\ref{lem:origin} and~\ref{lem:count}, $\nu_{ij}=(\delta_{ij}+we_{ij}-\epsilon2^m)/(2w)$ with $e_{ij}=\delta_{ij}(2^m-\delta_{ij})/w^2$ and $\epsilon\in\{0,1\}$. The two values differ by $2^{m-1}/w$, which is even. Every coupling lies in exactly one triangle, and a triangle has product $-1$ exactly when it contains an odd number of negative couplings.
-\end{proof}
-
-For $m=6$ and $w=8$, blocks of degree $8$ or $32$ have an even number of negative couplings, and blocks of degree $16$ or $24$ (for instance two top-bit rows with opposite $e$) an odd number. In the four constructions the counts agree. At $704$ all $55$ pairs of sites carry such a pair of rows, so the number of triangles with diagonal $r-w$ must be odd. This was the starting point of that construction (Section~\ref{sec:704}), which has $55$ of them. At $672$ the $21$ plane blocks are the odd ones, and there are $21$ such triangles.
 
 \begin{remark}[Local spectra]\label{rem:local}
-Under the hypotheses of Theorem~\ref{thm:triangle}, with Cayley graphs at the sites, every non-constant local eigenvalue $\lambda_i(u)$ lies in $\{r,s,r-w,s+w\}$. Table~\ref{tab:bookkeeping} shows how the multiplicities add up in the four constructions. In the four cases $\{r,s,r-w,s+w\}$ is $\{14,-10,6,-2\}$, $\{9,-15,1,-7\}$ or $\{15,-9,7,-1\}$.
+If the sites carry Cayley graphs, the diagonal entries of $T$ are the local eigenvalues $\theta_i(u)$. So under Theorem~\ref{thm:triangle} every non-constant $\theta_i(u)$ lies in $\{r,s,r-w,s+w\}$. In the four constructions this set is $\{14,-10,6,-2\}$, $\{9,-15,1,-7\}$ or $\{15,-9,7,-1\}$. Table~\ref{tab:bookkeeping} shows how the multiplicities add up.
 \end{remark}
 
 \begin{table}[t]
@@ -245,77 +207,76 @@ $(704,190,54,50)$ & $k,\ r^{10}$ & $s^{33}$ & $55\colon\ r^{110},\ s^{55}$ & $16
 $(672,183,54,48)$ & $k,\ r^{6},\ s^{14}$ & --- & $21\colon\ r^{42},\ s^{21}$ & $196\colon\ r^{196},\ s^{392}$ & $k,\ 15^{244},\ (-9)^{427}$\\
 \bottomrule
 \end{tabular}
-\caption{Where the eigenvalues come from. A triangle with $\delta=r-w$ contributes $r,r,s$ and one with $\delta=s+w$ contributes $r,s,s$ (Lemma~\ref{lem:signedK3}). For $(768,182,46,42)$ the $196$ positive triangles include the $28$ triangles inside the groups coming from the subspace blocks. For $(672,183,54,48)$ there are no isolated characters.}
+\caption{Where the eigenvalues come from. A triangle with $\delta=r-w$ contributes $r,r,s$ and one with $\delta=s+w$ contributes $r,s,s$ (Lemma~\ref{lem:signedK3}). For $(768,182,46,42)$ the $196$ positive triangles include the $4\cdot7=28$ triangles inside the groups coming from the subspace blocks.}
 \label{tab:bookkeeping}
 \end{table}
+
+\begin{figure}[t]
+\centering
+\input{figures/fig_sites.tikz}
+\caption{Site layouts. Each node is a site, a copy of $\F_2^6$ in (a)--(c) and of $\F_2^5$ in (d). Shaded discs mark the groups of three sites, and line styles mark the block joining two sites, with its degree. In (a) and (b) the sites and the blocks between groups are the same. The two constructions differ in the block inside each group: a subspace block in (a), a single top-bit row in (b). In (c) every pair of sites carries two top-bit rows. In (d) the groups carry plane blocks and all other pairs plain rows. Below each panel: the size of the local connection set and the quotient matrix $Q$.}
+\label{fig:sites}
+\end{figure}
 
 %=====================================================================
 \section{Families: signs and lifts over \texorpdfstring{$\F_2$}{F2}}\label{sec:families}
 
-We first treat top-bit rows, where each low label has two lifts. Fix the sites, the local sets $D_i$, the blocks other than top-bit rows, and the \emph{low skeleton} of the top-bit rows: for each row its sites $i<j$, its bit $e$ and its three pairs of low labels $(\bar u_a,\bar v_a)$. The free data are the bits $(q,d)$ of every entry.
+Fix the sites, the local sets $D_i$, the blocks other than top-bit rows, and the \emph{low skeleton} of the top-bit rows: for each row its sites $i<j$, its bit $e$ and its three pairs of low labels $(\bar u_a,\bar v_a)$. The free data are the bits $(q,d)$ of every entry.
 
 \begin{lemma}[Lift calculus]\label{lem:lift}
 Suppose the low skeleton joins low labels $\bar u_i,\bar u_j,\bar u_k$ at sites $i<j<k$ pairwise, by entries with bits $(e_{ab},d_{ab},q_{ab})$ normalized at the smaller site. If $d_{ij}+d_{jk}+d_{ik}=0$, then for each $f\in\F_2$ the characters
 \[
  (i,\bar u_i+fh),\quad (j,\bar u_j+(f+d_{ij})h),\quad (k,\bar u_k+(f+d_{ik})h)
 \]
-form a triangle whose sign product is $(-1)^{\varepsilon(f)}$, where
-\[
- \varepsilon(f)=q_{ij}+q_{ik}+q_{jk}+e_{jk}d_{ij}+f\,(e_{ij}+e_{ik}+e_{jk}).
-\]
+form a triangle with sign product $(-1)^{\varepsilon(f)}$, where $\varepsilon(f)=q_{ij}+q_{ik}+q_{jk}+e_{jk}d_{ij}+f\,(e_{ij}+e_{ik}+e_{jk})$.
 \end{lemma}
 
 \begin{proof}
-Apply Lemma~\ref{lem:orient}(2) on each side. Starting at $(i,\bar u_i+fh)$ we reach $(j,\bar u_j+(f+d_{ij})h)$ with exponent $q_{ij}+e_{ij}f$ and $(k,\bar u_k+(f+d_{ik})h)$ with exponent $q_{ik}+e_{ik}f$. The side $jk$ starts at lift $f+d_{ij}$ and ends at lift $f+d_{ij}+d_{jk}=f+d_{ik}$, with exponent $q_{jk}+e_{jk}(f+d_{ij})$.
+Apply Lemma~\ref{lem:orient}(2) on each side. From $(i,\bar u_i+fh)$ we reach $(j,\bar u_j+(f+d_{ij})h)$ with exponent $q_{ij}+e_{ij}f$ and $(k,\bar u_k+(f+d_{ik})h)$ with exponent $q_{ik}+e_{ik}f$. The side $jk$ runs from lift $f+d_{ij}$ to lift $f+d_{ij}+d_{jk}=f+d_{ik}$, with exponent $q_{jk}+e_{jk}(f+d_{ij})$.
 \end{proof}
 
-Figure~\ref{fig:lift}(c) shows the two lifts. Suppose the low skeleton makes every non-constant, non-exceptional character lie in exactly one such triangle. Then the hypotheses of Theorem~\ref{thm:triangle} on these triangles are linear conditions on the bits:
+Call a non-constant character \emph{exceptional} if it is coupled only by blocks other than top-bit rows, or is the label $h$. In the constructions these are the subspace-block labels of Section~\ref{sec:768-182} and the label $h$. Suppose the low skeleton puts every non-exceptional non-constant character into exactly one triangle of Lemma~\ref{lem:lift}. Then the hypotheses of Theorem~\ref{thm:triangle} on these triangles are linear conditions on the bits:
 \begin{itemize}
-\item \emph{rows}: $\sum q=\sum d=0$ over the three entries of each row (Definition~\ref{def:row});
+\item \emph{rows}: $\sum q=\sum d=0$ over the three entries of each row;
 \item \emph{closure}: $d_{ij}+d_{jk}+d_{ik}=0$ on each skeleton triangle;
-\item \emph{diagonal}: if the two lifts of a label have different local eigenvalues, let $H(\bar u)$ be the lift with eigenvalue $r-w$. On a triangle whose labels have this property, all three lifts in a component must agree, so $d_{ab}=H(\bar u_a)+H(\bar u_b)$, and then $\sum e=1$ and $\varepsilon(0)=1+H(\bar u_i)$;
-\item \emph{sign}: if all lifts have the same local eigenvalue $\delta$, then $\varepsilon(0)=1$ when $\delta=r-w$ and $\varepsilon(0)=0$ when $\delta=s+w$, and $\sum e=0$.
+\item \emph{mixed labels}: if the two lifts of a label have different local eigenvalues, let $\eta(\bar u)$ be the lift with eigenvalue $r-w$. On a triangle of such labels, $d_{ab}=\eta(\bar u_a)+\eta(\bar u_b)$, $\sum e=1$ and $\varepsilon(0)=1+\eta(\bar u_i)$;
+\item \emph{sign}: if all lifts have the same local eigenvalue $\delta$, then $\sum e=0$, and $\varepsilon(0)=1$ when $\delta=r-w$ and $\varepsilon(0)=0$ when $\delta=s+w$.
 \end{itemize}
 The solutions form an affine space $\mathcal S$ over $\F_2$.
 
 \begin{proposition}[Site moves]\label{prop:sitemoves}
-For $b\in\F_2^I$, replace on every entry of every row between $i<j$
-\[
- e\mapsto e+b_i+b_j,\qquad q\mapsto q+b_jd.
-\]
-This preserves every condition above.
+For $b\in\F_2^I$, replacing $e\mapsto e+b_i+b_j$ and $q\mapsto q+b_jd$ on every entry of every row between $i<j$ preserves all the conditions above. The resulting graph is the image of the original under the translation by $b_ih$ at every site $i$.
 \end{proposition}
 
 \begin{proof}
-Rows: $\sum q$ changes by $b_j\sum d=0$. On a skeleton triangle $\sum e$ is unchanged, since each site occurs twice. The change in $\varepsilon(0)$ is $b_jd_{ij}+b_kd_{ik}+b_kd_{jk}+(b_j+b_k)d_{ij}=b_k(d_{ij}+d_{ik}+d_{jk})=0$.
+Translating site $i$ by $h$ changes $t(x)$, so $e$ changes for the rows at $i$, and it changes $(\bar v+dh)\cdot y$ by $d$ at the second site of an entry. The translated graph is isomorphic to the original, so it satisfies the conditions.
 \end{proof}
 
-\begin{theorem}\label{thm:count}
-Fix a site $i_0$. Suppose the graph on sites joined by rows is connected. Then different pairs consisting of a point of $\mathcal S$ and a site move $b$ with $b_{i_0}=0$ give different labeled graphs. Hence the construction gives $|\mathcal S|\cdot2^{n-1}$ labeled strongly regular graphs.
-\end{theorem}
+\begin{proposition}\label{prop:count}
+Fix a site $i_0$, and suppose the graph on sites joined by top-bit rows is connected. Then different pairs consisting of a point of $\mathcal S$ and a site move $b$ with $b_{i_0}=0$ give different labeled graphs. So the \emph{parameter space} $\mathcal P=\mathcal S\times\F_2^{n-1}$ indexes $|\mathcal P|$ distinct labeled graphs.
+\end{proposition}
 
 \begin{proof}
-In the fixed character basis, $d$ is recovered from which lifts are matched, $q$ from the sign of the coupling at lift $0$, and $e$ from the ratio of the signs at the two lifts (Lemma~\ref{lem:orient}). The values $b_i+b_j$ on the edges of a connected graph determine $b$ once $b_{i_0}=0$, and then $q$ before the move is recovered as well. (The move $b=\mathbf 1$ only changes $q$ by $d$, which is a translation within $\mathcal S$.)
+In the fixed character basis, $d$ is recovered from which lifts are matched, $q$ from the sign at lift $0$, and $e$ from the ratio of the signs at the two lifts (Lemma~\ref{lem:orient}). The values $b_i+b_j$ on a connected graph determine $b$ once $b_{i_0}=0$, and then the original $q$.
 \end{proof}
 
-\begin{remark}[Blocks without lifts]\label{rem:nolift}
-For plain rows and plane blocks there are no lifts and no bits $d$ or $e$. A set of sign changes preserves the hypotheses exactly when it changes an even number of signs in every block (a plain row stays even, a plane block stays odd) and in every triangle. These are the cycles of the bipartite graph whose vertices are the blocks and the triangles and whose edges are the couplings. Different sign lists give different labeled graphs, since the coupling signs are read off from $T$.
-\end{remark}
+By Proposition~\ref{prop:sitemoves} these labeled graphs are far from pairwise non-isomorphic. More generally, translating every site $i$ by any $a_i\in\F_2^m$ is an isomorphism. It preserves the family (for $(768,182,46,42)$ we use only translations that fix the subspace blocks). It changes $q$ by $\bar u\cdot a_i+v\cdot a_j$ on an entry $(\bar u,v,q)$ between $i<j$, and $e$ by $t(a_i)+t(a_j)$. On the members with a given vector of bits $d$, this is a translation of $\mathcal P$ by a subspace of dimension $\rho_d$. Here $\rho_d$ takes two values $\rho$ and $\rho-1$: the translation by $h$ at every site fixes exactly the members with all $d=0$. So $\mathcal P$ has $2^{\dim\mathcal P-\rho}$ translation classes up to a factor $2$ (Table~\ref{tab:dims}). We do not prove any lower bound on the number of isomorphism classes beyond the sampled ones.
 
 \begin{table}[h]
 \centering
-\begin{tabular}{lcccc}
+\small
+\begin{tabular}{lcccccc}
 \toprule
-Template & bits $(q,d)$ & $\dim\mathcal S$ & $\dim\mathcal S$ with $d=0$ & labeled graphs\\
+template & bits $(q,d)$ & $\dim\mathcal S$ & $\dim\mathcal S$, $d=0$ & $\dim\mathcal P$ & $\rho$ & translation classes\\
 \midrule
-$768/182$ & $2\cdot324$ & $169$ & $109$ & $2^{169+11}=2^{180}$\\
-$768/177$, table A & $2\cdot360$ & $146$ & $121$ & $2^{146+11}=2^{157}$\\
-$768/177$, table B & $2\cdot360$ & $157$ & $121$ & $2^{157+11}=2^{168}$\\
-$704/190$ & $2\cdot330$ & $122$ & $111$ & $2^{122+10}=2^{132}$\\
-$672/183$, each of four tables & $651$ ($q$ only) & $232$ & --- & $2^{232}$\\
+$768/182$ & $2\cdot324$ & $169$ & $109$ & $180$ & $48$ & $2^{132}$\\
+$768/177$, table A & $2\cdot360$ & $146$ & $121$ & $157$ & $72$ & $2^{85}$\\
+$768/177$, table B & $2\cdot360$ & $157$ & $121$ & $168$ & $72$ & $2^{96}$\\
+$704/190$ & $2\cdot330$ & $122$ & $111$ & $132$ & $66$ & $2^{66}$\\
+$672/183$, each table & $651$ ($q$ only) & $232$ & --- & $232$ & $105$ & $2^{127}$\\
 \bottomrule
 \end{tabular}
-\caption{Dimensions of the solution spaces. Each value was computed twice: by the generators, and by an independent program that reads entries, rows and triangles off the character-basis matrix of the witnesses.}
+\caption{Dimensions of the solution spaces, computed twice: by the generators, and by an independent program that reads entries, rows and triangles off the character-basis matrices of the witnesses. $\rho$ is the rank of the action of site translations; translation classes are counted up to a factor $2$, exactly for $672/183$ (computer-assisted).}
 \label{tab:dims}
 \end{table}
 
@@ -323,75 +284,73 @@ $672/183$, each of four tables & $651$ ($q$ only) & $232$ & --- & $2^{232}$\\
 \section{The graphs \texorpdfstring{$\srg(768,182,46,42)$}{srg(768,182,46,42)}}\label{sec:768-182}
 
 \begin{construction}\label{con:182}
-Take twelve sites $i=0,\dots,11$ in four groups $\{0,1,2\}$, $\{3,4,5\}$, $\{6,7,8\}$, $\{9,10,11\}$, and $m=6$.
+Take twelve sites $i=0,\dots,11$ in four groups $\{0,1,2\}$, $\{3,4,5\}$, $\{6,7,8\}$, $\{9,10,11\}$, and $m=6$ (Figure~\ref{fig:sites}(a)).
 \begin{itemize}
 \item \emph{Local graph.} $D=\{1,\allowbreak 2,\allowbreak 3,\allowbreak 4,\allowbreak 8,\allowbreak 12,\allowbreak 16,\allowbreak 17,\allowbreak 18,\allowbreak 19,\allowbreak 33,\allowbreak 34,\allowbreak 35,\allowbreak 37,\allowbreak 38,\allowbreak 39,\allowbreak 41,\allowbreak 42,\allowbreak 43,\allowbreak 45,\allowbreak 46,\allowbreak 47\}$, of size $22$.
 \item \emph{Same group.} $M_{ij}(x,y)=[x+y\in U]$ with $U=\{z: z_0=z_2,\ z_1=z_3,\ z_5=0\}$ of dimension $3$, so $U^\perp=\langle5,10,32\rangle$.
-\item \emph{Different groups.} Two rows with $e=0,1$ for each pair, given by Table~\ref{tab:182} and its images under $\rho=(0\,1\,2)(3\,7\,11)(4\,8\,9)(5\,6\,10)$. All labels are low (so $d=0$ throughout).
+\item \emph{Different groups.} Two top-bit rows with $e=0,1$ for each pair, given by Table~\ref{tab:182} and its images under $\rho_{182}=(0\,1\,2)(3\,7\,11)(4\,8\,9)(5\,6\,10)$. All labels are low, so $d=0$ throughout.
 \end{itemize}
+We call this graph A.
 \end{construction}
 
 The local eigenvalues are $14$ at $16$, $-10$ at $48$, $6$ on
 \[\{4,8,12\}\cup\{36,40,44\}\cup\{33,34,35,49,50,51\},\]
- and $-2$ elsewhere. The group blocks give, for each of the seven non-zero labels of $U^\perp$, a triangle on the three sites of a group with entries $+8$ and diagonal $-2$. The rows give $108$ skeleton triangles on the remaining $27$ low labels, $24$ of them on labels whose lifts have eigenvalues $-2$ and $6$, $12$ with eigenvalue $6$ on both lifts and $72$ with $-2$ on both. The quotient is $Q=14I_{12}-8(I_4\otimes J_3)+16J_{12}$, with eigenvalues $182,14^8,(-10)^3$. Theorem~\ref{thm:triangle} applies.
+and $-2$ elsewhere. The group blocks give, for each of the seven non-zero labels of $U^\perp$, a triangle on the three sites of a group with entries $+8$ and diagonal $-2$. The rows give $108$ skeleton triangles on the remaining $27$ low labels. Of these, $24$ are on labels whose two lifts have eigenvalues $-2$ and $6$, $12$ on labels with eigenvalue $6$ on both lifts, and $72$ on labels with $-2$ on both. The quotient is $Q=14I_{12}-8(I_4\otimes J_3)+16J_{12}$, with eigenvalues $182,14^8,(-10)^3$. So Theorem~\ref{thm:triangle} applies (computer-assisted check of the triangles in Section~\ref{sec:verification}).
 
-With $d=0$ fixed, the sign solutions are the cycle space of a connected cubic bipartite graph on the $108$ rows and the $108$ skeleton triangles, of dimension $324-216+1=109$. Allowing $d$ (Section~\ref{sec:families}) raises the dimension to $169$. On the $24$ mixed triangles $d$ is forced to vanish.
-
-The sites carry an action of the alternating group $A_4=V_4\rtimes\langle c\rangle$, where $V_4=\{e,x,y,xy\}$ and $cxc^{-1}=y$, $cyc^{-1}=xy$. Let site $3a+t$ correspond to $v_ac^t$, where $(v_0,v_1,v_2,v_3)=(e,x,y,xy)$ and $t\in\{0,1,2\}$. Then the groups are the left cosets of $\langle c\rangle$, and $\rho$ is left multiplication by $c$. Every one of the $108$ triples of sites from three different groups carries exactly one skeleton triangle. So the skeleton, read on sites, is invariant under left multiplication by all of $A_4$. The table itself, with its labels and signs, is invariant only under $\langle c\rangle$. Together with the involution that flips the top bit at every site, this generates the automorphism group of graph A, of order $6$.
+With $d=0$ fixed, the sign solutions are the cycle space of a connected cubic bipartite graph on the $108$ rows and the $108$ skeleton triangles, of dimension $324-216+1=109$. Allowing $d$ raises the dimension to $169$; on the $24$ mixed triangles $d$ is forced to vanish. Identify the sites with $A_4=V_4\rtimes\langle c\rangle$ by sending site $3a+t$ to $v_ac^t$, $(v_0,\dots,v_3)=(e,x,y,xy)$, $cxc^{-1}=y$, $cyc^{-1}=xy$. Then $\rho_{182}$ is left multiplication by $c$. The automorphism group of A has order $6$, generated by $\rho_{182}$ and by the translation by $h$ at every site.
 
 %=====================================================================
 \section{The graphs \texorpdfstring{$\srg(768,177,36,42)$}{srg(768,177,36,42)}}\label{sec:768-177}
 
 \begin{construction}\label{con:177}
-Take the same twelve sites and groups, and $m=6$.
+Take the same twelve sites and groups, and $m=6$ (Figure~\ref{fig:sites}(b)).
 \begin{itemize}
 \item \emph{Local graph.} $D=\{5,\allowbreak 6,\allowbreak 7,\allowbreak 9,\allowbreak 10,\allowbreak 11,\allowbreak 13,\allowbreak 14,\allowbreak 15,\allowbreak 32,\allowbreak 36,\allowbreak 40,\allowbreak 44,\allowbreak 48,\allowbreak 49,\allowbreak 50,\allowbreak 51\}$, of size $17$.
-\item \emph{All site pairs.} One row for each pair in a group and two rows with opposite $e$ for each pair in different groups, given by Table~\ref{tab:177} and its images under $\rho'=(0\,1\,2)(3\,4\,5)(6\,7\,8)(9\,10\,11)$. The first label always goes with the first site listed.
+\item \emph{All site pairs.} One top-bit row for each pair in a group, and two with opposite $e$ for each pair in different groups. They are given by Table~\ref{tab:177} and its images under $\rho_{177}=(0\,1\,2)(3\,4\,5)(6\,7\,8)(9\,10\,11)$, with the first label always at the first site listed.
 \end{itemize}
+We call this graph A.
 \end{construction}
 
-The local eigenvalues are $9$ at $16$ and $48$, $-7$ at $\{20,24,28\}\cup\{33,34,35,36,40,44,49,50,51\}$ and $1$ elsewhere. In each group the three single rows have $\sum e=1$, so by Lemma~\ref{lem:row} the label $h=32$ forms a triangle on the three sites of each group with sign product $-1$. Its local eigenvalue is $1=r-w$. The other $30$ low labels lie in $120$ skeleton triangles: $36$ of them use two groups and $84$ use three. The quotient is $Q=9I_{12}-8(I_4\otimes J_3)+16J_{12}$, with eigenvalues $177,9^8,(-15)^3$.
+The local eigenvalues are $9$ at $16$ and $48$, $-7$ at $\{20,24,28\}\cup\{33,34,35,36,40,44,49,50,51\}$, and $1$ elsewhere. In each group the three single rows have $\sum e=1$, so by Lemma~\ref{lem:row} the label $h=32$ forms a triangle on the three sites of each group with sign product $-1$ and local eigenvalue $1=r-w$. The other $30$ low labels lie in $120$ skeleton triangles. Of these, $36$ use two groups and $84$ use three. The quotient is $Q=9I_{12}-8(I_4\otimes J_3)+16J_{12}$, with eigenvalues $177,9^8,(-15)^3$.
 
-The main difference from Construction~\ref{con:182} is the treatment of the group blocks. A subspace block reserving a seven-label subspace for each group would force three labels with local eigenvalue $-7$ on a line. On each $z$ the three characters of a line sum to $3$ or $-1$, so their eigenvalues sum to at least $-17$ over a $17$-set, while three eigenvalues $-7$ sum to $-21$. So that option is closed. The single rows reserve only the label $h$.
+\begin{remark}
+A subspace or coset block inside the groups, as in Construction~\ref{con:182}, is not possible here. It would put three labels with eigenvalue $-7$ on a line. But the three characters of a line sum to $3$ or $-1$ at every point, so over a $17$-set their eigenvalues sum to at least $-17>-21$.
+\end{remark}
 
-A second skeleton (table B, $120$ rows, in the supplementary files) uses $108$ entries with $d=1$. Its witness has trivial automorphism group.
+A second skeleton (table B, with $108$ entries having $d=1$) is given only as data in the repository, together with its witness B, which has trivial automorphism group.
 
 %=====================================================================
 \section{The graphs \texorpdfstring{$\srg(704,190,54,50)$}{srg(704,190,54,50)}}\label{sec:704}
 
 \begin{construction}\label{con:704}
-Take sites $\Z_{11}$ and $m=6$.
+Take sites $\Z_{11}$ and $m=6$ (Figure~\ref{fig:sites}(c)).
 \begin{itemize}
 \item \emph{Local graph.} $D=\{16,\allowbreak 17,\allowbreak 18,\allowbreak 20,\allowbreak 21,\allowbreak 23,\allowbreak 24,\allowbreak 25,\allowbreak 26,\allowbreak 30,\allowbreak 32,\allowbreak 33,\allowbreak 34,\allowbreak 35,\allowbreak 36,\allowbreak 37,\allowbreak 40,\allowbreak 42,\allowbreak 44,\allowbreak 47,\allowbreak 48,\allowbreak 49,\allowbreak 50,\allowbreak 52,\allowbreak 53,\allowbreak 54,\allowbreak 56,\allowbreak 58,\allowbreak 59,\allowbreak 61\}$, of size $30$.
-\item \emph{All site pairs.} Order a pair as $(i,i+j)$ with $j\in\{1,\dots,5\}$ and use the two rows of Table~\ref{tab:704} with this $j$.
+\item \emph{All site pairs.} Order a pair as $(i,i+j)$ with $j\in\{1,\dots,5\}$ and use the two top-bit rows of Table~\ref{tab:704} with this $j$.
 \end{itemize}
-Translation $i\mapsto i+1$ is an automorphism.
+We call this graph A. Translation $i\mapsto i+1$ is an automorphism.
 \end{construction}
 
-The local eigenvalues are $-10$ at $16,32,48$, $6$ at the fifteen labels
-\[
- \{\,w+16(ab+ad+cd)+32(ad+bc) : 0\ne w=(a,b,c,d)\in\F_2^4\,\},
-\]
-and $-2$ elsewhere. The two quadratic forms $ab+ad+cd$ and $ad+bc$ and their sum are bent functions on $\F_2^4$. The quotient is $Q=14I_{11}+16J_{11}$, with eigenvalues $190$ and $14^{10}$. Each of the $15$ labels with eigenvalue $6$ lies in a triangle with sign product $-1$. There are $55$ such triangles, odd as Corollary~\ref{cor:parity} requires. Table~\ref{tab:704tri} lists the triangles up to translation and toggling of the top bit. With these, Theorem~\ref{thm:triangle} applies.
+The local eigenvalues are $-10$ at $16,32,48$, and $6$ at the fifteen labels $z+16(z_0z_1+z_0z_3+z_2z_3)+32(z_0z_3+z_1z_2)$, where $0\ne z=z_0+2z_1+4z_2+8z_3$ and the brackets are evaluated in $\F_2$. They are $-2$ elsewhere. The two quadratic forms and their sum are bent functions on $\F_2^4$~\cite{Rothaus1976}. The quotient is $Q=14I_{11}+16J_{11}$, with eigenvalues $190$ and $14^{10}$. Each of the $15$ labels with eigenvalue $6$ lies in a triangle with sign product $-1$. There are $55$ such triangles, an odd number, as Corollary~\ref{cor:parity} requires for $55$ blocks of degree $16$. Table~\ref{tab:704tri} lists the triangles up to translation and toggling of the top bit.
 
 %=====================================================================
 \section{The graphs \texorpdfstring{$\srg(672,183,54,48)$}{srg(672,183,54,48)}}\label{sec:672}
 
-Here the sites have $32$ points, $m=5$, and the blocks between sites are plain rows and plane blocks, so again $w=8$.
+Here $m=5$, and the blocks are plain rows and plane blocks, so again $w=8$.
 
 \begin{construction}\label{con:672}
-Take as sites the group $G=C_7\rtimes C_3$, with $(a,b)\in\Z_7\times\Z_3$ encoded as $a+7b$ and product $(a,b)*(c,e)=(a+2^bc\bmod7,\ b+e\bmod3)$. Sites with the same first coordinate form a group of three.
+Take as sites the group $G=C_7\rtimes C_3$, with $(a,b)\in\Z_7\times\Z_3$ encoded as $a+7b$ and product $(a,b)*(a',b')=(a+2^ba'\bmod7,\ b+b'\bmod3)$. Sites with the same first coordinate form a group of three (Figure~\ref{fig:sites}(d)).
 \begin{itemize}
 \item \emph{Local graph.} $D=\{z\ne0:\ 7\cdot z=11\cdot z=0\}$, of size $7$: four disjoint copies of $K_8$.
 \item \emph{Same group.} The plane block of Lemma~\ref{lem:plane} with $P=\{4,12,20,28\}=4+\langle8,16\rangle$ and $q_p=1$ only at $p=12$.
-\item \emph{Different groups.} Orient the pair as $(i,i*d)$ with $d$ in the first column of Table~\ref{tab:672} (the nine values and their inverses partition the eighteen sites outside $\{0,7,14\}$) and use the plain row in that line.
+\item \emph{Different groups.} Orient the pair as $(i,i*\tau)$ with $\tau$ in the first column of Table~\ref{tab:672}, and use the plain row in that line. The nine values of $\tau$ and their inverses partition the eighteen sites outside $\{0,7,14\}$.
 \end{itemize}
-Left translation by $G$ is an automorphism.
+We call this graph A. Left translation by $G$ is an automorphism.
 \end{construction}
 
-The degree is $7+2\cdot16+18\cdot8=183$. The quotient is $Q=-9I_{21}+8(I_7\otimes J_3)+8J_{21}$, with eigenvalues $183$, $15^6$ and $(-9)^{14}$. The local eigenvalues are $7=r-w$ on $S=\{7,11,12\}$ and $-1=s+w$ on the other $28$ labels, so there are no isolated characters. Each label $p\in P$ gives a triangle on the three sites of every group. Its sign product is $-1$ exactly for $p=12\in S$. The other $27$ labels lie in the triangles of Table~\ref{tab:672tri}, translated by $G$. Their sign products are $-1$ exactly on the labels of $S$. So Theorem~\ref{thm:triangle} applies.
+The degree is $7+2\cdot16+18\cdot8=183$. The quotient is $Q=-9I_{21}+8(I_7\otimes J_3)+8J_{21}$, with eigenvalues $183$, $15^6$ and $(-9)^{14}$. The local eigenvalues are $7=r-w$ on $S=\{7,11,12\}$ and $-1=s+w$ on the other $28$ labels, so there are no isolated characters. Each label $p\in P$ gives a triangle on the three sites of every group, with sign product $-1$ exactly for $p=12\in S$. The other $27$ labels lie in the triangles of Table~\ref{tab:672tri}, translated by $G$, with sign product $-1$ exactly on the labels of $S$.
 
-By Remark~\ref{rem:nolift}, the sign changes form the cycle space of a bipartite graph with $210$ site pairs, $217$ triangles and $651$ couplings. It has eight components: one $K_{3,4}$ for each group, and one more. Its dimension is $651-427+8=232$. Each of four different tables (the one printed here and three in the supplementary files) gives $2^{232}$ labeled graphs.
+Here there are no lifts. A set of sign changes preserves the hypotheses exactly when it changes an even number of signs in every block (a plain row stays even, a plane block odd) and in every triangle. These sets are the cycles of the bipartite graph whose vertices are the $210$ site pairs and the $217$ triangles and whose edges are the $651$ couplings. That graph has eight components, one $K_{3,4}$ for each group and one more, so the dimension is $651-427+8=232$. Different sign lists give different labeled graphs. The tables of three further templates, with witnesses B, C, D, and a sign change E of A, are given only as data in the repository.
 
 %=====================================================================
 \section{Automorphisms and isomorphism classes}\label{sec:iso}
@@ -400,12 +359,12 @@ By Remark~\ref{rem:nolift}, the sign changes form the cycle space of a bipartite
 \centering
 \begin{tabular}{llrrr}
 \toprule
-Parameters & Graph & $|\Aut|$ & four-cliques & clique number\\
+parameters & graph & $|\Aut|$ & $4$-cliques & clique number\\
 \midrule
 $(768,182,46,42)$ & A & $6$ & $3{,}226{,}752$ & $12$\\
  & B & $2$ & $3{,}226{,}752$ & $12$\\
  & C & $2$ & $3{,}225{,}216$ & $12$\\
- & lifted witness & $1$ & $3{,}224{,}448$ & $12$\\
+ & L (lifted) & $1$ & $3{,}224{,}448$ & $12$\\
 $(768,177,36,42)$ & A & $6$ & $1{,}218{,}432$ & $8$\\
  & B & $1$ & $1{,}246{,}592$ & $8$\\
 $(704,190,54,50)$ & A & $11$ & $4{,}744{,}608$ & $8$\\
@@ -417,156 +376,213 @@ $(672,183,54,48)$ & A & $21$ & $4{,}649{,}400$ & $10$\\
  & E & $1$ & $4{,}653{,}496$ & $10$\\
 \bottomrule
 \end{tabular}
-\caption{Named witnesses. For $(672,183,54,48)$, graphs A--D come from the four tables and E is a sign change of A. Clique numbers computed with Cliquer through igraph.}
+\caption{Witnesses. Graph A of each parameter set is defined by the printed tables. The others are members of the same families given as data in the repository. Automorphism groups by nauty~\cite{nauty} and Bliss~\cite{JunttilaKaski2007}, and clique numbers by Cliquer~\cite{Ostergard2002} through igraph~\cite{CsardiNepusz2006}.}
 \label{tab:witness}
 \end{table}
 
-The witnesses of each parameter set are distinguished by their numbers of four-cliques, except the $(768,182,46,42)$ witnesses A and B, which are separated by the minimum number of four-cliques through an edge.
-
-The lower bounds on isomorphism classes in Theorem~\ref{thm:main} come from canonical labelings computed with nauty~\cite{nauty}. In every family all tested graphs were pairwise non-isomorphic:
+The witnesses of each parameter set are distinguished by their numbers of $4$-cliques, except the $(768,182,46,42)$ witnesses A and B. Those are separated by the minimum number of $4$-cliques through an edge ($240$ and $242$). Canonical labelings computed with nauty~\cite{nauty} show that all tested members are pairwise non-isomorphic:
 \begin{itemize}
-\item $(768,182,46,42)$: the three witnesses, $40$ random members with $d=0$, the lifted witness and $15$ random lifted members, $59$ graphs in all;
-\item $(768,177,36,42)$: the two witnesses and $15$ random members of each table, $32$ graphs;
-\item $(704,190,54,50)$: the two witnesses and $20$ random members, $22$ graphs;
-\item $(672,183,54,48)$: the five witnesses and six random members of each of the four tables, $29$ graphs.
+\item $(768,182,46,42)$: three witnesses, $40$ random members with $d=0$, the lifted witness and $15$ random lifted members, $59$ graphs in all;
+\item $(768,177,36,42)$: two witnesses and $15$ random members of each table, $32$ graphs;
+\item $(704,190,54,50)$: two witnesses and $20$ random members, $22$ graphs;
+\item $(672,183,54,48)$: five witnesses and six random members of each of four tables, $29$ graphs.
 \end{itemize}
-Typical members have trivial automorphism group. The exceptions: members of the $(768,182,46,42)$ family with $d=0$ have $|\Aut|=2$; in $(704,190,54,50)$, $\Aut(A)=\Z_{11}$ is the site translation; and in $(672,183,54,48)$, A, C and D have $\Aut=G$ acting by left translation and B has $G\times C_2$. No graph found is vertex-transitive. We do not know how many isomorphism classes the families contain. A lemma recovering the site partition from the graph would turn the labeled counts $2^{132}$ to $2^{232}$ into explicit lower bounds.
+In the three families with top-bit rows, the translation by $h$ at every site is an automorphism of every member with all $d=0$. All $40$ sampled members of $(768,182,46,42)$ with $d=0$ have $|\Aut|=2$, and the other sampled members have trivial automorphism group. In $(672,183,54,48)$, A, C and D have $\Aut=G$ acting by left translation, B has $G\times C_2$, and the random members have trivial or small groups. No graph found is vertex-transitive.
 
 %=====================================================================
 \section{Cliques and \texorpdfstring{$\pg(19,9,5)$}{pg(19,9,5)}}\label{sec:clique}
 
-Brouwer's table marks $(704,190,54,50)$ with a possible partial geometry $\pg(19,9,5)$, whose point graph would have these parameters and whose lines would be $20$-cliques, meeting the Delsarte--Hoffman bound $1-k/s=20$.
+Brouwer's table marks $(704,190,54,50)$ with a possible partial geometry $\pg(19,9,5)$~\cite{Bose1963}. Its point graph would have these parameters, and its lines would be $20$-cliques meeting the Delsarte--Hoffman bound $1-k/s=20$~\cite{Delsarte1973,BrouwerHaemers2012}.
 
 \begin{proposition}\label{prop:clique}
 No graph of the family of Section~\ref{sec:704} contains a $20$-clique.
 \end{proposition}
 
 \begin{proof}
-Let $z$ be the indicator of a $20$-clique and write $z=\frac{20}{704}\mathbf 1+z'$. Then $380=z^\top Mz\le190\cdot\frac{400}{704}+14\bigl(20-\frac{400}{704}\bigr)=380$, so $z'$ lies in the $14$-eigenspace and is orthogonal to the $(-10)$-eigenspace. This contains the characters $16,32,48$ at every site (they are isolated with value $-10$). So at each site the clique meets the four cosets of $\langle1,2,4,8\rangle$ equally often. Each coset is a coclique, because $D\subseteq[16,63]$. Hence every occupied site carries exactly four clique vertices, one per coset, and exactly five sites are occupied.
+Let $z$ be the indicator of a $20$-clique and write $z=\frac{20}{704}\mathbf 1+z'$. Then $380=z^\top Mz\le190\cdot\frac{400}{704}+14\bigl(20-\frac{400}{704}\bigr)=380$. In the equality case of the Delsarte bound $z'$ lies in the $14$-eigenspace, so it is orthogonal to the characters $16,32,48$ at every site, which are isolated with value $-10$. So at each site the clique meets the four cosets of $\langle1,2,4,8\rangle$ equally often. Each coset is a coclique, because $D\subseteq[16,63]$. Hence every occupied site carries four clique vertices, one per coset, and exactly five sites are occupied.
 
-Let $i$ and $i+j$ be occupied, $1\le j\le5$. Two clique vertices at one of the sites with the same top bit differ by some $z$ with $z_{16}=1$, $z_{32}=0$ (bit values written as place values). Since the other site carries clique vertices of both top bits, both rows of the pair are used, and $z$ must be orthogonal to the low parts of all six labels on its side. For $j=1,2,3,5$ one side admits no such $z$, and only $j=4$ survives. This depends only on the low skeleton, which the family does not change. The site pairs at distance $\pm4$ form an $11$-cycle on $\Z_{11}$, which has no triangle, let alone five pairwise adjacent sites.
+Let $i$ and $i+j$ be occupied, $1\le j\le5$. Two clique vertices at one of these sites with the same top bit differ by a vector $z$ with $z_4=1$ and $z_5=0$. The other site carries clique vertices of both top bits, so both rows of the pair are used, and $z$ must be orthogonal to the low parts of all six labels on its side. For $j=1,2,5$ no such $z$ exists on the side of $i$, and for $j=3$ none on the side of $i+j$ (Table~\ref{tab:704}; computer-assisted check in Section~\ref{sec:verification}). This depends only on the low skeleton, which the family does not change. The site pairs at distance $\pm4$ form an $11$-cycle on $\Z_{11}$, which has no triangle, let alone five pairwise adjacent sites.
 \end{proof}
 
-The witnesses have clique numbers $8$ and $9$, and random members have $8$ or $9$. The question of whether $\pg(19,9,5)$ exists is untouched.
+The witnesses have clique numbers $8$ and $9$, and so do all random members checked. Whether $\pg(19,9,5)$ exists remains open.
 
 %=====================================================================
 \section{Reach of the method}\label{sec:reach}
 
-How far does the triangle mechanism reach in Brouwer's table? We test every parameter set with $v\le1300$ listed as open in~\cite{BrouwerTable}, at every site size $2^m$ with $n=v/2^m\ge3$, and with $w=(r-s)/3$. Complementation preserves $r-s$ and the whole setting, so complementary parameter sets always get the same verdict.
+How far does the mechanism reach in Brouwer's table? We test every parameter set with $v\le1300$ listed as open in~\cite{BrouwerTable} (snapshot of 9 December 2026), at every site size $2^m$ with $n=v/2^m\ge3$, with $w=(r-s)/3$ and Cayley graphs at the sites.
 
-\subsection{Top-bit rows}
-Top-bit rows have $w=2^{m-3}$, so their lifts carry extra structure.
-
-\begin{proposition}\label{prop:reach}
-Let $\Gamma$ satisfy Theorem~\ref{thm:triangle} with parameters open in~\cite{BrouwerTable}, with a Cayley graph $\Cay(\F_2^m,D_i)$ at each site $i$ and all blocks between sites made of top-bit rows (any number per pair of sites). Then $\Gamma$ has parameters $(704,190,54,50)$, $(768,177,36,42)$ or $(768,182,46,42)$.
-\end{proposition}
-
-\begin{proof}
-Let site $i$ lie in $\rho$ rows. Each row has three entries at $i$, and each low label used by an entry carries exactly two entry ends, one for each lift, because each lift lies in a single triangle. So $3\rho/2$ low labels are used, $\rho$ is even and $3\rho/2\le2^{m-1}-1$. The degree is $k=|D_i|+w\rho$. The $3\rho$ lifts of used labels, and possibly $h$, have local eigenvalue $r-w$ or $s+w$, and all other non-zero characters have $r$ or $s$ (Remark~\ref{rem:local}). Parseval, $\sum_{u\ne0}\lambda_i(u)=-|D_i|$ and $\sum_{u\ne0}\lambda_i(u)^2=2^m|D_i|-|D_i|^2$, leaves no possible site for any open parameter set except the three realized ones, $(576,150,30,42)$ and $(640,153,44,34)$ (and their complements). For these two, an exact integer-programming search over $D_i$ with the prescribed values and lift structure (four site types in all) finds no solution. For example, the uniform type of $(640,153,44,34)$ would be a Cayley graph on $\F_2^6$ with spectrum $9,1^{54},(-7)^9$, hence strongly regular with $\lambda=-4$.
-\end{proof}
-
-Section~\ref{sec:672} shows that the restriction matters: there plain rows and plane blocks on $\F_2^5$ give $w=8=2^{5-2}$.
-
-\subsection{A screen for flat blocks}\label{sec:screen}
-Now let every block be $w$-flat, of any kind, and let the sites carry Cayley graphs. The screen applies, in order:
-\begin{enumerate}
-\item \emph{Parseval.} Lemma~\ref{lem:count} gives the number of triangle characters at a site from its block degrees. The local identities $\sum_{u\ne0}\lambda_i(u)=-|D_i|$ and $\sum_{u\ne0}\lambda_i(u)^2=2^m|D_i|-|D_i|^2$ must hold with values in $\{r,s\}$ on isolated characters and in $\{r-w,s+w\}$ on triangle characters.
-\item \emph{Quotient and multiplicity.} The quotient $Q=\mathrm{diag}(|D_i|)+(\delta_{ij})$ has traces $\sum_i|D_i|=k+q_rr+q_ss$ and $\sum_i(|D_i|^2+\sum_j\delta_{ij}^2)=k^2+q_rr^2+q_ss^2$, where $q_r+q_s=n-1$. The multiplicity of $r$ in $\Gamma$ is $q_r+\sum_i(a_i+\frac13(2b^-_i+b^+_i))$, where site $i$ has $a_i$ isolated characters with value $r$, $b^-_i$ triangle characters with value $r-w$ and $b^+_i$ with value $s+w$.
-\item \emph{Block parity} (Corollary~\ref{cor:parity}).
-\item \emph{Local search.} For $2^m\le64$, an exact search for each $D_i$ with the prescribed value counts.
-\end{enumerate}
-Steps 2 and 3 form an integer program in the numbers of sites of each type. All open parameter sets with $v\le1300$ fail step 1 at every site size, except those in Table~\ref{tab:fate}. The table records where the rest stop.
-
-\begin{table}[h]
-\centering
-\footnotesize\setlength{\tabcolsep}{4pt}
-\begin{tabular}{llll}
-\toprule
-parameters & $2^m$ & $w$ & outcome\\
-\midrule
-$(208,45,8,10)$; $(352,36,0,4)$; $(352,39,6,4)$; $(736,168,32,40)$ & $16$, $32$ & $4,8$ & step 2\\
-$(704,37,0,2)$; $(1216,135,6,16)$; $(1216,585,276,286)$; $(1216,594,294,286)$ & $64$ & $4,8,12$ & step 2\\
-$(640,210,66,70)$, $(640,213,72,70)$ & $128$ & $8$ & step 2\\
-$(576,175,46,56)$; $(640,153,44,34)$; $(640,210,66,70)$; $(640,213,72,70)$ & $64$ & $8$ & step 3\\
-$(960,126,6,18)$; $(1216,162,18,22)$; $(1216,165,24,22)$ & $64$ & $8$ & step 3\\
-$(288,41,4,6)$, $(288,42,6,6)$ & $32$ & $4$ & Proposition~\ref{prop:288}\\
-$(960,137,28,18)$ & $64$ & $8$ & Proposition~\ref{prop:960}\\
-$\mathbf{(672,183,54,48)}$ & $32$ & $8$ & realized\\
-$\mathbf{(704,190,54,50)}$, $\mathbf{(768,177,36,42)}$, $\mathbf{(768,182,46,42)}$ & $64$ & $8$ & realized\\
-$(448,162,66,54)$ & $64$ & $8$ & open\\
-$(576,150,30,42)$, $(576,200,64,72)$, $(576,225,84,90)$, $(576,250,106,110)$ & $64$ & $8$ & open\\
-$(640,153,44,34)$, $(896,180,36,36)$ & $128$ & $8$ & open (steps 1--3)\\
-$(768,236,100,60)$, $(1024,378,162,126)$ & $256$ & $16$ & open (steps 1--3)\\
-\bottomrule
-\end{tabular}
-\caption{Open parameter sets (smaller degree of each complementary pair) that pass step 1 of the screen for some site size, and where they stop. The two realized sets on $768$ vertices also pass at sites of size $128$ and $256$. ``Open'' means that the screen does not decide; these are targets, not constructions.}
-\label{tab:fate}
-\end{table}
-
-For example, for $(1216,162,18,22)$, $(1216,165,24,22)$ and $(960,126,6,18)$ the screen leaves a single site type, with $m=6$, $w=8$ and $\sum_j\delta_{ij}^2=64(n-1)$ for block degrees summing to $8(n-1)$. By Cauchy--Schwarz with equality every block has degree $8$. So every $\nu_{ij}$ is even, and the number of triangles with product $-1$ must be even. But these triangles are the ones through the characters with value $r-w$, and there are $19\cdot45/3=285$, $19\cdot21/3=133$ and $15\cdot49/3=245$ of them.
-
-\subsection{Rigid blocks}
-Blocks of the smallest possible degree are cosets, and this finishes two more parameter sets.
-
-\begin{lemma}\label{lem:tight}
-A $w$-flat block of degree $\delta=2^{m-3}$ with $w=2^{m-3}$ is the indicator of an affine subspace of codimension $3$ in $\F_2^m\times\F_2^m$. Its $7$ couplings are the non-zero vectors $(u,\varphi(u))$, $u\in\Pi$, of the graph of a linear isomorphism $\varphi$ between $3$-dimensional subspaces $\Pi$ and $\Pi'$ of the two sites. The signs are $(-1)^{\ell(u)}$ for a linear functional $\ell$ on $\Pi$.
+\subsection{Counting and parity}
+\begin{lemma}[Coupling count]\label{lem:count}
+A $w$-flat block between sites of size $2^m$ has exactly $N_{ij}=Q_{ij}(2^m-Q_{ij})/w^2$ couplings.
 \end{lemma}
 
 \begin{proof}
-Viewed as a function on $\F_2^{2m}$ the block has support of size $2^{2m-3}$ and Fourier support of size $8$. This is equality in the uncertainty principle $|\mathrm{supp}\,f|\cdot|\mathrm{supp}\,\hat f|\ge2^{2m}$, which characterizes multiples of characters times indicators of cosets of subgroups. Couplings join non-constant characters, so the $3$-dimensional annihilator projects injectively to both sides.
+Parseval for the block: $2^mQ_{ij}=\sum_{u,v}T_{(i,u),(j,v)}^2=Q_{ij}^2+N_{ij}w^2$.
 \end{proof}
 
-\begin{proposition}\label{prop:960}
-$(960,137,28,18)$ and its complement are not realized by flat blocks.
+With Cayley graphs at the sites, the $(i,i)$ blocks of $T$ are diagonal. So under Theorem~\ref{thm:triangle} every character in a triangle has exactly two couplings, at two different sites, and every isolated character has none. If all blocks are $w$-flat, site $i$ therefore has exactly $\frac12\sum_{j\ne i}N_{ij}$ characters in triangles.
+
+\begin{lemma}[Origin parity]\label{lem:origin}
+If the $(i,j)$ block of $T$ has constant entry $Q_{ij}$ and $N_{ij}$ further non-zero entries, all $\pm w$, of which $\nu_{ij}$ are negative, then $Q_{ij}+w(N_{ij}-2\nu_{ij})\in\{0,2^m\}$.
+\end{lemma}
+
+\begin{proof}
+$M_{ij}(0,0)=2^{-m}\sum_{u,v}T_{(i,u),(j,v)}$, which is $0$ or $1$.
+\end{proof}
+
+\begin{corollary}[Block parity]\label{cor:parity}
+Let every block be $w$-flat, where $w$ divides $2^{m-2}$. Then the parity of $\nu_{ij}$ depends only on $Q_{ij}$. Under Theorem~\ref{thm:triangle} with Cayley graphs at the sites, the number of triangles with sign product $-1$ is congruent to $\sum_{i<j}\nu_{ij}$ modulo $2$.
+\end{corollary}
+
+\begin{proof}
+By Lemmas~\ref{lem:origin} and~\ref{lem:count}, $\nu_{ij}=(Q_{ij}+wN_{ij}-\epsilon2^m)/(2w)$ with $\epsilon\in\{0,1\}$. The two values differ by $2^{m-1}/w$, which is even. Every coupling lies in exactly one triangle, and a triangle has product $-1$ exactly when it has an odd number of negative couplings.
+\end{proof}
+
+For $m=6$ and $w=8$, blocks of degree $8$ or $32$ have an even number of negative couplings, and blocks of degree $16$ or $24$ an odd number. For $m=5$ and $w=8$, plain rows are even and plane blocks odd; at $672$ the $21$ plane blocks match the $21$ triangles with product $-1$.
+
+\subsection{Top-bit rows}
+Top-bit rows have $w=2^{m-3}$, and their lifts carry extra structure.
+
+\begin{proposition}[computer-assisted]\label{prop:reach}
+Let $\Gamma$ satisfy Theorem~\ref{thm:triangle} with parameters open in~\cite{BrouwerTable} and $v\le1300$, with Cayley graphs at the sites and all blocks between sites made of top-bit rows (any number per pair of sites). Then $\Gamma$ has parameters $(704,190,54,50)$, $(768,177,36,42)$ or $(768,182,46,42)$.
 \end{proposition}
 
 \begin{proof}
-Here $m=6$, $n=15$, $w=8$, and the screen leaves two site types, both with $|D_i|=25$ and all fourteen blocks of degree $8$. By Lemma~\ref{lem:tight}, at each site the fourteen blocks give fourteen planes of $\mathrm{PG}(5,2)$ covering the $49$ triangle characters twice and missing the other $14$. In type $(1,0)$, one character has value $17$ and all triangle characters have value $1$. In type $(0,3)$, three triangle characters have value $9=r-w$. An exact search for $D_i$ together with the fourteen planes finds no configuration of type $(1,0)$, and one of type $(0,3)$. So every site has type $(0,3)$, and there are $15\cdot3/3=15$ triangles with product $-1$. Since all blocks have degree $8$, this number must be even (Corollary~\ref{cor:parity}).
+Let site $i$ lie in $\kappa$ rows. Each row has three entries at $i$, and each entry couples both lifts of its low label. Each lift lies in exactly one triangle and so has exactly two couplings. Hence every low label used at $i$ lies in exactly two entries, $3\kappa/2$ low labels are used, $\kappa$ is even and $3\kappa/2\le2^{m-1}-1$. The degree is $k=|D_i|+w\kappa\le2^m-1+w\kappa$. The $3\kappa$ lifts of used labels, and possibly $h$, have local eigenvalue $r-w$ or $s+w$, and all other non-zero characters have $r$ or $s$ (Remark~\ref{rem:local}). For every open parameter set except the three realized ones, $(576,150,30,42)$ and $(640,153,44,34)$, the local Parseval identities $\sum_{u\ne0}\theta_i(u)=-|D_i|$ and $\sum_{u\ne0}\theta_i(u)^2=2^m|D_i|-|D_i|^2$ leave no possible site. For these two, an exact integer-programming search over $D_i$ with the prescribed values and lift structure finds none.
 \end{proof}
 
-\begin{proposition}\label{prop:288}
-$(288,41,4,6)$, $(288,42,6,6)$ and their complements are not realized by flat blocks.
+For example, the uniform site of $(640,153,44,34)$ would be a Cayley graph on $\F_2^6$ with spectrum $9,1^{54},(-7)^9$, hence strongly regular with $\lambda=-4$. The complements of the three realized parameter sets are not reached by top-bit rows. Section~\ref{sec:672} shows that the restriction to top-bit rows matters.
+
+\subsection{A screen for flat blocks}\label{sec:screen}
+Now let every block be $w$-flat, of any kind. Complementing a graph replaces $T$ by $-I-T$ on the non-constant characters, so it preserves flatness and flips every triangle's sign product. Hence complementary parameter sets get the same verdict in this screen. The screen applies, in order:
+\begin{enumerate}
+\item \emph{Parseval.} Lemma~\ref{lem:count} gives the number of triangle characters at a site from its block degrees. The local Parseval identities must hold, with values in $\{r,s\}$ on isolated characters and in $\{r-w,s+w\}$ on triangle characters.
+\item \emph{Quotient and multiplicity.} Write $Q=\mathrm{diag}(|D_i|)+(Q_{ij})_{i\ne j}$. Its traces satisfy $\sum_i|D_i|=k+\varphi_rr+\varphi_ss$ and $\sum_i(|D_i|^2+\sum_jQ_{ij}^2)=k^2+\varphi_rr^2+\varphi_ss^2$, where $\varphi_r+\varphi_s=n-1$. The multiplicity of $r$ in $\Gamma$ is $\varphi_r+\sum_i(a_i+\frac13(2b^-_i+b^+_i))$. Here site $i$ has $a_i$ isolated characters with value $r$, $b^-_i$ triangle characters with value $r-w$ and $b^+_i$ with value $s+w$; we call $(a_i,b^-_i)$ the \emph{type} of the site.
+\item \emph{Block parity} (Corollary~\ref{cor:parity}).
+\item \emph{Local search.} For $2^m\le64$, an exact search for each $D_i$ with the prescribed value counts.
+\end{enumerate}
+Steps 2 and 3 form an integer program in the numbers of sites of each type. All open parameter sets with $v\le1300$ fail step 1 at every site size, except those in Table~\ref{tab:fate} (computer-assisted). The table records where the rest stop.
+
+\begin{table}[h]
+\centering
+\footnotesize
+\begin{tabular}{lll}
+\toprule
+parameters & site size ($w$) & outcome\\
+\midrule
+$(208,45,8,10)$ & $16$ ($4$) & step 2\\
+$(288,41,4,6)$, $(288,42,6,6)$ & $32$ ($4$) & Proposition~\ref{prop:288}\\
+$(352,36,0,4)$, $(352,39,6,4)$ & $32$ ($4$) & step 2\\
+$(448,162,66,54)$ & $64$ ($8$) & open\\
+$(576,150,30,42)$, $(576,200,64,72)$, & $64$ ($8$) & open\\
+$(576,225,84,90)$, $(576,250,106,110)$ & & \\
+$(576,175,46,56)$ & $64$ ($8$) & step 3\\
+$(640,153,44,34)$ & $64$ / $128$ ($8$) & step 3 / open (steps 1--3)\\
+$(640,210,66,70)$, $(640,213,72,70)$ & $64$ / $128$ ($8$) & step 3 / step 2\\
+$\mathbf{(672,183,54,48)}$ & $32$ ($8$) & realized\\
+$(704,37,0,2)$ & $64$ ($4$) & step 2\\
+$\mathbf{(704,190,54,50)}$ & $64$ ($8$) & realized\\
+$(736,168,32,40)$ & $32$ ($8$) & step 2\\
+$\mathbf{(768,177,36,42)}$, $\mathbf{(768,182,46,42)}$ & $64$, $128$, $256$ ($8$) & realized\\
+$(768,236,100,60)$ & $256$ ($16$) & open (steps 1--3)\\
+$(896,180,36,36)$ & $128$ ($8$) & open (steps 1--3)\\
+$(960,126,6,18)$ & $64$ ($8$) & step 3\\
+$(960,137,28,18)$ & $64$ ($8$) & Proposition~\ref{prop:960}\\
+$(1024,378,162,126)$ & $256$ ($16$) & open (steps 1--3)\\
+$(1216,135,6,16)$ & $64$ ($8$) & step 2\\
+$(1216,162,18,22)$, $(1216,165,24,22)$ & $64$ ($8$) & step 3\\
+$(1216,585,276,286)$, $(1216,594,294,286)$ & $64$ ($12$) & step 2\\
+\bottomrule
+\end{tabular}
+\caption{Open parameter sets (smaller degree of each complementary pair) that pass step 1 of the flat-block screen for some site size, and where they stop. ``Open'' means that the screen does not decide; these are targets, not constructions.}
+\label{tab:fate}
+\end{table}
+
+For example, for $(1216,162,18,22)$, $(1216,165,24,22)$ and $(960,126,6,18)$ the screen leaves a single site type, with $m=6$, $w=8$ and $\sum_jQ_{ij}^2=64(n-1)$ for block degrees summing to $8(n-1)$. By Cauchy--Schwarz with equality every block has degree $8$. So every $\nu_{ij}$ is even, and the number of triangles with product $-1$ must be even. But these triangles are the ones through the characters with value $r-w$, and there are $19\cdot45/3=285$, $19\cdot21/3=133$ and $15\cdot49/3=245$ of them.
+
+\subsection{Rigid blocks}
+Blocks of the smallest possible degree are cosets. This settles two more parameter sets.
+
+\begin{lemma}\label{lem:tight}
+A $w$-flat block of degree $2^{m-3}$ with $w=2^{m-3}$ is the indicator of an affine subspace of codimension $3$ in $\F_2^m\times\F_2^m$. Its $7$ couplings are the non-zero vectors $(u,\varphi(u))$, $u\in\Pi$, of the graph of a linear isomorphism $\varphi$ between $3$-dimensional subspaces $\Pi$ and $\Pi'$ of the two sites, and its signs are $(-1)^{\ell(u)}$ for a linear functional $\ell$ on $\Pi$.
+\end{lemma}
+
+\begin{proof}
+Let $f$ be the block as a function on $\F_2^{2m}$, with support $S$ of size $2^{2m-3}$ and normalized Fourier transform $\hat f$. Then $\hat f(0)=1/8$, and by Lemma~\ref{lem:count} $|\hat f|=1/8$ on a set $F$ of $8$ points including $0$, with $\hat f=0$ elsewhere. For $a\in F$, $|\hat f(a)|=\hat f(0)$ means that $\chi_a$ is constant on $S$. So $S$ lies in a coset of the annihilator of $\langle F\rangle$, which has dimension at least $3$. That coset has at most $2^{2m-3}=|S|$ elements, so $S$ equals it, and $\langle F\rangle=F$ is a $3$-dimensional subspace. Couplings join non-constant characters, so $F$ projects injectively to both sides.
+\end{proof}
+
+\begin{proposition}[computer-assisted]\label{prop:960}
+$(960,137,28,18)$ and its complement are not realized by flat blocks with Cayley graphs at the sites.
 \end{proposition}
 
 \begin{proof}
-Here $m=5$, $n=9$, $w=4$, and the screen forces every block to have degree $4$, so Lemma~\ref{lem:tight} applies with planes of $\mathrm{PG}(4,2)$. Each site has $28$ triangle characters, each covered by exactly two of its eight planes, and any two planes of $\mathrm{PG}(4,2)$ meet. So the eight planes pairwise meet in exactly one point and no point lies on three of them. Dually, these are eight pairwise skew lines of $\mathrm{PG}(4,2)$, no three in a hyperplane. An orderly enumeration shows that such a family is unique up to $\mathrm{GL}(5,2)$, with stabilizer of order $168$ acting faithfully on the eight planes, and that its three uncovered points form a line. Consequently every triple of sites carries exactly one triangle, and the point $\Pi_{ij}\cap\Pi_{ik}$ at site $i$ is labeled by the site $k$. This gives a Fano plane on the seven sites other than $i,j$, read at site $i$. The block between $i$ and $j$ is linear (Lemma~\ref{lem:tight}) only if the Fano planes read at $i$ and at $j$ coincide. Fixing site $0$, there are $1344$ labelings of site $1$ consistent with site $0$, and none of site $2$ consistent with both.
+Here $m=6$, $n=15$, $w=8$, and the screen leaves two site types, $(1,0)$ and $(0,3)$, both with $|D_i|=25$ and all fourteen blocks of degree $8$. By Lemma~\ref{lem:tight}, at each site the fourteen blocks give fourteen planes of $\PG(5,2)$ covering the $49$ triangle characters twice and missing the other $14$. An exact search for $D_i$ together with the fourteen planes shows that type $(1,0)$ is impossible. So every site has type $(0,3)$, and there are $15\cdot3/3=15$ triangles with product $-1$. Since all blocks have degree $8$, this number must be even (Corollary~\ref{cor:parity}).
 \end{proof}
 
-\subsection{Blocks of degree \texorpdfstring{$24$}{24} and \texorpdfstring{$\mathrm{NL}_9(24)$}{NL9(24)}}\label{sec:deg24}
-Among the open survivors, the four $\mathrm{NL}_g(24)$ parameter sets with $g=6,8,9,10$ stand out. ($\mathrm{NL}_7(24)=(576,175,46,56)$ fails step 3.) For $\mathrm{NL}_9(24)=(576,225,84,90)$ the screen leaves two site types: $|D_i|=33$ with eight blocks of degree $24$, and $|D_i|=17$ with six blocks of degree $24$ and two of degree $32$. Blocks of degree $24$ are not cosets, but they can be classified.
+\begin{proposition}[computer-assisted]\label{prop:288}
+$(288,41,4,6)$, $(288,42,6,6)$ and their complements are not realized by flat blocks with Cayley graphs at the sites.
+\end{proposition}
 
-Call a set $A$ of $15$ non-zero vectors of $\F_2^k$ an \emph{A-set} if some function $g\colon\F_2^k\to\{0,1\}$ has mean $3/8$ and Fourier coefficients $\pm\frac18$ exactly on $A$; equivalently, if for some signs $\varepsilon$ the sum $S=\sum_{a\in A}\varepsilon_a\chi_a$ takes only the values $5$ and $-3$.
+\begin{proof}
+Here $m=5$, $n=9$, $w=4$, and the screen forces every block to have degree $4$. So Lemma~\ref{lem:tight} applies with planes of $\PG(4,2)$. Each site has $28$ triangle characters, each covered by exactly two of its eight planes, and any two planes of $\PG(4,2)$ meet. So the eight planes pairwise meet in exactly one point and no point lies on three of them. Dually, these are eight pairwise skew lines of $\PG(4,2)$, no three in a hyperplane. An orderly enumeration~\cite{McKay1998,KaskiOstergard2006} shows that such a family is unique up to $\GL(5,2)$, with stabilizer of order $168$ acting faithfully on the eight planes. So, changing coordinates at each site, we may assume that all sites use the same configuration. Then every triple of sites carries exactly one triangle, and the point $\Pi_{ij}\cap\Pi_{ik}$ at site $i$ is labeled by the site $k$. This makes the seven sites other than $i,j$, read at site $i$, into a Fano plane. A necessary condition for the block between $i$ and $j$ to be linear (Lemma~\ref{lem:tight}) is that the Fano planes read at $i$ and at $j$ coincide. Relabeling sites, we may fix the labeling at site $0$. Then $1344$ labelings of site $1$ are consistent with site $0$, and none of site $2$ is consistent with both.
+\end{proof}
 
-\begin{theorem}\label{thm:deg24}
-Up to $\mathrm{GL}(k,2)$ there are exactly five A-sets that span $\F_2^k$: one for $k=4$ (all of $\F_2^4\setminus0$, with $g$ the support of a bent function), two for $k=5$ and two for $k=6$, and none for $k\ge7$. Consequently every $8$-flat block of degree $24$ between sites of size $64$ is $g\circ\Phi$ for a linear surjection $\Phi\colon\F_2^6\times\F_2^6\to\F_2^k$ and one of these five functions $g$ (up to translation), and if no character is coupled twice by the block (as under Theorem~\ref{thm:triangle}), the characters it couples at either site form one of the five A-sets in $\F_2^6$.
+\subsection{Blocks of degree \texorpdfstring{$24$}{24} and \texorpdfstring{$\NL_9(24)$}{NL9(24)}}\label{sec:deg24}
+The negative Latin square graphs $\NL_g(n)$ have parameters $(n^2,\,g(n+1),\,g^2+3g-n,\,g^2+g)$~\cite{BvM2022}. Among the open survivors, the four sets $\NL_g(24)$ with $g=6,8,9,10$ stand out; $\NL_7(24)=(576,175,46,56)$ fails step 3. For $\NL_9(24)=(576,225,84,90)$ the screen leaves two kinds of site: $|D_i|=33$ with eight blocks of degree $24$, and $|D_i|=17$ with six blocks of degree $24$ and two of degree $32$. Blocks of degree $24$ are not cosets, but they can be classified.
+
+Call a set $A$ of $15$ non-zero vectors of $\F_2^k$ a \emph{flat $15$-set} if some $g\colon\F_2^k\to\{0,1\}$ has mean $3/8$ and Fourier coefficients $\pm\frac18$ exactly on $A$. Equivalently, for some signs $\varepsilon$ the sum $S=\sum_{a\in A}\varepsilon_a\chi_a$ takes only the values $5$ and $-3$. Then $(-1)^g$ is a plateaued Boolean function with Walsh support $A\cup\{0\}$ of size $16$~\cite{ZhengZhang2001,Carlet2020}. Walsh supports of this size are studied in~\cite{JaubertyMeaux2025}.
+
+\begin{theorem}[computer-assisted]\label{thm:deg24}
+Up to $\GL(k,2)$ there are exactly five flat $15$-sets spanning $\F_2^k$: one for $k=4$ (all of $\F_2^4\setminus0$, with $g$ the support of a bent function), two for $k=5$, two for $k=6$, and none for $k\ge7$. Consequently every $8$-flat block of degree $24$ between sites of size $64$ is $g\circ\Phi$ for a linear surjection $\Phi\colon\F_2^6\times\F_2^6\to\F_2^k$ and a function $g$ belonging to one of the five flat $15$-sets and one of its valid sign vectors. If no character is coupled twice by the block (as under Theorem~\ref{thm:triangle}), the characters it couples at either site form one of the five flat $15$-sets in $\F_2^6$.
 \end{theorem}
 
 \begin{proof}
-A $0/1$ function on $\F_2^{12}$ is constant on the cosets of the annihilator of its Fourier support, so a degree-$24$ block factors through the span $K$ of its $15$ couplings, giving an A-set in $K$. Restricting to $y=0$ shows that the coupled characters at site $i$, with the same signs, form an A-set in $\F_2^6$, since couplings join non-constant characters and, by assumption, no character is coupled twice.
+A $0/1$ function on $\F_2^{12}$ is constant on the cosets of the annihilator of its Fourier support. So a degree-$24$ block factors through the span $K$ of its $15$ couplings, giving a flat $15$-set in $K$. Restricting to $y=0$ shows that the coupled characters at site $i$, with the same signs, form a flat $15$-set in $\F_2^6$, since couplings join non-constant characters and no character is coupled twice.
 
-For $k\le6$ we enumerated all $15$-subsets of $\mathrm{PG}(5,2)$ up to $\mathrm{GL}(6,2)$ ($11780$ orbits) by canonical augmentation. Then we applied the necessary condition coming from $S^2=2S+15$: every point of $A$ lies on an odd number of lines contained in $A$, and every other point on an even number of lines meeting $A$ in two points. Finally all sign vectors were tested. Exactly five orbits remain. They contain $35$, $19$, $15$, $11$ and $7$ lines, and they span $4$, $5$, $5$, $6$ and $6$ dimensions.
+For $k\le6$ we enumerated all $15$-subsets of $\PG(5,2)$ up to $\GL(6,2)$ ($11780$ orbits) by canonical augmentation~\cite{McKay1998}. Then we applied the necessary condition coming from $S^2=2S+15$: every point of $A$ lies on an odd number of lines contained in $A$, and every other point on an even number of lines meeting $A$ in two points. Finally all sign vectors were tested. Exactly five orbits remain. They contain $35$, $19$, $15$, $11$ and $7$ lines, span $4$, $5$, $5$, $6$ and $6$ dimensions, and have $448$, $192$, $192$, $64$ and $64$ valid sign vectors.
 
-Let $A$ span $\F_2^k$ with $k\ge7$. Since $|A\cup(A+A)|\le120<2^k-1$, some $t\ne0$ lies outside $A\cup(A+A)$. The image of $A$ in $\F_2^k/\langle t\rangle$ is again an A-set, since its function is $S$ restricted to $t^\perp$, and it spans. Repeating this, we reach a $7$-dimensional A-set, so it suffices to treat $k=7$. Then the image $A'$ in $\F_2^6$ is one of the two $6$-dimensional A-sets. Write $A=\{(a,\beta(a))\}$ over $A'$. On the other half of $\F_2^k$, $S$ is the function of $A'$ with signs $\varepsilon_a(-1)^{\beta(a)}$. For both $6$-dimensional A-sets the $64$ valid sign vectors form a single orbit under translation, so $(-1)^\beta$ is a character and $\beta$ is linear. Then $A$ spans only $6$ dimensions, a contradiction.
+Let $A$ span $\F_2^k$ with $k\ge7$. Since $|A\cup(A+A)|\le120<2^k-1$, some $t\ne0$ lies outside $A\cup(A+A)$. The image of $A$ in $\F_2^k/\langle t\rangle$ is again a flat $15$-set, since its function is $S$ restricted to $t^\perp$, and it spans. Repeating this, we reach a $7$-dimensional flat $15$-set, so it suffices to treat $k=7$. Its image $A'$ in $\F_2^6$ is one of the two $6$-dimensional flat $15$-sets. Write $A=\{(a,\beta(a))\}$ over $A'$. On the other half of $\F_2^7$, $S$ is the function of $A'$ with signs $\varepsilon_a(-1)^{\beta(a)}$. For both $6$-dimensional sets the $64$ valid sign vectors form a single orbit under translation. So $(-1)^\beta$ is a character, $\beta$ is linear, and $A$ spans only $6$ dimensions, a contradiction.
 \end{proof}
 
-For the bent type ($k=4$) the coupled characters at a site are the non-zero vectors of a $4$-dimensional subspace. If all eight blocks at a site of the first type were of this kind, the eight subspaces would meet pairwise in at least $3$ non-zero vectors. That gives at least $84$ incidences against the $60$ triangle characters, each covered exactly twice, which is impossible. The other four types are less rigid: two coupling sets can meet in only two points. So the screen leaves $\mathrm{NL}_9(24)$ open. An exact search for a single site of either type did not terminate within $40$ minutes. That search restricts the coupling sets to A-sets and includes the local set $D_i$. Fixing the first coupling set to the bent type and allowing $25$ minutes did not help either.
+For the bent type the coupled characters at a site are the non-zero vectors of a $4$-dimensional subspace. If all eight blocks at a site of the first kind were of this type, the eight subspaces would meet pairwise in at least $3$ non-zero vectors. That gives at least $84$ incidences against the $60$ triangle characters, each covered exactly twice, which is impossible. The other four types are less rigid: two of their coupling sets can meet in only two points. So the screen leaves $\NL_9(24)$ open.
+
+%=====================================================================
+\section{Open questions}\label{sec:open}
+
+\begin{enumerate}
+\item Are any of the open parameter sets in Table~\ref{tab:fate} realized by flat blocks, in particular $\NL_g(24)$ for $g=6,8,9,10$? For $\NL_9(24)$, Theorem~\ref{thm:deg24} lists the possible blocks of degree $24$.
+\item The proof of Theorem~\ref{thm:triangle} allows larger components whose $\pm w$-signed graphs have exactly two eigenvalues, for instance $K_t$ with all products negative (gap $tw$). These and other block types, non-Cayley local graphs, and sites over odd prime fields are not covered by the screen of Section~\ref{sec:reach}.
+\item How many isomorphism classes do the families contain? A lemma recovering the site partition from the graph would give lower bounds of the order of the translation classes of Table~\ref{tab:dims}.
+\end{enumerate}
+
 %=====================================================================
 \section{Verification}\label{sec:verification}
 
-All graphs, generators, tables, verification programs and logs are in the repository
-\begin{center}\url{https://github.com/dylan-plummer/srg-character-triangles},\end{center}
-which lists every claim of this paper with the program and log that support it. For each construction the following were checked.
-\begin{enumerate}
-\item The graphs were rebuilt from the tables as printed in this paper by programs written independently of the generators, and compared entry by entry with the supplied graph6 files.
-\item The identity $M^2=kI+\lambda M+\mu(J-I-M)$ was checked in exact integer arithmetic, and by a second, standard-library-only verifier that tests all unordered pairs.
-\item The character-basis matrix was computed, and its non-constant part decomposed into connected components. Every component is a single character or a triangle, and every component has eigenvalues in $\{r,s\}$, with the counts of Table~\ref{tab:bookkeeping}.
-\item Random members of each family were generated from random seeds and checked as in (2).
-\item Automorphism groups and canonical labelings were computed with nauty~\cite{nauty} and Bliss.
-\item The dimensions in Table~\ref{tab:dims} were recomputed from the witnesses alone. That program reads the entries with their bits $(q,d,e)$, the rows and the skeleton triangles off the character-basis matrix, builds the system of Section~\ref{sec:families}, and computes its rank over $\F_2$. All values agree, and in every case the witness's own bits satisfy the row and closure conditions.
-\end{enumerate}
+All graphs, generators, tables, verification programs and logs are in the repository \url{https://github.com/dylan-plummer/srg-character-triangles}, whose file \texttt{CHECKS.md} maps every claim to its program and log. Each graph was rebuilt from the tables printed here by a program independent of the generators. Its strong regularity was checked in exact arithmetic and by a standard-library verifier on all pairs, and its character-basis decomposition was computed. The computer-assisted steps are the following.
+
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.46\textwidth}>{\raggedright\arraybackslash}p{0.48\textwidth}}
+\toprule
+claim & program (repository path)\\
+\midrule
+Theorem~\ref{thm:triangle} applies to the four constructions; Table~\ref{tab:bookkeeping} & \texttt{constructions/*/audit/rebuild.py}, \texttt{characters.py}\\
+Table~\ref{tab:dims}: dimensions and translation ranks & \texttt{checks/ranks.py}, \texttt{checks/translations.py}\\
+Section~\ref{sec:iso}: automorphisms, isomorphism samples, clique numbers & \texttt{constructions/*/audit/family.py}, \texttt{checks/cliques.py}\\
+Proposition~\ref{prop:clique}: the case $j=4$ & \texttt{checks/clique704.py}\\
+Proposition~\ref{prop:reach} & \texttt{sweep/stageA.py}, \texttt{stageC.py}, \texttt{stageL.py}\\
+Table~\ref{tab:fate}, steps 1--4 & \texttt{sweep/stageG.py}, \texttt{stageH.py}, \texttt{stageP.py}, \texttt{stageG2s.py}\\
+Proposition~\ref{prop:960} & \texttt{sweep/t960b.py}\\
+Proposition~\ref{prop:288} & \texttt{sweep/t288/skew.py}, \texttt{maxplanes.py}, \texttt{global288.py}, \texttt{check3.py}\\
+Theorem~\ref{thm:deg24} & \texttt{sweep/flat24/orderly.py}, \texttt{signs.py}, \texttt{checks/burnside15.g}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Integer programs were solved with CP-SAT~\cite{ORTools}, and infeasibility was confirmed with presolve both on and off. Canonical forms in the enumerations use the full canonically relabeled incidence graph with its coloring (Bliss through igraph). For Theorem~\ref{thm:deg24} the orbit count $11780$ was also confirmed by a Burnside count in GAP (\texttt{checks/burnside15.g}).
 
 \subsection*{Use of AI systems}
-The constructions of Sections~\ref{sec:768-182}--\ref{sec:672} were found by GPT 6.3 Astra (OpenAI). The verification programs, the figures and a first draft of this text were produced in collaboration with an AI assistant (Claude Opus 5.5, Anthropic). All results were checked as described in Section~\ref{sec:verification}. The author has verified every proof and every computational claim, and has written the final text in their own words.
+The constructions of Sections~\ref{sec:768-182}--\ref{sec:672} were found by GPT 6.3 Astra (OpenAI). The verification programs, the screen of Section~\ref{sec:reach}, the figures and a first draft of this text were produced in collaboration with an AI assistant (Claude Opus 5.5, Anthropic), and the draft was audited by an independent AI referee pass. The author has verified every proof and every computational claim, and has written the final text in their own words.
 
 \bibliographystyle{plainnat}
 \bibliography{refs}
@@ -603,7 +619,7 @@ $4$ & $10$ & $(-17,19)$ & $(-11,14)$ & $(26,29)$ & $(-19,17)$ & $(14,11)$ & $(-2
 $5$ & $6$ & $(7,23)$ & $(21,21)$ & $(18,2)$ & $(30,9)$ & $(31,24)$ & $(1,17)$ \\
 \bottomrule
 \end{tabular}
-\caption{Rows of Construction~\ref{con:182} for $i\in\{0,3,4,5\}$. Each row has two halves $e=0,1$. A signed pair $(\pm u,v)$ is the equation $u\cdot x+v\cdot y=q$ with $q=1$ for a minus sign. The remaining pairs of sites in different groups are the images under $\rho$ and $\rho^2$. If $\rho$ reverses the order of the sites, interchange the labels and keep $q$.}
+\caption{Rows of Construction~\ref{con:182} for $i\in\{0,3,4,5\}$. Each row has two halves $e=0,1$. A signed pair $(\pm u,v)$ is the equation $u\cdot x+v\cdot y=q$ with $q=1$ for a minus sign. The remaining pairs of sites in different groups are the images under $\rho_{182}$ and $\rho_{182}^2$. If $\rho_{182}$ reverses the order of the sites, interchange the labels and keep $q$; this is valid because $d=0$ (Lemma~\ref{lem:orient}).}
 \label{tab:182}
 \end{table}
 
@@ -637,7 +653,7 @@ $0$ & $11$ & $1$ & $(20,28)$ & $(-3,18)$ & $(-23,14)$ & $6$ & $11$ & $1$ & $(13,
 $3$ & $4$ & $1$ & $(-13,5)$ & $(-25,29)$ & $(20,24)$ & $9$ & $10$ & $1$ & $(-13,5)$ & $(-25,29)$ & $(20,24)$ \\
 \bottomrule
 \end{tabular}
-\caption{The $40$ rows of Construction~\ref{con:177}. The remaining rows are the images under $\rho'$ and $\rho'^2$, applied to both sites.}
+\caption{The $40$ rows of Construction~\ref{con:177}. The remaining rows are the images under $\rho_{177}$ and $\rho_{177}^2$, applied to both sites.}
 \label{tab:177}
 \end{table}
 
@@ -692,7 +708,7 @@ $j$ & $k$ & site 0 & site $j$ & site $k$ & original & toggled\\
 \renewcommand{\arraystretch}{1.1}
 \begin{tabular}{rrrr}
 \toprule
-$d$ & first pair & second pair & third pair\\
+$\tau$ & first pair & second pair & third pair\\
 \midrule
 1 & $(27,24)$ & $(24,13)$ & $(3,21)$\\
 2 & $(27,13)$ & $(21,8)$ & $(14,5)$\\
@@ -705,7 +721,7 @@ $d$ & first pair & second pair & third pair\\
 13 & $(-7,7)$ & $(5,22)$ & $(-2,17)$\\
 \bottomrule
 \end{tabular}
-\caption{Rows of Construction~\ref{con:672}. The pair $(i,i*d)$ uses the plain row in the line of $d$. A signed pair $(\pm u,v)$ is the equation $u\cdot x+v\cdot y=q$ with $q=1$ for a minus sign.}
+\caption{Rows of Construction~\ref{con:672}. The pair $(i,i*\tau)$ uses the plain row in the line of $\tau$. A signed pair $(\pm u,v)$ is the equation $u\cdot x+v\cdot y=q$ with $q=1$ for a minus sign.}
 \label{tab:672}
 \end{table}
 
@@ -729,7 +745,7 @@ $(0,11,19)$ & $(18,18,18)$ & 0 & 7\\
 $(0,13,18)$ & $(7,7,7)$ & 3 & 7\\
 \bottomrule
 \end{tabular}
-\caption{Character triangles of Construction~\ref{con:672} outside the plane labels, up to left translation of the sites by $G$: an entry $(0,i,j)$ with labels $(u,v,w)$ is the triangle $(0,u),(i,v),(j,w)$. The three orbits with equal labels have size $7$ and use the subgroups of order $3$.}
+\caption{Character triangles of Construction~\ref{con:672} outside the plane labels, up to left translation of the sites by $G$. An entry $(0,i,j)$ with labels $(u,v,u')$ is the triangle $(0,u),(i,v),(j,u')$. The three orbits with equal labels have size $7$ and use the subgroups of order $3$.}
 \label{tab:672tri}
 \end{table}
 
