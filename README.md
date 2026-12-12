@@ -1,8 +1,8 @@
 # Strongly regular graphs from character triangles and squares
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25132841.svg)](https://doi.org/10.5281/zenodo.25132841)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25136847.svg)](https://doi.org/10.5281/zenodo.25136847)
 
-Archived on Zenodo: [doi:10.5281/zenodo.25132841](https://doi.org/10.5281/zenodo.25132841).
+Archived on Zenodo: [doi:10.5281/zenodo.25136847](https://doi.org/10.5281/zenodo.25136847).
 
 Paper, graphs, generators and verification for the following strongly regular graphs. All eighteen parameter sets are
 listed as open in [Brouwer's table](https://aeb.win.tue.nl/graphs/srg/srgtab.html) (checked 12 December 2026).
