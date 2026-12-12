@@ -1,0 +1,8 @@
+within-site eigenvalues as claimed: True
+character-sum formula matches: True
+off-diagonal entries all +-8: True
+isolated labels: [16, 48]
+H labels couple only within group, to same label: True
+every other character lies in a triangle with constant diagonal, sign product - iff diagonal 6: True
+triangle census (diag, sign product): count/3 = {((np.float64(-2.0),), np.float64(1.0)): 168, ((np.float64(6.0),), np.float64(-1.0)): 48}
+quotient eigenvalues [np.float64(-10.0), np.float64(-10.0), np.float64(-10.0), np.float64(14.0), np.float64(14.0), np.float64(14.0), np.float64(14.0), np.float64(14.0), np.float64(14.0), np.float64(14.0), np.float64(14.0), np.float64(182.0)]

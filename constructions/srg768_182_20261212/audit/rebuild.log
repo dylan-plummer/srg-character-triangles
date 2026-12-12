@@ -1,0 +1,4 @@
+rebuild == supplied A.g6: True
+srg768_182_A.g6 A^2 identity True spectrum {np.int64(-10): np.int64(455), np.int64(14): np.int64(312), np.int64(182): np.int64(1)}
+srg768_182_B.g6 A^2 identity True spectrum {np.int64(-10): np.int64(455), np.int64(14): np.int64(312), np.int64(182): np.int64(1)}
+srg768_182_C.g6 A^2 identity True spectrum {np.int64(-10): np.int64(455), np.int64(14): np.int64(312), np.int64(182): np.int64(1)}

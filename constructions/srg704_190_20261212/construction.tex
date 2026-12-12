@@ -1,0 +1,185 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.84in]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\F}{\mathbb F}
+\newcommand{\head}[1]{\par\medskip{\large\bfseries #1}\par}
+\begin{document}
+{\LARGE\bfseries A strongly regular graph on 704 vertices}
+
+\textbf{Result.} We construct strongly regular graphs with parameters $(704,190,54,50)$.
+The complements have parameters $(704,513,372,378)$. The
+\href{https://aeb.win.tue.nl/graphs/srg/srgtab701-750.html}{Brouwer table for orders 701--750}
+lists this pair as open and suggests a partial geometry. The graphs below have no
+20-clique, so they cannot be point graphs of a partial geometry $\mathrm{pg}(19,9,5)$.
+
+\head{1. The construction}
+
+Take vertices $(i,x)\in\mathbb Z_{11}\times\F_2^6$. Call $i$ the site. Encode
+binary vectors by integers with low bit first, so vector addition is XOR.
+Write $t(x)$ for the high bit, of place value 32, and use the binary dot product.
+
+\textbf{Same site.} Join $(i,x)$ to $(i,y)$ if $x+y\in D$, where
+\[
+\begin{aligned}
+D=\{&16,17,18,20,21,23,24,25,26,30,\\
+    &32,33,34,35,36,37,40,42,44,47,\\
+    &48,49,50,52,53,54,56,58,59,61\}.
+\end{aligned}
+\]
+
+\textbf{Different sites.} Order the two vertices uniquely as $(i,x),(i+j,y)$ with
+$j\in\{1,2,3,4,5\}$. Select the row with this $j$ and $e=t(x)+t(y)$ in $\F_2$.
+A signed pair $(\pm u,v)$ specifies the equation
+\[
+ u\cdot x+v\cdot y=q,\qquad q=\begin{cases}0&\text{for a positive first entry},\\
+ 1&\text{for a negative first entry}.\end{cases}
+\]
+Join the vertices precisely when the three equations in the row hold.
+\begin{center}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{cc@{\qquad}rrr}
+\toprule
+$j$ & $e$ & \multicolumn{3}{c}{Signed pairs}\\
+\midrule
+1&0&$(7,21)$&$(29,59)$&$(26,46)$\\
+1&1&$(13,6)$&$(15,12)$&$(2,10)$\\
+2&0&$(22,58)$&$(23,37)$&$(1,31)$\\
+2&1&$(6,11)$&$(5,57)$&$(3,50)$\\
+3&0&$(-9,29)$&$(22,14)$&$(-31,19)$\\
+3&1&$(13,11)$&$(17,3)$&$(28,8)$\\
+4&0&$(30,34)$&$(-9,59)$&$(-23,25)$\\
+4&1&$(-12,24)$&$(4,28)$&$(-8,4)$\\
+5&0&$(-15,24)$&$(-30,42)$&$(17,50)$\\
+5&1&$(20,7)$&$(21,20)$&$(1,19)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In each row the left labels sum to zero after ignoring signs. The right labels and the
+three sign bits also sum to zero. The three labels on either side remain nonzero
+and distinct after dropping the high bit. Hence two equations suffice and are
+independent even when fixing $t(x)$ and $t(y)$. With one vertex fixed, each row gives
+eight choices at the other site. The degree is $30+10\cdot16=190$.
+
+Translation of the site coordinate is an automorphism of order 11. The construction
+on this page specifies graph A in the accompanying files.
+
+\newpage
+{\LARGE\bfseries 2. A certificate of strong regularity}
+
+\textbf{Characters within a site.} Use the orthonormal basis
+$\chi_u(x)/8$ at each site, where $\chi_u(x)=(-1)^{u\cdot x}$. The adjacency
+matrix $M$ acts on the site constants as $14I_{11}+16J_{11}$, with $J$ all ones.
+On each site the diagonal entries in the character basis are
+\[
+ \lambda(u)=\sum_{x\in D}\chi_u(x)=
+ \begin{cases}
+ 30 & u=0,\\
+ -10 & u\in\{16,32,48\},\\
+ 6 & u\in\{1,2,4,5,8,10,19,28,31,38,43,45,55,57,62\},\\
+ -2 & \text{otherwise}.
+ \end{cases}
+\]
+These are 64 short character sums. The set for 6 also has a quadratic description.
+For $w=(a,b,c,d)\ne0$ of width four the labels are
+$w+16(ab+ad+cd)+32(ad+bc)$, evaluating each parenthesis in $\F_2$.
+
+\textbf{Between sites.} By redundancy of the third equation, the indicator contributed by
+a row is
+\[
+ \tfrac18 \bigl(1+(-1)^e\chi_{32}(x)\chi_{32}(y)\bigr)
+ \biggl(1+\sum_{(\pm u,v)}(-1)^q\chi_u(x)\chi_v(y)\biggr).
+\]
+Indeed the second factor divided by four is the product of the two independent
+equation indicators. Summing over $e=0,1$ cancels the pure label-32 term.
+Thus the three labels with diagonal $-10$ are isolated. Each pair contributes a
+coupling $8(-1)^q$ between labels $u,v$ and a coupling $8(-1)^{q+e}$ between
+$u+32,v+32$, using XOR.
+
+\textbf{Triangles.} The following table gives the resulting character triangles
+up to translation of sites and simultaneous toggling of bit 32. Each row lists
+the labels at sites $0,j,k$. The last two columns record the common diagonal and
+the sign of the product of the three couplings before and after toggling.
+\begin{center}
+\begin{tabular}{cc@{\qquad}rrr@{\qquad}cc}
+\toprule
+$j$ & $k$ & site 0 & site $j$ & site $k$ & original & toggled\\
+\midrule
+2&5&1&31&19&$6,-$&$-2,+$\\
+1&7&2&10&62&$6,-$&$-2,+$\\
+2&8&3&50&17&$-2,+$&$-2,+$\\
+4&7&4&28&8&$6,-$&$-2,+$\\
+2&9&5&57&55&$6,-$&$-2,+$\\
+2&10&6&11&13&$-2,+$&$6,-$\\
+1&6&7&21&20&$-2,+$&$-2,+$\\
+3&4&9&29&59&$-2,+$&$-2,+$\\
+4&10&12&24&15&$-2,+$&$-2,+$\\
+8&10&14&22&58&$-2,+$&$-2,+$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The 30 labels modulo 32 exhaust $1,\ldots,31$ except 16. Thus the 220 triangles
+are disjoint and use all $55\cdot 12$ couplings. Changing basis signs in a triangle
+makes all off-diagonal entries $-8$ for diagonal 6, or $8$ for diagonal $-2$.
+Both give only $14,-10$. On the full space we obtain
+\[
+ (M-14I)(M+10I)=\frac{(190-14)(190+10)}{704}J=50J.
+\]
+This is exactly $M^2=140I+4M+50J$.
+
+\newpage
+{\LARGE\bfseries 3. A family and a geometric obstruction}
+
+\textbf{The family.} Expand the rows over all eleven translations and orient each
+site pair $i<j$. Write a pair as $(u,v+32d)$ with $u,v$ below 32. The bit $d$
+interchanges the two lifts. Reversing the orientation exchanges $u,v$ and adds
+$ed$ to $q$, since $t(x)+t(y)=e$. Keep these low labels and the same grouping into
+rows. Initially keep $e$ fixed and allow the 330 pairs of bits $q,d$ to vary.
+
+Require $\sum q=\sum d=0$ on each row. On each triangle of low labels at sites
+$i<j<k$ require $\sum d=0$. Starting at lift $f$ at $i$, the next two lifts are
+$f+d_{ij}$ and $f+d_{ik}$. The exponent of the product of the three signs is
+\[
+ q_{ij}+q_{ik}+q_{jk}+e_{jk}d_{ij}+f\sum e .
+\]
+In 55 triangles each label $u$ has a unique lift $H(u)$ with diagonal 6.
+Here $\sum e=1$. Fix the three $d$ bits as the differences of the corresponding
+$H$ values. Require the exponent at $f=0$ to equal $1+H(u_i)$.
+The other 55 triangles have diagonal $-2$ in both lifts and $\sum e=0$.
+Require exponent zero at $f=0$. These tests preserve the proof on page 2.
+
+This gives $220+220+165=605$ binary linear equations on 660 bits. Elimination
+in \texttt{construct.py} gives rank 538, hence dimension 122. With $d$ fixed the
+dimension is 111. Choose ten additional site bits by setting $b_{10}=0$ and taking
+$b_0,\ldots,b_9$ freely. On each pair $i<j$ use
+\[
+ e'=e+b_i+b_j,\qquad q'=q+b_jd.
+\]
+These operations interchange whole rows and preserve the row equations.
+The change in $\sum q$ on a triangle is $(b_j+b_k)d_{ij}$, cancelling the change
+in $e_{jk}d_{ij}$. The fixed character basis recovers $d$ from the matching, $q$
+from the sign at lift zero, and $e$ from the ratio of the signs. The differences
+$b_i+b_j$ determine all site bits. This proves the count of $2^{132}$ labeled graphs.
+
+\head{No member has a 20-clique}
+For the indicator $z$ of a 20-clique, the spectral upper bound is attained,
+\[
+ 380=z^\top Mz\le 14\cdot20+(190-14)20^2/704=380 .
+\]
+Hence $z$ is orthogonal to the $-10$ eigenspace. In particular it is orthogonal
+on every site to labels 16, 32 and 48. The clique must use each of the four high-bit
+patterns equally often at every site. Each such cell is independent by $D$, so
+exactly five sites are occupied, with four vertices each.
+
+Consider two occupied sites in the orientation of page 1. The two clique vertices
+on the left with the same high bit $t$ must have difference orthogonal to all six
+left labels, since both parities occur on the right. Their difference has bit 16
+equal to one. This is impossible for $j=1,2,5$, because pairs of left labels
+$(13,29),(6,22),(1,17)$ respectively sum to 16. For $j=3$ use the right labels
+$(3,19)$ instead, ignoring bit 32 as the difference has that bit zero.
+This remains true under all changes above. Only distance 4 survives, giving each
+site just two possible partners. Five occupied sites are impossible.
+\end{document}

@@ -1,0 +1,20 @@
+t 2 classes 1
+t 3 classes 2
+t 4 classes 3
+t 5 classes 5
+t 6 classes 10
+t 7 classes 19
+t 8 classes 35
+t 9 classes 72
+t 10 classes 155
+t 11 classes 340
+t 12 classes 791
+t 13 classes 1907
+t 14 classes 4708
+t 15 classes 11780
+A-set {'A': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], 'dim': 4, 'internal_lines': 35, 'sign_vectors': 224}
+A-set {'A': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 16, 17, 18, 19], 'dim': 5, 'internal_lines': 19, 'sign_vectors': 96}
+A-set {'A': [1, 2, 3, 4, 5, 6, 7, 8, 9, 16, 17, 32, 33, 56, 57], 'dim': 6, 'internal_lines': 11, 'sign_vectors': 32}
+A-set {'A': [1, 2, 3, 4, 5, 8, 9, 16, 18, 20, 23, 24, 27, 29, 31], 'dim': 5, 'internal_lines': 15, 'sign_vectors': 96}
+A-set {'A': [1, 2, 3, 4, 5, 8, 9, 16, 18, 28, 30, 32, 35, 45, 46], 'dim': 6, 'internal_lines': 7, 'sign_vectors': 32}
+A-set classes in F_2^6: 5  by span dimension: {4: 1, 5: 2, 6: 2}

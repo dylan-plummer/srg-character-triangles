@@ -1,0 +1,194 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.82in]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\F}{\mathbb F}
+\newcommand{\head}[1]{\par\medskip{\large\bfseries #1}\par}
+\begin{document}
+{\LARGE\bfseries Strongly regular graphs with parameters $(768,177,36,42)$}
+
+\textbf{Result.} We give two nonisomorphic examples, one with trivial automorphism group.
+Their complements have parameters $(768,590,454,450)$. This pair of parameter sets
+is listed as open in \href{https://aeb.win.tue.nl/graphs/srg/srgtab751-800.html}{Brouwer's table for orders 751--800}.
+The 40 rows below suffice to construct the first example, called A.
+
+\head{1. An explicit construction}
+Take vertices $(i,x)$ with $i\in\{0,\ldots,11\}$ and $x\in\F_2^6$. Call $i$ the site
+and $\lfloor i/3\rfloor$ its group. Encode binary vectors as integers, low bit first.
+Write $x=(\alpha,\beta,\gamma,t)$ in blocks of widths $2,2,1,1$ respectively.
+Vector addition is XOR, and $t(x)$ denotes the high bit.
+
+\textbf{Within a site.} For $x\ne y$ write $x+y=(a,b,c,h)$. Join when one of the following holds.
+\[
+ (c,h)=(0,0),\ a,b\ne0
+ \qquad\text{or}\qquad
+ (c,h)=(0,1),\ a=0
+ \qquad\text{or}\qquad
+ (c,h)=(1,1),\ b=0 .
+\]
+
+\textbf{Between sites.} Each entry $(\pm u,v)$ specifies a binary equation with
+right-hand side $q=1$ for a minus sign and $q=0$ for a plus sign. Use the following rule
+for each row with sites $i,j$ and bit $e$. Join $(i,x)$ to $(j,y)$ exactly when
+\[
+ t(x)+t(y)=e\quad\text{and}\quad
+ u\cdot x+v\cdot y=q\quad\text{for all three entries of that row}.
+\]
+Take the union over all rows. Apply each power of
+$\rho=(0\ 1\ 2)(3\ 4\ 5)(6\ 7\ 8)(9\ 10\ 11)$ to the two site indices together. The first label
+always goes with the first site, including when it has the larger index.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{3.6pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{rrcrrr@{\hspace{18pt}}rrcrrr}
+\toprule
+$i$ & $j$ & $e$ & \multicolumn{3}{c}{equations} & $i$ & $j$ & $e$ & \multicolumn{3}{c}{equations}\\
+\midrule
+$0$ & $1$ & $1$ & $(13,5)$ & $(25,29)$ & $(20,24)$ & $3$ & $6$ & $0$ & $(-12,17)$ & $(-26,27)$ & $(22,10)$ \\
+$0$ & $3$ & $0$ & $(8,17)$ & $(11,21)$ & $(3,4)$ & $3$ & $6$ & $1$ & $(-17,12)$ & $(27,26)$ & $(-10,22)$ \\
+$0$ & $3$ & $1$ & $(17,8)$ & $(21,11)$ & $(4,3)$ & $3$ & $7$ & $0$ & $(28,20)$ & $(18,3)$ & $(14,23)$ \\
+$0$ & $4$ & $0$ & $(5,6)$ & $(22,7)$ & $(19,1)$ & $3$ & $7$ & $1$ & $(24,28)$ & $(-11,30)$ & $(-19,2)$ \\
+$0$ & $4$ & $1$ & $(6,13)$ & $(9,23)$ & $(15,26)$ & $3$ & $8$ & $0$ & $(28,24)$ & $(30,11)$ & $(2,19)$ \\
+$0$ & $5$ & $0$ & $(6,5)$ & $(7,22)$ & $(1,19)$ & $3$ & $8$ & $1$ & $(20,28)$ & $(-3,18)$ & $(-23,14)$ \\
+$0$ & $5$ & $1$ & $(-13,6)$ & $(23,9)$ & $(-26,15)$ & $3$ & $9$ & $0$ & $(-8,12)$ & $(9,14)$ & $(-1,2)$ \\
+$0$ & $6$ & $0$ & $(8,12)$ & $(9,14)$ & $(1,2)$ & $3$ & $9$ & $1$ & $(12,8)$ & $(14,9)$ & $(2,1)$ \\
+$0$ & $6$ & $1$ & $(12,8)$ & $(14,9)$ & $(2,1)$ & $3$ & $10$ & $0$ & $(29,31)$ & $(18,4)$ & $(15,27)$ \\
+$0$ & $7$ & $0$ & $(31,25)$ & $(21,30)$ & $(10,7)$ & $3$ & $10$ & $1$ & $(31,25)$ & $(-21,30)$ & $(-10,7)$ \\
+$0$ & $7$ & $1$ & $(29,31)$ & $(18,4)$ & $(15,27)$ & $3$ & $11$ & $0$ & $(31,29)$ & $(4,18)$ & $(27,15)$ \\
+$0$ & $8$ & $0$ & $(-25,31)$ & $(30,21)$ & $(-7,10)$ & $3$ & $11$ & $1$ & $(25,31)$ & $(-30,21)$ & $(-7,10)$ \\
+$0$ & $8$ & $1$ & $(31,29)$ & $(4,18)$ & $(27,15)$ & $6$ & $7$ & $1$ & $(-13,5)$ & $(-25,29)$ & $(20,24)$ \\
+$0$ & $9$ & $0$ & $(17,12)$ & $(27,26)$ & $(10,22)$ & $6$ & $9$ & $0$ & $(17,8)$ & $(-21,11)$ & $(-4,3)$ \\
+$0$ & $9$ & $1$ & $(12,17)$ & $(26,27)$ & $(22,10)$ & $6$ & $9$ & $1$ & $(-8,17)$ & $(11,21)$ & $(-3,4)$ \\
+$0$ & $10$ & $0$ & $(28,20)$ & $(18,3)$ & $(14,23)$ & $6$ & $10$ & $0$ & $(5,6)$ & $(-22,7)$ & $(-19,1)$ \\
+$0$ & $10$ & $1$ & $(24,28)$ & $(11,30)$ & $(19,2)$ & $6$ & $10$ & $1$ & $(6,13)$ & $(-9,23)$ & $(-15,26)$ \\
+$0$ & $11$ & $0$ & $(28,24)$ & $(30,11)$ & $(2,19)$ & $6$ & $11$ & $0$ & $(6,5)$ & $(-7,22)$ & $(-1,19)$ \\
+$0$ & $11$ & $1$ & $(20,28)$ & $(-3,18)$ & $(-23,14)$ & $6$ & $11$ & $1$ & $(13,6)$ & $(-23,9)$ & $(-26,15)$ \\
+$3$ & $4$ & $1$ & $(-13,5)$ & $(-25,29)$ & $(20,24)$ & $9$ & $10$ & $1$ & $(-13,5)$ & $(-25,29)$ & $(20,24)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+There is one row per site pair in a group and two rows with opposite $e$ for any
+other site pair. In each row the three left labels sum to zero, the three right labels sum
+to zero and the three sign bits sum to zero. The first two label equations are independent on
+each side. Thus each row gives eight neighbors per vertex at the opposite site.
+
+\newpage
+{\LARGE\bfseries 2. Why the construction works}
+
+\textbf{Constants on sites.} The within-site degree is $9+4+4=17$.
+With $J_m$ the all-ones matrix, the quotient is
+\[
+ Q=9I_{12}-8(I_4\otimes J_3)+16J_{12}.
+\]
+It acts by $177$ on constants, $-15$ on the three-dimensional space of differences
+between groups and $9$ on the eight-dimensional space of within-group differences.
+
+\textbf{Local characters.} Use the orthonormal basis $\chi_u(x)/8$ at each site, where
+$\chi_u(x)=(-1)^{u\cdot x}$. Write $u=(p,r,g,h)$ and $P=4[p=0]-1$, $R=4[r=0]-1$.
+The within-site eigenvalue is the character sum over the three sets of differences,
+\[
+ PR+4(-1)^h[r=0]+4(-1)^{g+h}[p=0].
+\]
+For nonzero labels this is 9 at 16 and 48, $-7$ at the twelve labels
+\[
+ \{1,2,3\}+\{32,48\}\quad\text{and}\quad \{4,8,12\}+\{16,32\},
+\]
+and 1 elsewhere. Here set sums use binary vector addition.
+
+\textbf{Contribution of a row.} We allow a more general right label $v+32d$,
+where $u,v$ are between 1 and 31, and the three bits $d$ in a row sum to zero.
+All $d$ are zero on page 1. The row indicator is
+\[
+ \tfrac18\bigl(1+(-1)^e\chi_{32}(x)\chi_{32}(y)\bigr)
+ \biggl(1+\sum_{(u,v,d,q)}(-1)^q\chi_u(x)\chi_{v+32d}(y)\biggr).
+\]
+This follows by multiplying the two independent equation indicators and using
+the redundant third equation. Each entry therefore couples the character $u+32f$
+to $v+32(f+d)$ with coefficient $8(-1)^{q+ef}$ for $f\in\F_2$, taking $f+d$ modulo two.
+Label 32 cancels across groups. Within each group it makes a triangle with edge
+coefficients $8(-1)^e$ and negative sign product, since the three $e$ sum to 1.
+
+\textbf{The other triangles.} Set $L=\{1,\ldots,31\}\setminus\{16\}$.
+Ignoring the high bit, join $(i,u)$ to $(j,v)$ for every table entry.
+The finite check on page 1 gives 120 triangles on the 360 vertices of
+$\{0,\ldots,11\}\times L$. Each vertex has two neighbors, which are adjacent.
+The following counts specify the entire test for A. The last two columns are sums modulo two.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Set containing all three labels & Triangles & $\sum e$ & $\sum q$\\
+\midrule
+$L\setminus S$ & 72 & 0 & 1\\
+$S\setminus\{20,24,28\}$ & 36 & 1 & 1\\
+$\{20,24,28\}$ & 12 & 1 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $S=\{1,2,3,4,8,12,17,18,19,20,24,28\}$. Lifting each triangle to $f=0,1$
+gives constant diagonal and negative sign product for diagonal 1, positive for $-7$.
+By changing basis signs the three off-diagonal entries become all $-8$ or all $8$,
+respectively. Both matrices have eigenvalues in $\{9,-15\}$. The isolated labels 16
+and 48 complete the basis. Thus for adjacency matrix $M$,
+\[
+ (M-9I)(M+15I)=(177-9)(177+15)J/768=42J.
+\]
+
+\newpage
+{\LARGE\bfseries 3. A second example and two families}
+
+\textbf{Moving between the two lifts.} The file \texttt{B.txt} gives a second table in full,
+with 120 rows and no expansion. Each row lists $i,j,e$ followed by three pairs of
+integers. A pair $(\pm u,v+32d)$ has the meaning on page 2. For both tables take
+$i<j$, interchanging labels when necessary in A. The three within-group values of
+$e$ sum to 1 in every group. The graph on site-label pairs is again a union of 120
+triangles. In each table 36 triangles use two groups and 84 use three.
+
+On a triangle with sites $i<j<k$, let the labels be $u_i,u_j,u_k$.
+For $u\in S$ put $H(u)=0$ for $u\in\{20,24,28\}$ and 1 otherwise.
+Then $u+32H(u)$ has diagonal $-7$. The following tests apply to both tables.
+\begin{itemize}
+\item All three labels belong to $S$ or all lie outside it. Write $s=1$ in the first case
+and $s=0$ in the second. Require $\sum e=s$ and $\sum d=0$ on the three edges.
+\item If $s=1$, require $d_{ab}=H(u_a)+H(u_b)$ on each edge $ab$.
+\item In both cases require
+\[
+ q_{ij}+q_{ik}+q_{jk}+e_{jk}d_{ij}
+  =\begin{cases}1 & s=0,\\ H(u_i)& s=1.\end{cases}
+\]
+\end{itemize}
+Indeed, a lift starting with high bit $f$ at $i$ has bits $f+d_{ij}$ and $f+d_{ik}$
+at $j,k$. The exponent of the sign product is the last left-hand side plus $fs$.
+It is 1 exactly for diagonal 1. This proves the same spectral assertion for B.
+
+\textbf{Counting choices.} Hold $e$ fixed. There are 360 entries with two bits
+$q,d$ each. Impose the two zero sums per row and the triangle tests above.
+For changes to these bits, the homogeneous system has $240+240+144=624$ rows.
+The function \texttt{equations} builds the rows and \texttt{kernel} uses binary elimination.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Table & Rank & Nullity & Nullity with $d$ fixed & Labeled graphs\\
+\midrule
+A & 574 & 146 & 121 & $2^{157}$\\
+B & 563 & 157 & 121 & $2^{168}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last column includes eleven further bits. Choose $b_i\in\F_2$ with $b_{11}=0$.
+On each edge $i<j$ set $e'=e+b_i+b_j$ and $q'=q+b_jd$. The row tests persist.
+On a triangle the change in $\sum q$ is $(b_j+b_k)d_{ij}$, cancelling the change in
+$e_{jk}d_{ij}$. The fixed character basis recovers $d$ from the high-bit matching,
+$q$ from the sign at $f=0$ and $e$ from the ratio of the two signs. The site differences
+recover the eleven bits. Thus the counts refer to distinct labeled graphs in each family.
+
+\textbf{Nonisomorphism.} Counting edges in each common neighborhood and summing
+over adjacent pairs counts each four-clique six times. The independent graph6 verifier
+finds $1{,}218{,}432$ four-cliques in A and $1{,}246{,}592$ in B. The optional
+\texttt{crosscheck.py} verifies $M^2=135I-6M+42J$ and gives automorphism group
+orders 6 and 1 by Bliss.
+\end{document}

@@ -1,0 +1,3 @@
+extended182.g6 c201b8e9ea5e70de6c1e7c4942e02ca6daaee993eb787754983814a5132fd412
+  PASS (768,182,46,42) {(1, 46): 69888, (0, 42): 224640}
+  K4 total 3224448 minimum through an edge 241 attained on 1 edges

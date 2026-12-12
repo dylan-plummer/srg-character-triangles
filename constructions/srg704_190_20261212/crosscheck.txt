@@ -1,0 +1,4 @@
+A clique number 8
+srg704_190_A.g6 matrix identity verified, automorphism group order 11
+B clique number 9
+srg704_190_B.g6 matrix identity verified, automorphism group order 1

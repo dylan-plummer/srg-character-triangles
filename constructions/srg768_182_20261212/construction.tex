@@ -1,0 +1,192 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.84in]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\F}{\mathbb F}
+\newcommand{\head}[1]{\par\medskip{\large\bfseries #1}\par}
+\begin{document}
+{\LARGE\bfseries Strongly regular graphs with parameters $(768,182,46,42)$}
+
+\textbf{Result.} There are at least three isomorphism classes. The construction below gives
+$2^{120}$ distinct graphs on a fixed labeled vertex set. Each complement has parameters
+$(768,585,444,450)$. The
+\href{https://aeb.win.tue.nl/graphs/srg/srgtab751-800.html}{Brouwer table for orders 751--800}
+lists this parameter pair as open.
+
+\head{1. An explicit graph}
+Use twelve sites $i=0,\ldots,11$, grouped by $\lfloor i/3\rfloor$. A vertex $(i,x)$ has
+$x\in\F_2^6$. Encode binary vectors by integers, low bit first, with addition by XOR.
+Write $x=(\alpha,\beta,\gamma,t)$ in blocks of widths $2,2,1,1$, respectively.
+The dot product is binary. For distinct vertices $(i,x),(j,y)$, write
+$x+y=(a,b,c,d)$ in these coordinates.
+
+\textbf{Same site.} For $(c,d)=(0,0)$ join if $a=0$ or $b=0$.
+For $(1,0)$ join if $b=0$. For $(0,1)$ join if $a\ne0$. For $(1,1)$ never join.
+
+\textbf{Different sites in one group.} Join if $a=b$ and $d=0$.
+
+\textbf{Different groups.} Each table row has two halves indexed by $e=0,1$.
+Read a signed pair $(\pm u,v)$ as positive labels $u,v$ and a bit $q$, equal to 1
+for a minus sign. Use the half $e=d$. Join exactly when all three pairs in that half satisfy
+\[
+                  u\cdot x+v\cdot y=q.
+\]
+Apply $\rho=(0\ 1\ 2)(3\ 7\ 11)(4\ 8\ 9)(5\ 6\ 10)$ to both site indices zero, one or two
+times, leaving the labels in order. This covers each unordered pair of sites from different
+groups once. If the site order is reversed, interchange the two labels and retain $q$.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{rr@{\qquad}rrr@{\qquad}rrr}
+\toprule
+$i$ & $j$ & \multicolumn{3}{c}{$e=0$} & \multicolumn{3}{c}{$e=1$}\\
+\midrule
+$0$ & $3$ & $(11,14)$ & $(26,29)$ & $(17,19)$ & $(14,11)$ & $(29,26)$ & $(19,17)$ \\
+$0$ & $4$ & $(7,23)$ & $(18,2)$ & $(21,21)$ & $(30,9)$ & $(31,24)$ & $(1,17)$ \\
+$0$ & $5$ & $(20,20)$ & $(8,12)$ & $(28,24)$ & $(27,30)$ & $(25,29)$ & $(2,3)$ \\
+$0$ & $6$ & $(27,9)$ & $(22,14)$ & $(13,7)$ & $(14,22)$ & $(7,13)$ & $(9,27)$ \\
+$0$ & $7$ & $(20,20)$ & $(12,8)$ & $(24,28)$ & $(29,25)$ & $(30,27)$ & $(3,2)$ \\
+$0$ & $8$ & $(19,1)$ & $(4,12)$ & $(23,13)$ & $(31,28)$ & $(25,26)$ & $(6,6)$ \\
+$0$ & $9$ & $(18,3)$ & $(-22,11)$ & $(-4,8)$ & $(11,22)$ & $(8,4)$ & $(3,18)$ \\
+$0$ & $10$ & $(-1,19)$ & $(13,23)$ & $(-12,4)$ & $(26,25)$ & $(28,31)$ & $(6,6)$ \\
+$0$ & $11$ & $(17,1)$ & $(9,30)$ & $(24,31)$ & $(21,21)$ & $(2,18)$ & $(23,7)$ \\
+$3$ & $6$ & $(11,22)$ & $(8,4)$ & $(3,18)$ & $(18,3)$ & $(22,11)$ & $(4,8)$ \\
+$3$ & $7$ & $(26,25)$ & $(28,31)$ & $(6,6)$ & $(1,19)$ & $(13,23)$ & $(12,4)$ \\
+$3$ & $8$ & $(17,1)$ & $(9,30)$ & $(24,31)$ & $(21,21)$ & $(2,18)$ & $(23,7)$ \\
+$3$ & $9$ & $(27,9)$ & $(22,14)$ & $(13,7)$ & $(14,22)$ & $(7,13)$ & $(9,27)$ \\
+$3$ & $10$ & $(20,20)$ & $(-12,8)$ & $(-24,28)$ & $(29,25)$ & $(30,27)$ & $(3,2)$ \\
+$4$ & $6$ & $(6,6)$ & $(-25,26)$ & $(-31,28)$ & $(23,13)$ & $(-4,12)$ & $(-19,1)$ \\
+$4$ & $8$ & $(24,28)$ & $(12,8)$ & $(20,20)$ & $(3,2)$ & $(29,25)$ & $(30,27)$ \\
+$4$ & $10$ & $(-17,19)$ & $(-11,14)$ & $(26,29)$ & $(-19,17)$ & $(14,11)$ & $(-29,26)$ \\
+$5$ & $6$ & $(7,23)$ & $(21,21)$ & $(18,2)$ & $(30,9)$ & $(31,24)$ & $(1,17)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+In each half the three left labels sum to zero, as do the three right labels and the signs
+$q$ over $\F_2$. Each side has distinct nonzero labels. Thus the third equation follows
+from the first two. For each $x$ and each half, the bit $d$ and two independent equations
+leave eight choices of $y$.
+
+\newpage
+{\LARGE\bfseries 2. Why the graph is strongly regular}
+
+The within-site degree is $6+4+12=22$. The degrees to the other sites are 8 in
+the same group and 16 outside. On vectors constant at each site the adjacency matrix
+acts as
+\[
+          Q=14I_{12}-8(I_4\otimes J_3)+16J_{12}.
+\]
+Here $J_m$ is all ones. The three eigenvalues are $182,14,-10$ with multiplicities
+$1,8,3$, respectively.
+
+\textbf{Binary characters.} At each site use the orthonormal basis
+$\chi_u(x)/8$, where $\chi_u(x)=(-1)^{u\cdot x}$. The within-site eigenvalues
+at the nonzero labels are
+\[
+  14\ \text{at }16,\qquad -10\ \text{at }48,\qquad
+   6\ \text{on } (S+32)\cup D\cup(D+32),\qquad -2\ \text{elsewhere},
+\]
+where $S=\{1,2,3,17,18,19\}$ and $D=\{4,8,12\}$. Indeed at
+$u=(p,r,g,h)$ the character sum over the three allowed difference sets is
+\[
+  4[p=0]+4[r=0]-2+4(-1)^g[p=0]+4(-1)^h[r=0](4[p=0]-1).
+\]
+Between two sites in the same group the difference set is a subspace, with annihilator
+$H=\langle 5,10,32\rangle$. This couples identical labels in $H$ with coefficient 8
+and no others. Each nonzero $H$ label therefore forms a triangle on the three sites
+of a group, with diagonal $-2$ and off-diagonal entries 8.
+
+\textbf{Cross-group entries.} Write $\Omega=\{0,\ldots,31\}\setminus\{0,5,10,15,16\}$.
+For a half $e$ the indicator of the two independent equations equals
+$\tfrac14(1+\sum(-1)^q\chi_u(x)\chi_v(y))$, summing over its three pairs.
+Multiply by $(1+(-1)^e\chi_{32}(x)\chi_{32}(y))/2$ and add the two halves.
+The terms involving only label 32 cancel. Apart from the constant entry, each pair
+therefore couples $u+32f$ to $v+32f$ with coefficient $8(-1)^{q+ef}$, for $f=0,1$.
+
+\textbf{Finite table check.} Draw an edge from $(i,u)$ to $(j,v)$ for each expanded
+pair, retaining $e,q$. The 324 vertices in $\{0,\ldots,11\}\times\Omega$ each have
+two neighbors and those neighbors are adjacent. On each triangle all three labels
+belong to the same part of the following table. The last two columns are sums modulo two.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Part & Triangles & $\sum e$ & $\sum q$\\
+\midrule
+$S$ & 24 & 1 & 0\\
+$D$ & 12 & 0 & 1\\
+$\Omega\setminus(S\cup D)$ & 72 & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+These checks use just the table on page 1. The function \texttt{certify} in
+\texttt{construct.py} performs them by listing the two neighbors of each vertex.
+
+\textbf{Conclusion.} Each triangle gives two triangles of characters, one per $f$.
+The product of the three off-diagonal signs is negative exactly for diagonal 6.
+By changing basis signs, the off-diagonal entries become all $-8$ in that case and
+all $8$ for diagonal $-2$. Both matrices have eigenvalues in $\{14,-10\}$.
+Labels 16 and 48 are isolated. This accounts for every character. Hence
+$(A-14I)(A+10I)=(182-14)(182+10)J/768=42J$, as required.
+
+\newpage
+{\LARGE\bfseries 3. Changing signs by cycles}
+
+The table separates the problem into triples of equations and triangles of characters.
+A sign change preserves the proof if it changes an even number of signs in each
+triple and in each triangle. This gives a large space of choices by ordinary graph theory.
+
+\head{The 109 cycle choices}
+Form a bipartite graph $\mathcal{I}$ with the 108 halves on one side and the 108 triangles on
+the other. Each of the 324 pairs of labels gives one edge between its half and its triangle.
+This cubic graph is connected. One can check this by starting at any vertex and
+following the incidences, or by the spanning tree calculation in \texttt{basis}.
+
+Flip $q$ on any even subgraph of $\mathcal{I}$. All triple and triangle sums are unchanged.
+The dimension of this binary cycle space is $324-216+1=109$. For example, graph B
+in the accompanying files is obtained from graph A on page 1 by flipping the following
+eight entries, indexed by $(i,j,u,v)$ after expanding the table and ordering $i<j$.
+\[
+\begin{array}{rrrr}
+(3,7,28,31)&(3,7,26,25)&(0,3,29,26)&(0,3,14,11)\\
+(3,6,11,22)&(3,6,8,4)&(2,3,12,8)&(2,3,24,28)
+\end{array}
+\]
+The two entries in each half affected by this cycle both change sign.
+
+\head{The 11 site choices}
+Choose bits $b_i$ with $b_{11}=0$. For every cross-group pair of sites replace
+$e$ by $e+b_i+b_j$. This swaps entire halves. The sum around each triangle
+is unchanged since every site occurs twice. The graph on sites joining different
+groups is connected, so the 11 choices act faithfully. The two operations are independent.
+In the fixed character basis a coefficient at $f=0$ recovers $q$ and its ratio with
+the coefficient at $f=1$ recovers $(-1)^e$. Consequently all $2^{120}$ assignments
+produce different labeled adjacency matrices.
+
+\head{Three distinct isomorphism classes}
+For an edge $vw$ let $m(vw)$ count the edges in the graph induced by
+$N(v)\cap N(w)$. This is the number of four-cliques containing $vw$.
+Direct enumeration gives the following invariants.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Graph & $\min_{vw} m(vw)$ & Edges attaining it & Four-cliques\\
+\midrule
+A & 240 & 6 & 3,226,752\\
+B & 242 & 2 & 3,226,752\\
+C & 243 & 4 & 3,225,216\\
+\bottomrule
+\end{tabular}
+\end{center}
+The minima distinguish the graphs. The number of isomorphism classes in the entire
+family remains undetermined.
+
+\texttt{python3 construct.py} writes all three graph6 files. It uses the low 109 bits of
+each seed for fundamental cycles and the high 11 for the site bits. The vertex number
+is $64i+x$. The independent program \texttt{python3 verify.py} decodes those files,
+checks all degrees and all 294,528 unordered pairs per graph, and recomputes the
+four-clique invariants. Both programs use only the Python standard library.
+
+\end{document}

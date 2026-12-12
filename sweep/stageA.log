@@ -1,0 +1,65 @@
+m=5 n= 9 srg(288,41,4,6) r=5 s=-7: 0 stage-A cases 
+m=5 n= 9 srg(288,246,210,210) r=6 s=-6: 0 stage-A cases 
+m=5 n= 9 srg(288,42,6,6) r=6 s=-6: 0 stage-A cases 
+m=5 n= 9 srg(288,245,208,210) r=5 s=-7: 0 stage-A cases 
+m=6 n= 5 srg(320,99,18,36) r=3 s=-21: 0 stage-A cases 
+m=6 n= 5 srg(320,220,156,140) r=20 s=-4: 0 stage-A cases 
+m=5 n=11 srg(352,36,0,4) r=4 s=-8: 0 stage-A cases 
+m=5 n=11 srg(352,315,282,280) r=7 s=-5: 0 stage-A cases 
+m=5 n=11 srg(352,39,6,4) r=7 s=-5: 0 stage-A cases 
+m=5 n=11 srg(352,312,276,280) r=4 s=-8: 0 stage-A cases 
+m=6 n= 7 srg(448,162,66,54) r=18 s=-6: 0 stage-A cases 
+m=6 n= 7 srg(448,285,176,190) r=5 s=-19: 0 stage-A cases 
+m=6 n= 9 srg(576,100,4,20) r=4 s=-20: 0 stage-A cases 
+m=6 n= 9 srg(576,475,394,380) r=19 s=-5: 0 stage-A cases 
+m=6 n= 9 srg(576,125,16,30) r=5 s=-19: 0 stage-A cases 
+m=6 n= 9 srg(576,450,354,342) r=18 s=-6: 0 stage-A cases 
+m=6 n= 9 srg(576,150,30,42) r=6 s=-18: 1 stage-A cases 
+    sigma=0 rho=16 k0=22 q=(8,0) theta=(-2,-5) patterns(a_r,b-)=[(15, 46)]
+m=6 n= 9 srg(576,425,316,306) r=17 s=-7: 0 stage-A cases 
+m=6 n= 9 srg(576,175,46,56) r=7 s=-17: 0 stage-A cases 
+m=6 n= 9 srg(576,400,280,272) r=16 s=-8: 0 stage-A cases 
+m=6 n= 9 srg(576,200,64,72) r=8 s=-16: 0 stage-A cases 
+m=6 n= 9 srg(576,375,246,240) r=15 s=-9: 0 stage-A cases 
+m=6 n= 9 srg(576,225,84,90) r=9 s=-15: 0 stage-A cases 
+m=6 n= 9 srg(576,350,214,210) r=14 s=-10: 0 stage-A cases 
+m=6 n= 9 srg(576,250,106,110) r=10 s=-14: 0 stage-A cases 
+m=6 n= 9 srg(576,325,184,182) r=13 s=-11: 0 stage-A cases 
+m=6 n=10 srg(640,153,44,34) r=17 s=-7: 1 stage-A cases 
+    sigma=0 rho=18 k0=9 q=(0,9) theta=(1,-2) patterns(a_r,b-)=[(0, 0)]
+m=6 n=10 srg(640,486,366,378) r=6 s=-18: 0 stage-A cases 
+m=6 n=10 srg(640,210,66,70) r=10 s=-14: 0 stage-A cases 
+m=6 n=10 srg(640,429,288,286) r=13 s=-11: 0 stage-A cases 
+m=6 n=10 srg(640,213,72,70) r=13 s=-11: 0 stage-A cases 
+m=6 n=10 srg(640,426,282,286) r=10 s=-14: 0 stage-A cases 
+m=7 n= 5 srg(640,243,66,108) r=3 s=-45: 0 stage-A cases 
+m=7 n= 5 srg(640,396,260,220) r=44 s=-4: 0 stage-A cases 
+m=5 n=22 srg(704,37,0,2) r=5 s=-7: 0 stage-A cases 
+m=5 n=22 srg(704,666,630,630) r=6 s=-6: 0 stage-A cases 
+m=6 n=11 srg(704,190,54,50) r=14 s=-10: 1 stage-A cases realized
+    sigma=0 rho=20 k0=30 q=(10,0) theta=(-2,-5) patterns(a_r,b-)=[(0, 15), (1, 12), (2, 9), (3, 6)]
+m=6 n=11 srg(704,513,372,378) r=9 s=-15: 0 stage-A cases realized
+m=6 n=12 srg(768,177,36,42) r=9 s=-15: 1 stage-A cases realized
+    sigma=2 rho=20 k0=17 q=(8,3) theta=(-1,-4) patterns(a_r,b-)=[(0, 55), (1, 52), (2, 49)]
+m=6 n=12 srg(768,590,454,450) r=14 s=-10: 0 stage-A cases realized
+m=6 n=12 srg(768,182,46,42) r=14 s=-10: 1 stage-A cases realized
+    sigma=2 rho=20 k0=22 q=(8,3) theta=(-1,-4) patterns(a_r,b-)=[(0, 15), (1, 12), (2, 9)]
+m=6 n=12 srg(768,585,444,450) r=9 s=-15: 0 stage-A cases realized
+m=7 n= 6 srg(768,236,100,60) r=44 s=-4: 0 stage-A cases 
+m=7 n= 6 srg(768,531,354,396) r=3 s=-45: 0 stage-A cases 
+m=6 n=14 srg(896,180,36,36) r=12 s=-12: 0 stage-A cases 
+m=6 n=14 srg(896,715,570,572) r=11 s=-13: 0 stage-A cases 
+m=7 n= 7 srg(896,220,84,44) r=44 s=-4: 0 stage-A cases 
+m=7 n= 7 srg(896,675,498,540) r=3 s=-45: 0 stage-A cases 
+m=6 n=15 srg(960,126,6,18) r=6 s=-18: 0 stage-A cases 
+m=6 n=15 srg(960,833,724,714) r=17 s=-7: 0 stage-A cases 
+m=6 n=15 srg(960,137,28,18) r=17 s=-7: 0 stage-A cases 
+m=6 n=15 srg(960,822,702,714) r=6 s=-18: 0 stage-A cases 
+m=7 n= 8 srg(1024,378,162,126) r=42 s=-6: 0 stage-A cases 
+m=7 n= 8 srg(1024,645,392,430) r=5 s=-43: 0 stage-A cases 
+m=6 n=19 srg(1216,135,6,16) r=7 s=-17: 0 stage-A cases 
+m=6 n=19 srg(1216,1080,960,952) r=16 s=-8: 0 stage-A cases 
+m=6 n=19 srg(1216,162,18,22) r=10 s=-14: 0 stage-A cases 
+m=6 n=19 srg(1216,1053,912,910) r=13 s=-11: 0 stage-A cases 
+m=6 n=19 srg(1216,165,24,22) r=13 s=-11: 0 stage-A cases 
+m=6 n=19 srg(1216,1050,906,910) r=10 s=-14: 0 stage-A cases 

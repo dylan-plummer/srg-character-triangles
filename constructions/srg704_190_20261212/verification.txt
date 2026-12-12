@@ -1,0 +1,7 @@
+srg704_190_A.g6 7f9fe87687763422821a34fb1a06c011849de40880daa2d47930f77f3af62d25
+  PASS (704,190,54,50) {(0, 50): 180576, (1, 54): 66880}
+  K4 total 4744608 minimum through an edge 391 attained on 22 edges
+srg704_190_B.g6 4d4142f6c6f19d20d103948dc58695ee539bf921c671c4928d99039f30653e16
+  PASS (704,190,54,50) {(0, 50): 180576, (1, 54): 66880}
+  K4 total 4742560 minimum through an edge 389 attained on 2 edges
+PASS pairwise nonisomorphic

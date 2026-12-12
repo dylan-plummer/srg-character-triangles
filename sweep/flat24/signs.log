@@ -1,0 +1,5 @@
+dim 4 lines 35: valid sign vectors 448, translation orbit of one of them 16, all valid are translates: False
+dim 5 lines 19: valid sign vectors 192, translation orbit of one of them 32, all valid are translates: False
+dim 6 lines 11: valid sign vectors 64, translation orbit of one of them 64, all valid are translates: True
+dim 5 lines 15: valid sign vectors 192, translation orbit of one of them 32, all valid are translates: False
+dim 6 lines 7: valid sign vectors 64, translation orbit of one of them 64, all valid are translates: True

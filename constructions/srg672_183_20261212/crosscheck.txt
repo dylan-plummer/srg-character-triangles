@@ -1,0 +1,5 @@
+srg672_183_A.g6 matrix identity verified, automorphism group order 21
+srg672_183_B.g6 matrix identity verified, automorphism group order 42
+srg672_183_C.g6 matrix identity verified, automorphism group order 21
+srg672_183_D.g6 matrix identity verified, automorphism group order 21
+srg672_183_E.g6 matrix identity verified, automorphism group order 1

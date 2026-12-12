@@ -1,0 +1,12 @@
+srg(576,150,30,42) sigma=0 rho=16 k0=22 pattern(a_r,b-)=(15, 46): INFEASIBLE 3.9s
+srg(640,153,44,34) sigma=0 rho=18 k0=9 pattern(a_r,b-)=(0, 0): INFEASIBLE 0.1s
+srg(704,190,54,50) sigma=0 rho=20 k0=30 pattern(a_r,b-)=(0, 15): OPTIMAL 0.2s  D=[4, 5, 6, 13, 14, 15, 16, 18, 19, 26, 32, 33, 35, 37, 38, 40, 41, 43, 44, 45, 46, 47, 49, 51, 53, 58, 59, 60, 62, 63]  unused low labels=[20]
+srg(704,190,54,50) sigma=0 rho=20 k0=30 pattern(a_r,b-)=(1, 12): OPTIMAL 0.2s  D=[7, 10, 12, 13, 17, 19, 20, 25, 29, 30, 32, 33, 36, 37, 39, 40, 41, 43, 44, 45, 48, 49, 52, 53, 54, 56, 57, 58, 60, 61]  unused low labels=[2]
+srg(704,190,54,50) sigma=0 rho=20 k0=30 pattern(a_r,b-)=(2, 9): INFEASIBLE 0.6s
+srg(704,190,54,50) sigma=0 rho=20 k0=30 pattern(a_r,b-)=(3, 6): INFEASIBLE 0.3s
+srg(768,177,36,42) sigma=2 rho=20 k0=17 pattern(a_r,b-)=(0, 55): INFEASIBLE 0.2s
+srg(768,177,36,42) sigma=2 rho=20 k0=17 pattern(a_r,b-)=(1, 52): INFEASIBLE 0.2s
+srg(768,177,36,42) sigma=2 rho=20 k0=17 pattern(a_r,b-)=(2, 49): OPTIMAL 0.4s  D=[3, 4, 7, 8, 15, 16, 20, 28, 31, 37, 39, 41, 44, 50, 52, 62, 63]  unused low labels=[3]
+srg(768,182,46,42) sigma=2 rho=20 k0=22 pattern(a_r,b-)=(0, 15): OPTIMAL 0.2s  D=[1, 2, 5, 9, 10, 13, 14, 15, 17, 21, 22, 24, 25, 26, 39, 46, 50, 54, 55, 56, 61, 63]  unused low labels=[3]
+srg(768,182,46,42) sigma=2 rho=20 k0=22 pattern(a_r,b-)=(1, 12): OPTIMAL 0.2s  D=[1, 2, 3, 8, 16, 17, 18, 19, 20, 28, 32, 34, 38, 40, 42, 46, 50, 52, 54, 58, 60, 62]  unused low labels=[1]
+srg(768,182,46,42) sigma=2 rho=20 k0=22 pattern(a_r,b-)=(2, 9): INFEASIBLE 4.4s

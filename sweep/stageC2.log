@@ -1,0 +1,4 @@
+srg(576, 150, 30, 42) type (sigma,rho,k0,a_r,b-)=(0, 16, 22, 15, 46): INFEASIBLE 2.6s D=None
+srg(640, 153, 44, 34) type (sigma,rho,k0,a_r,b-)=(0, 18, 9, 0, 0): INFEASIBLE 0.1s D=None
+srg(640, 153, 44, 34) type (sigma,rho,k0,a_r,b-)=(2, 16, 25, 0, 3): INFEASIBLE 0.2s D=None
+srg(640, 153, 44, 34) type (sigma,rho,k0,a_r,b-)=(2, 16, 25, 1, 0): INFEASIBLE 0.1s D=None

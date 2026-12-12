@@ -1,0 +1,3 @@
+srg768_182_A.g6 matrix identity verified, automorphism group order 6
+srg768_182_B.g6 matrix identity verified, automorphism group order 2
+srg768_182_C.g6 matrix identity verified, automorphism group order 2

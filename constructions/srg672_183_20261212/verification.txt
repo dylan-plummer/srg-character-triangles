@@ -1,0 +1,21 @@
+srg672_183_A.g6 f98bd65b9b1d17bbff7a1d67379e1e91c7a803fe48b6b6628fd0d75b202e58d6
+  PASS (672,183,54,48) {(0, 48): 163968, (1, 54): 61488}
+  K4 total 4649400 minimum through an edge 418 attained on 21 edges
+  automorphism order 21 colors 32 colors after fixing vertex 0 672
+srg672_183_B.g6 abbe643b724dc36906c48fec03f193f1dc96890ec951fa7606ff5fd32461a7c9
+  PASS (672,183,54,48) {(0, 48): 163968, (1, 54): 61488}
+  K4 total 4638648 minimum through an edge 415 attained on 336 edges
+  automorphism order 42 colors 16 colors after fixing vertex 0 672
+srg672_183_C.g6 f751e238172c0b1e5f8767c4411b3217a9566b451f84b5ce7058b5dc54b87ba0
+  PASS (672,183,54,48) {(0, 48): 163968, (1, 54): 61488}
+  K4 total 4622520 minimum through an edge 419 attained on 42 edges
+  automorphism order 21 colors 32 colors after fixing vertex 0 672
+srg672_183_D.g6 e0dcf0244795f64fb6e8a758069a74834af145bde1f9bce769727da932a67049
+  PASS (672,183,54,48) {(0, 48): 163968, (1, 54): 61488}
+  K4 total 4660152 minimum through an edge 423 attained on 21 edges
+  automorphism order 21 colors 32 colors after fixing vertex 0 672
+srg672_183_E.g6 ff7f61924c745b454809ca0e7c7206c5cd4c1d24d436f428af6f067df7f19c40
+  PASS (672,183,54,48) {(0, 48): 163968, (1, 54): 61488}
+  K4 total 4653496 minimum through an edge 411 attained on 1 edges
+  automorphism order 1 colors 672 colors after fixing vertex 0 672
+PASS pairwise nonisomorphic

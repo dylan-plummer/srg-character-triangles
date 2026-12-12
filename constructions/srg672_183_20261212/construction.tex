@@ -1,0 +1,196 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.86in]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\F}{\mathbb F}
+\newcommand{\head}[1]{\par\medskip{\large\bfseries #1}\par}
+\newcommand{\aut}{\operatorname{Aut}}
+\begin{document}
+{\LARGE\bfseries Strongly regular graphs with parameters $(672,183,54,48)$}
+
+\textbf{Result.} Such graphs exist. The construction below gives one example in nine rows.
+The accompanying data give five pairwise nonisomorphic examples, including an asymmetric one.
+Their complements have parameters $(672,488,352,360)$. The pair is listed as open in
+\href{https://aeb.win.tue.nl/graphs/srg/srgtab651-700.html}{Brouwer's table for orders 651--700}.
+
+\head{1. The adjacency rule for graph A}
+Use 21 sites of 32 vertices each. The site set is the nonabelian group
+$G=C_7\rtimes C_3$. Encode $(a,b)\in\mathbb Z_7\times\mathbb Z_3$ by $a+7b$, using
+least nonnegative residues. Write $i*d$ for the product given by
+\[
+  (a,b)*(c,e)=(a+2^b c\bmod 7,\ b+e\bmod 3).
+\]
+The identity is site 0. Sites having the same first coordinate form a group of three.
+A vertex is $(i,x)$ with $i\in G$ and $x\in\F_2^5$. Use five-bit integers for vectors,
+with vector addition given by XOR and $u\cdot x$ the binary dot product.
+In the graph files the vertex number is $32i+x$.
+
+\textbf{Same site.} Join $(i,x)$ and $(i,y)$ if $x\ne y$ and
+$7\cdot(x+y)=11\cdot(x+y)=0$. Each site consists of four disjoint copies of $K_8$.
+Put $S=\{7,11,12\}$, the nonzero part of the span of the two labels in these tests.
+
+\textbf{Different sites in the same group.} For $z=x+y$, join if and only if exactly one of
+\[
+  4\cdot z=0,\qquad 12\cdot z=1,\qquad 20\cdot z=0,\qquad 28\cdot z=0
+\]
+fails. The four labels form the affine plane $P=4+\langle8,16\rangle$. Their sum is zero,
+so the number of failures is odd. Adding a vector on which all four labels take value 1
+interchanges one failure and three. This gives 16 neighbors at each such site.
+
+\textbf{Sites in different groups.} Orient the pair as $i,j=i*d$ with $d$ from the table.
+This is unique since the nine values of $d$ and their inverses partition the 18 elements
+outside $\{0,7,14\}$. For each entry $(\pm u,v)$ in the row, impose
+\[
+ u\cdot x+v\cdot y=q,\qquad q=0\ \text{for a plus sign},\quad q=1\ \text{for a minus sign}.
+\]
+Join $(i,x)$ and $(j,y)$ if all three equations hold.
+\begin{center}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{rrrr}
+\toprule
+$d$ & first pair & second pair & third pair\\
+\midrule
+1 & $(27,24)$ & $(24,13)$ & $(3,21)$\\
+2 & $(27,13)$ & $(21,8)$ & $(14,5)$\\
+3 & $(3,8)$ & $(30,23)$ & $(29,31)$\\
+8 & $(14,22)$ & $(30,15)$ & $(16,25)$\\
+9 & $(31,9)$ & $(25,19)$ & $(6,26)$\\
+10 & $(-11,11)$ & $(26,10)$ & $(-17,1)$\\
+11 & $(18,18)$ & $(19,16)$ & $(1,2)$\\
+12 & $(23,15)$ & $(29,9)$ & $(10,6)$\\
+13 & $(-7,7)$ & $(5,22)$ & $(-2,17)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+On each side the three labels sum to zero and any two are independent. The sign bits
+sum to zero. Thus each row imposes two independent equations for either vertex when the other
+is fixed. The degree is $7+2\cdot16+18\cdot8=183$.
+
+\newpage
+{\LARGE\bfseries 2. Proof by character triangles}
+
+Let $A$ be the adjacency matrix. On vectors constant on each site, in group order,
+$A$ acts by
+\[
+  Q=-9I_{21}+8(I_7\otimes J_3)+8J_{21}.
+\]
+Here $J_m$ denotes the all-ones matrix of order $m$. This gives eigenvalue $183$ on constants,
+$15$ on group constants of sum zero, and $-9$ on vectors summing to zero in each group.
+
+\textbf{The other characters.} At each site use the orthonormal basis
+$\chi_u(x)/\sqrt{32}$, where $\chi_u(x)=(-1)^{u\cdot x}$. For $u\ne0$ the internal
+eigenvalue is $7$ on $S$ and $-1$ elsewhere, by summing over the common kernel of $7$ and $11$
+and removing the zero vector.
+
+Each cross-site indicator is
+\[
+ \frac14\left(c+\sum_{(\pm u,v)}(-1)^q\chi_u(x)\chi_v(y)\right).
+\]
+In a three-entry row $c=1$, by expanding the two independent equation indicators.
+Within a group use $c=2$ and $(u,v)=(p,p)$ for $p\in P$, with $q=1$ only at $p=12$.
+The displayed expression then tests for exactly one failure.
+Thus each entry joins two character labels by a matrix element $8(-1)^q$.
+
+\textbf{A short certificate.} The labels in $P$ give four triangles per group,
+one per label. For all other labels the following table gives the triangles up to left
+translation on the sites. An entry $(0,i,j)$ with labels $(u,v,w)$ denotes
+$(0,u),(i,v),(j,w)$. Translate all three sites by the same element and keep the labels fixed.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Sites & Labels & Negative edges & Orbit size\\
+\midrule
+$(0,1,2)$ & $(27,24,13)$ & 0 & 21\\
+$(0,1,3)$ & $(3,21,8)$ & 0 & 21\\
+$(0,2,8)$ & $(14,5,22)$ & 0 & 21\\
+$(0,3,8)$ & $(30,23,15)$ & 0 & 21\\
+$(0,3,12)$ & $(29,31,9)$ & 0 & 21\\
+$(0,8,19)$ & $(16,25,19)$ & 0 & 21\\
+$(0,9,15)$ & $(6,26,10)$ & 0 & 21\\
+$(0,10,16)$ & $(11,11,11)$ & 3 & 7\\
+$(0,10,18)$ & $(17,1,2)$ & 2 & 21\\
+$(0,11,19)$ & $(18,18,18)$ & 0 & 7\\
+$(0,13,18)$ & $(7,7,7)$ & 3 & 7\\
+\bottomrule
+\end{tabular}
+\end{center}
+Check each edge $i,j$ in the first table using $d=i^{-1}*j$, reversing if needed.
+For example, in $(0,10,18)$ the oriented differences are $10,11,13$ in cyclic order.
+The three rows with equal labels use order-three subgroups. Across the remaining eight rows
+the 24 labels are distinct, and with the three repeated labels counted once they exhaust
+$\{1,\ldots,31\}\setminus P$. Hence every character occurs once in the translated triangles.
+Their $3\cdot189$ edges exhaust the $9\cdot21\cdot3$ entries between groups.
+
+On a triangle of labels in $S$ the sign product is negative, so basis sign changes make
+all edges negative. All other triangles have positive product and can be made all positive.
+The two matrices are $15I_3-8J_3$ and $-9I_3+8J_3$. Thus the restricted eigenvalues are
+$15,-9$. Consequently
+\[
+  A^2-6A-135I=\frac{(183-15)(183+9)}{672}J=48J ,
+\]
+which gives the stated common-neighbor counts.
+
+\newpage
+{\LARGE\bfseries 3. Freedom in the signs}
+
+Fix the unsigned entries after developing the table, including those within each group.
+A change of a sign preserves the location of its character edge. We may change a set
+of signs provided that each site pair and each character triangle contains an even number
+of changes. Then each three-entry row still has even parity, each four-entry row has odd
+parity, and all triangle products are preserved. The preceding proof applies unchanged.
+
+\head{The cycle space}
+Make a bipartite graph with the 210 site pairs on one side and the $651/3=217$
+character triangles on the other. Each sign is an edge joining its site pair to its
+triangle. Allowed changes are precisely the binary cycle space of this graph.
+
+Each of the seven groups gives a component $K_{3,4}$. The rest is connected.
+Indeed, at site 0 each of the 18 sites outside its group is a vertex of a cubic graph.
+Join two when they occur together with 0 in a translated triangle from page 2.
+The following edges give a spanning tree in that graph.
+\[
+ \begin{gathered}
+ (1,2),(1,3),(1,6),(2,8),(3,12),(6,5),(8,19),(12,4),(12,16),\\
+ (5,13),(19,11),(4,9),(16,10),(13,18),(11,20),(9,15),(9,17).
+ \end{gathered}
+\]
+By left translation the same holds at every site. The complete multipartite graph on the
+sites is connected, so the site pairs between groups all belong to a single component.
+The dimension of the cycle space is therefore
+\[
+  651-(210+217)+8=232 .
+\]
+Two different sign lists give different labeled graphs because the character coefficients
+of each adjacency block are unique. Hence this table alone yields $2^{232}$ labeled graphs.
+
+\head{Five examples}
+The first four examples use the four tables in \texttt{tables.txt}. Each table specifies
+$S$ followed by the nine rows, with the same $P$ and the unique minus sign at $S\cap P$
+in the four-entry rule. Example E changes signs in A using the seed recorded in
+\texttt{construct.py}. The attached verifier checks the exported graphs directly.
+\begin{center}
+\begin{tabular}{crrr}
+\toprule
+Graph & Four-cliques & Minimum through an edge & $|\aut|$\\
+\midrule
+A & $4\,649\,400$ & 418 & 21\\
+B & $4\,638\,648$ & 415 & 42\\
+C & $4\,622\,520$ & 419 & 21\\
+D & $4\,660\,152$ & 423 & 21\\
+E & $4\,653\,496$ & 411 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+For an edge $uv$, count edges in the common neighborhood of $u,v$. This counts the
+four-cliques through $uv$. Summing over edges and dividing by six gives the second column,
+which distinguishes all five graphs.
+
+For A--D the left translations of $G$ are automorphisms. In B the simultaneous translation
+$x\mapsto x+19$ also preserves every test. To check the upper bounds, color each vertex by
+the multiset of four-clique counts on its incident edges. Repeatedly refine by the multiset of
+neighbor colors. The color class of vertex 0 has sizes $21,42,21,21,1$ respectively.
+Giving 0 a unique color and refining again gives 672 colors in every case. Thus its stabilizer
+is trivial. The groups are $G$ in A, C, D, $G\times C_2$ in B, and trivial in E.
+\end{document}

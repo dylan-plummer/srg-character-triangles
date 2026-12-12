@@ -1,0 +1,10 @@
+srg768_182_A.g6 2a03dd485534bac68fdf30fcc5ac7f992c175342deb0c916182b00b6c1015a17
+  PASS (768,182,46,42) {(1, 46): 69888, (0, 42): 224640}
+  K4 total 3226752 minimum through an edge 240 attained on 6 edges
+srg768_182_B.g6 bc3574b8d5db0abe04d2c3cd7ae319fd3a6e2ad1517ef0149d5f669ea5e56e1c
+  PASS (768,182,46,42) {(1, 46): 69888, (0, 42): 224640}
+  K4 total 3226752 minimum through an edge 242 attained on 2 edges
+srg768_182_C.g6 2a6864ad5598ca98d2a92412fc3a6e37fc9aecdca748b1c9904bcd92c1d8e1cc
+  PASS (768,182,46,42) {(1, 46): 69888, (0, 42): 224640}
+  K4 total 3225216 minimum through an edge 243 attained on 4 edges
+PASS pairwise nonisomorphic

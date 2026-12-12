@@ -1,0 +1,11 @@
+{
+  "title": "Strongly regular graphs from triangles of binary characters",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "Paper, code and graphs: strongly regular graphs with parameters (768,182,46,42), (768,177,36,42), (704,190,54,50) and (672,183,54,48), all listed as open in Brouwer's table, from character triangles over binary sites; large labeled families, independent verification, and a screen of the table for the method.",
+  "creators": [
+    {"name": "Plummer, Dylan", "affiliation": "Case Western Reserve University School of Medicine, Cleveland, Ohio, USA", "orcid": "0000-0002-8901-5369"}
+  ],
+  "keywords": ["strongly regular graph", "Walsh characters", "binary sites", "partial geometry", "negative Latin square graph", "graph6"],
+  "license": "cc-by-4.0"
+}

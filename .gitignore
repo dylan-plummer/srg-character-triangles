@@ -1,0 +1,8 @@
+*.npy
+__pycache__/
+regenerated/
+*.aux
+*.bbl
+*.blg
+*.out
+*.log.tmp

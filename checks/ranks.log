@@ -1,0 +1,8 @@
+srg704_190_A.g6: entries 330, rows 110, skeleton triangles 110 (55 mixed), equations 605, rank 538, dim 122, dim with d fixed 111; witness rows/closure ok: True/True
+srg768_182_A.g6: entries 324, rows 108, skeleton triangles 108 (24 mixed), equations 504, rank 479, dim 169, dim with d fixed 109; witness rows/closure ok: True/True
+srg768_177_A.g6: entries 360, rows 120, skeleton triangles 120 (48 mixed), equations 624, rank 574, dim 146, dim with d fixed 121; witness rows/closure ok: True/True
+srg768_177_B.g6: entries 360, rows 120, skeleton triangles 120 (48 mixed), equations 624, rank 563, dim 157, dim with d fixed 121; witness rows/closure ok: True/True
+srg672_183_A.g6: couplings 651, site pairs 210, triangles 217, rank 419, dim 232
+srg672_183_B.g6: couplings 651, site pairs 210, triangles 217, rank 419, dim 232
+srg672_183_C.g6: couplings 651, site pairs 210, triangles 217, rank 419, dim 232
+srg672_183_D.g6: couplings 651, site pairs 210, triangles 217, rank 419, dim 232

@@ -1,0 +1,5 @@
+j=1: admissible z, left side [], right side [17]  -> excluded
+j=2: admissible z, left side [], right side [23]  -> excluded
+j=3: admissible z, left side [27], right side []  -> excluded
+j=4: admissible z, left side [18], right side [24]  -> allowed
+j=5: admissible z, left side [], right side [30]  -> excluded

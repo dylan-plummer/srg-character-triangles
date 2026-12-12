@@ -1,0 +1,94 @@
+== Part 1: original verifiers (all pairs of every witness, standard library only)
+-- srg768_182_20261212
+srg768_182_A.g6 2a03dd485534bac68fdf30fcc5ac7f992c175342deb0c916182b00b6c1015a17
+  PASS (768,182,46,42) {(1, 46): 69888, (0, 42): 224640}
+  K4 total 3226752 minimum through an edge 240 attained on 6 edges
+srg768_182_B.g6 bc3574b8d5db0abe04d2c3cd7ae319fd3a6e2ad1517ef0149d5f669ea5e56e1c
+  PASS (768,182,46,42) {(1, 46): 69888, (0, 42): 224640}
+  K4 total 3226752 minimum through an edge 242 attained on 2 edges
+srg768_182_C.g6 2a6864ad5598ca98d2a92412fc3a6e37fc9aecdca748b1c9904bcd92c1d8e1cc
+  PASS (768,182,46,42) {(1, 46): 69888, (0, 42): 224640}
+  K4 total 3225216 minimum through an edge 243 attained on 4 edges
+PASS pairwise nonisomorphic
+-- srg768_177_20261212
+srg768_177_A.g6 f7ecacea474003576815428b0571912d1dc94d8a51e6cf11226dc3d584373ea6
+  PASS (768,177,36,42) {(0, 42): 226560, (1, 36): 67968}
+  K4 total 1218432 minimum through an edge 74 attained on 384 edges
+srg768_177_B.g6 b9769c59958237edd13dcd9ee1d7bdfb829bece9a355c700fd0e0e7450ba45b1
+  PASS (768,177,36,42) {(0, 42): 226560, (1, 36): 67968}
+  K4 total 1246592 minimum through an edge 81 attained on 1 edges
+PASS pairwise nonisomorphic
+-- srg704_190_20261212
+srg704_190_A.g6 7f9fe87687763422821a34fb1a06c011849de40880daa2d47930f77f3af62d25
+  PASS (704,190,54,50) {(0, 50): 180576, (1, 54): 66880}
+  K4 total 4744608 minimum through an edge 391 attained on 22 edges
+srg704_190_B.g6 4d4142f6c6f19d20d103948dc58695ee539bf921c671c4928d99039f30653e16
+  PASS (704,190,54,50) {(0, 50): 180576, (1, 54): 66880}
+  K4 total 4742560 minimum through an edge 389 attained on 2 edges
+PASS pairwise nonisomorphic
+-- srg672_183_20261212
+srg672_183_A.g6 f98bd65b9b1d17bbff7a1d67379e1e91c7a803fe48b6b6628fd0d75b202e58d6
+  PASS (672,183,54,48) {(0, 48): 163968, (1, 54): 61488}
+  K4 total 4649400 minimum through an edge 418 attained on 21 edges
+  automorphism order 21 colors 32 colors after fixing vertex 0 672
+srg672_183_B.g6 abbe643b724dc36906c48fec03f193f1dc96890ec951fa7606ff5fd32461a7c9
+  PASS (672,183,54,48) {(0, 48): 163968, (1, 54): 61488}
+  K4 total 4638648 minimum through an edge 415 attained on 336 edges
+  automorphism order 42 colors 16 colors after fixing vertex 0 672
+srg672_183_C.g6 f751e238172c0b1e5f8767c4411b3217a9566b451f84b5ce7058b5dc54b87ba0
+  PASS (672,183,54,48) {(0, 48): 163968, (1, 54): 61488}
+  K4 total 4622520 minimum through an edge 419 attained on 42 edges
+  automorphism order 21 colors 32 colors after fixing vertex 0 672
+srg672_183_D.g6 e0dcf0244795f64fb6e8a758069a74834af145bde1f9bce769727da932a67049
+  PASS (672,183,54,48) {(0, 48): 163968, (1, 54): 61488}
+  K4 total 4660152 minimum through an edge 423 attained on 21 edges
+  automorphism order 21 colors 32 colors after fixing vertex 0 672
+srg672_183_E.g6 ff7f61924c745b454809ca0e7c7206c5cd4c1d24d436f428af6f067df7f19c40
+  PASS (672,183,54,48) {(0, 48): 163968, (1, 54): 61488}
+  K4 total 4653496 minimum through an edge 411 attained on 1 edges
+  automorphism order 1 colors 672 colors after fixing vertex 0 672
+PASS pairwise nonisomorphic
+extended182.g6 c201b8e9ea5e70de6c1e7c4942e02ca6daaee993eb787754983814a5132fd412
+  PASS (768,182,46,42) {(1, 46): 69888, (0, 42): 224640}
+  K4 total 3224448 minimum through an edge 241 attained on 1 edges
+== Part 2: independent rebuilds from the printed tables, character decompositions, Table 2 ranks, A4 labeling
+rebuild == supplied A.g6: True
+srg768_182_A.g6 A^2 identity True spectrum {np.int64(-10): np.int64(455), np.int64(14): np.int64(312), np.int64(182): np.int64(1)}
+srg768_182_B.g6 A^2 identity True spectrum {np.int64(-10): np.int64(455), np.int64(14): np.int64(312), np.int64(182): np.int64(1)}
+srg768_182_C.g6 A^2 identity True spectrum {np.int64(-10): np.int64(455), np.int64(14): np.int64(312), np.int64(182): np.int64(1)}
+within-site eigenvalues as claimed: True
+character-sum formula matches: True
+off-diagonal entries all +-8: True
+isolated labels: [16, 48]
+H labels couple only within group, to same label: True
+every other character lies in a triangle with constant diagonal, sign product - iff diagonal 6: True
+triangle census (diag, sign product): count/3 = {((np.float64(-2.0),), np.float64(1.0)): 168, ((np.float64(6.0),), np.float64(-1.0)): 48}
+quotient eigenvalues [np.float64(-10.0), np.float64(-10.0), np.float64(-10.0), np.float64(14.0), np.float64(14.0), np.float64(14.0), np.float64(14.0), np.float64(14.0), np.float64(14.0), np.float64(14.0), np.float64(14.0), np.float64(182.0)]
+A rows 120 rebuild == supplied True srg(768,177,36,42) True
+  within-site values: {9: [16, 48], -7: [20, 24, 28, 33, 34, 35, 36, 40, 44, 49, 50, 51], 1: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 17, 18, 19, 21, 22, 23, 25, 26, 27, 29, 30, 31, 32, 37, 38, 39, 41, 42, 43, 45, 46, 47, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63]}
+  character components: {(3, (np.float64(1.0),)): 196, (1, (np.float64(9.0),)): 24, (3, (np.float64(-7.0),)): 48} components with eigenvalue outside {9,-15}: 0
+B rows 120 rebuild == supplied True srg(768,177,36,42) True
+  within-site values: {9: [16, 48], -7: [20, 24, 28, 33, 34, 35, 36, 40, 44, 49, 50, 51], 1: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 17, 18, 19, 21, 22, 23, 25, 26, 27, 29, 30, 31, 32, 37, 38, 39, 41, 42, 43, 45, 46, 47, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63]}
+  character components: {(3, (np.float64(1.0),)): 196, (1, (np.float64(9.0),)): 24, (3, (np.float64(-7.0),)): 48} components with eigenvalue outside {9,-15}: 0
+rebuild == A.g6 True srg(704,190,54,50) True
+ diag 30 [0]
+ diag -10 [16, 32, 48]
+ diag 6 [1, 2, 4, 5, 8, 10, 19, 28, 31, 38, 43, 45, 55, 57, 62]
+ diag -2 [3, 6, 7, 9, 11, 12, 13, 14, 15, 17, 18, 20, 21, 22, 23, 24, 25, 26, 27, 29, 30, 33, 34, 35, 36, 37, 39, 40, 41, 42, 44, 46, 47, 49, 50, 51, 52, 53, 54, 56, 58, 59, 60, 61, 63]
+ components {(3, (np.float64(6.0),)): 55, (3, (np.float64(-2.0),)): 165, (1, (np.float64(-10.0),)): 33} bad 0
+rebuild == A.g6 True srg(672,183,54,48) True
+ local values {np.float64(-1.0): [1, 2, 3, 4, 5, 6, 8, 9, 10, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31], np.float64(7.0): [7, 11, 12]}
+ components {(3, (np.float64(-1.0),)): 196, (3, (np.float64(7.0),)): 21} bad 0  off-diagonal magnitudes [np.float64(1.0), np.float64(7.0), np.float64(8.0)]
+srg704_190_A.g6: entries 330, rows 110, skeleton triangles 110 (55 mixed), equations 605, rank 538, dim 122, dim with d fixed 111; witness rows/closure ok: True/True
+srg768_182_A.g6: entries 324, rows 108, skeleton triangles 108 (24 mixed), equations 504, rank 479, dim 169, dim with d fixed 109; witness rows/closure ok: True/True
+srg768_177_A.g6: entries 360, rows 120, skeleton triangles 120 (48 mixed), equations 624, rank 574, dim 146, dim with d fixed 121; witness rows/closure ok: True/True
+srg768_177_B.g6: entries 360, rows 120, skeleton triangles 120 (48 mixed), equations 624, rank 563, dim 157, dim with d fixed 121; witness rows/closure ok: True/True
+srg672_183_A.g6: couplings 651, site pairs 210, triangles 217, rank 419, dim 232
+srg672_183_B.g6: couplings 651, site pairs 210, triangles 217, rank 419, dim 232
+srg672_183_C.g6: couplings 651, site pairs 210, triangles 217, rank 419, dim 232
+srg672_183_D.g6: couplings 651, site pairs 210, triangles 217, rank 419, dim 232
+rho == left mult by c: True
+site triples (distinct groups) carrying triangles: 108  multiplicities [2]  total triples with sites in 3 distinct groups: 108
+left multiplications preserving the triangle triples: 12
+right multiplications preserving the triangle triples: 3
+== done
