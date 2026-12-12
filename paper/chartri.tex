@@ -61,9 +61,9 @@ Strongly regular graphs with the following parameters exist.
 parameters & eigenvalues & bits & classes up to & non-isomorphic & $|\Aut|$\\
  & & & translation & members found & observed\\
 \midrule
-$(768,182,46,42)$ & $182,\ 14^{312},\ (-10)^{455}$ & $180$ & $2^{132}$ & $59$ & $1,2,6$\\
-$(768,177,36,42)$ & $177,\ 9^{472},\ (-15)^{295}$ & $157$, $168$ & $2^{85}$, $2^{96}$ & $32$ & $1,6$\\
-$(704,190,54,50)$ & $190,\ 14^{285},\ (-10)^{418}$ & $132$ & $2^{66}$ & $22$ & $1,11$\\
+$(768,182,46,42)$ & $182,\ 14^{312},\ (-10)^{455}$ & $180$ & $2^{132}+2^{80}$ & $59$ & $1,2,6$\\
+$(768,177,36,42)$ & $177,\ 9^{472},\ (-15)^{295}$ & $157$, $168$ & $2^{85}+2^{61}$, $2^{96}+2^{61}$ & $32$ & $1,6$\\
+$(704,190,54,50)$ & $190,\ 14^{285},\ (-10)^{418}$ & $132$ & $2^{66}+2^{55}$ & $22$ & $1,11$\\
 $(672,183,54,48)$ & $183,\ 15^{244},\ (-9)^{427}$ & $232$ per table & $2^{127}$ & $29$ & $1,2,21,42$\\
 \bottomrule
 \end{tabular}
@@ -71,7 +71,7 @@ $(672,183,54,48)$ & $183,\ 15^{244},\ (-9)^{427}$ & $232$ per table & $2^{127}$ 
 These parameter sets and their complements are listed as open in~\cite{BrouwerTable}. No member of the $(704,190,54,50)$ family contains a $20$-clique, so none is the point graph of a partial geometry $\pg(19,9,5)$.
 \end{theorem}
 
-The parameter bits index distinct labeled graphs (Proposition~\ref{prop:count}). Site translations are isomorphisms that act on each family, and the next column gives the number of translation classes, up to a factor $2$ (Section~\ref{sec:families}). This is only an upper bound for the number of isomorphism classes. As a lower bound we have only the numbers of pairwise non-isomorphic members found by sampling (Section~\ref{sec:iso}). The table was consulted in its snapshot of 9 December 2026, and the eight sets were rechecked on 12 December 2026.
+The parameter bits index distinct labeled graphs (Proposition~\ref{prop:count}). Site translations are isomorphisms that act on each family, and the next column gives the exact number of translation classes (Section~\ref{sec:families}). This is only an upper bound for the number of isomorphism classes. As a lower bound we have only the numbers of pairwise non-isomorphic members found by sampling (Section~\ref{sec:iso}). The table was consulted in its snapshot of 9 December 2026, and the eight sets were rechecked on 12 December 2026.
 
 The four constructions share one mechanism, isolated in Theorem~\ref{thm:triangle}. Fix sites, each a copy of $\F_2^m$. Inside a site we take a Cayley graph. Between sites, a block of adjacency is the solution set of a small system of affine equations in $(x,y)\in\F_2^m\times\F_2^m$. Such a block is not translation invariant in the diagonal sense: it links the character $\chi_u$ at one site to a \emph{different} character $\chi_v$ at the other. Nevertheless the binary characters at all sites diagonalize the problem down to $3\times3$ blocks, and a $3\times3$ block with constant diagonal and off-diagonal entries $\pm w$ has only two eigenvalues once its sign product is right (Figure~\ref{fig:lift}). The site layouts of the four constructions are drawn in Figure~\ref{fig:sites}. The graphs constructed here are not Cayley graphs: their automorphism groups have order at most $42$.
 
@@ -260,23 +260,34 @@ Fix a site $i_0$, and suppose the graph on sites joined by top-bit rows is conne
 In the fixed character basis, $d$ is recovered from which lifts are matched, $q$ from the sign at lift $0$, and $e$ from the ratio of the signs at the two lifts (Lemma~\ref{lem:orient}). The values $b_i+b_j$ on a connected graph determine $b$ once $b_{i_0}=0$, and then the original $q$.
 \end{proof}
 
-By Proposition~\ref{prop:sitemoves} these labeled graphs are far from pairwise non-isomorphic. More generally, translating every site $i$ by any $a_i\in\F_2^m$ is an isomorphism. It preserves the family (for $(768,182,46,42)$ we use only translations that fix the subspace blocks). It changes $q$ by $\bar u\cdot a_i+v\cdot a_j$ on an entry $(\bar u,v,q)$ between $i<j$, and $e$ by $t(a_i)+t(a_j)$. On the members with a given vector of bits $d$, this is a translation of $\mathcal P$ by a subspace of dimension $\rho_d$. Here $\rho_d$ takes two values $\rho$ and $\rho-1$: the translation by $h$ at every site fixes exactly the members with all $d=0$. So $\mathcal P$ has $2^{\dim\mathcal P-\rho}$ translation classes up to a factor $2$ (Table~\ref{tab:dims}). We do not prove any lower bound on the number of isomorphism classes beyond the sampled ones.
+By Proposition~\ref{prop:sitemoves} these labeled graphs are far from pairwise non-isomorphic. More generally, translating every site $i$ by any $a_i\in\F_2^m$ is an isomorphism. It preserves the family (for $(768,182,46,42)$ we use only translations that fix the subspace blocks). It changes $q$ by $\bar u\cdot a_i+v\cdot a_j$ on an entry $(\bar u,v,q)$ between $i<j$, and $e$ by $t(a_i)+t(a_j)$.
+
+\begin{proposition}\label{prop:classes}
+Let $\mathcal T$ be the group of these translations and $\rho$ the dimension of its image acting on $\mathcal P$ (for $d\ne0$). Let $L$ be the linear map that sends a translation with all top bits $0$ to its change of the bits $q$. Let $D$ be the space of vectors of bits $d$ attained in $\mathcal S$, with $\delta=\dim D$ and $\iota=\dim(\operatorname{Im}L\cap D)$. Then the number of translation classes in $\mathcal P$ is $2^{\dim\mathcal P-\rho}\,(1+2^{\iota-\delta})$.
+\end{proposition}
+
+\begin{proof}
+A translation fixes some member only if its top bits agree at all sites, since otherwise it changes some $e$; the graph on sites joined by top-bit rows is connected. If they are all $0$, it acts by $q\mapsto q+L(a)$ on every member, and it fixes all members exactly when $L(a)=0$. If they are all $1$, it acts by $q\mapsto q+L(a)+d$, so it fixes the members whose vector $d$ equals $L(a)$. These form a fiber of $\mathcal P\to D$ of size $|\mathcal P|/|D|$, provided $L(a)\in D$. Burnside's lemma gives $|\mathcal T|^{-1}|\ker L|\,|\mathcal P|\,(1+|\operatorname{Im}L\cap D|/|D|)$, and $|\mathcal T|/|\ker L|=2^\rho$.
+\end{proof}
+
+When $\iota=0$ this equals $2^{\dim\mathcal P-\rho}+2^{\dim\mathcal P_{d=0}-\rho}$, where $\mathcal P_{d=0}$ is the slice with all $d=0$. Table~\ref{tab:dims} gives the values. We do not prove any lower bound on the number of isomorphism classes beyond the sampled ones.
 
 \begin{table}[h]
 \centering
 \small
-\begin{tabular}{lcccccc}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccccccc}
 \toprule
-template & bits $(q,d)$ & $\dim\mathcal S$ & $\dim\mathcal S$, $d=0$ & $\dim\mathcal P$ & $\rho$ & translation classes\\
+template & bits $(q,d)$ & $\dim\mathcal S$ & $\dim\mathcal S$, $d=0$ & $\dim\mathcal P$ & $\rho$ & $\delta$ & $\iota$ & translation classes\\
 \midrule
-$768/182$ & $2\cdot324$ & $169$ & $109$ & $180$ & $48$ & $2^{132}$\\
-$768/177$, table A & $2\cdot360$ & $146$ & $121$ & $157$ & $72$ & $2^{85}$\\
-$768/177$, table B & $2\cdot360$ & $157$ & $121$ & $168$ & $72$ & $2^{96}$\\
-$704/190$ & $2\cdot330$ & $122$ & $111$ & $132$ & $66$ & $2^{66}$\\
-$672/183$, each table & $651$ ($q$ only) & $232$ & --- & $232$ & $105$ & $2^{127}$\\
+$768/182$ & $2\cdot324$ & $169$ & $109$ & $180$ & $48$ & $60$ & $8$ & $2^{132}+2^{80}$\\
+$768/177$, table A & $2\cdot360$ & $146$ & $121$ & $157$ & $72$ & $25$ & $1$ & $2^{85}+2^{61}$\\
+$768/177$, table B & $2\cdot360$ & $157$ & $121$ & $168$ & $72$ & $36$ & $1$ & $2^{96}+2^{61}$\\
+$704/190$ & $2\cdot330$ & $122$ & $111$ & $132$ & $66$ & $11$ & $0$ & $2^{66}+2^{55}$\\
+$672/183$, each table & $651$ ($q$ only) & $232$ & --- & $232$ & $105$ & --- & --- & $2^{127}$\\
 \bottomrule
 \end{tabular}
-\caption{Dimensions of the solution spaces, computed twice: by the generators, and by an independent program that reads entries, rows and triangles off the character-basis matrices of the witnesses. $\rho$ is the rank of the action of site translations; translation classes are counted up to a factor $2$, exactly for $672/183$ (computer-assisted).}
+\caption{Dimensions of the solution spaces, computed twice: by the generators, and by an independent program that reads entries, rows and triangles off the character-basis matrices of the witnesses. $\rho$, $\delta$, $\iota$ and the class counts are those of Proposition~\ref{prop:classes}; for $672/183$ the translation action is free (computer-assisted).}
 \label{tab:dims}
 \end{table}
 
@@ -387,7 +398,7 @@ The witnesses of each parameter set are distinguished by their numbers of $4$-cl
 \item $(704,190,54,50)$: two witnesses and $20$ random members, $22$ graphs;
 \item $(672,183,54,48)$: five witnesses and six random members of each of four tables, $29$ graphs.
 \end{itemize}
-In the three families with top-bit rows, the translation by $h$ at every site is an automorphism of every member with all $d=0$. All $40$ sampled members of $(768,182,46,42)$ with $d=0$ have $|\Aut|=2$, and the other sampled members have trivial automorphism group. In $(672,183,54,48)$, A, C and D have $\Aut=G$ acting by left translation, B has $G\times C_2$, and the random members have trivial or small groups. No graph found is vertex-transitive.
+In the three families with top-bit rows, the translation by $h$ at every site is an automorphism of every member with all $d=0$. All $40$ sampled members of $(768,182,46,42)$ with $d=0$ have $|\Aut|=2$, and the other sampled members have trivial automorphism group. In $(672,183,54,48)$, A, C and D have $\Aut=G$ acting by left translation, B has $G\times C_2$, and the random members have trivial or small groups. No graph found is vertex-transitive. Every automorphism of every witness in Table~\ref{tab:witness} maps sites onto sites, so these groups preserve the site partition. This is evidence for, though not a proof of, the site-recovery lemma asked for in Section~\ref{sec:open}.
 
 %=====================================================================
 \section{Cliques and \texorpdfstring{$\pg(19,9,5)$}{pg(19,9,5)}}\label{sec:clique}
@@ -494,7 +505,7 @@ $(1216,162,18,22)$, $(1216,165,24,22)$ & $64$ ($8$) & step 3\\
 $(1216,585,276,286)$, $(1216,594,294,286)$ & $64$ ($12$) & step 2\\
 \bottomrule
 \end{tabular}
-\caption{Open parameter sets (smaller degree of each complementary pair) that pass step 1 of the flat-block screen for some site size, and where they stop. ``Open'' means that the screen does not decide; these are targets, not constructions.}
+\caption{Open parameter sets (smaller degree of each complementary pair) that pass step 1 of the flat-block screen for some site size, and where they stop. ``Open'' (site size $64$) means that all four steps pass, so suitable local Cayley graphs $D_i$ exist; ``open (steps 1--3)'' (site sizes $128$, $256$) means that step 4 was not run. These are targets, not constructions.}
 \label{tab:fate}
 \end{table}
 
@@ -567,8 +578,8 @@ All graphs, generators, tables, verification programs and logs are in the reposi
 claim & program (repository path)\\
 \midrule
 Theorem~\ref{thm:triangle} applies to the four constructions; Table~\ref{tab:bookkeeping} & \texttt{constructions/*/audit/rebuild.py}, \texttt{characters.py}\\
-Table~\ref{tab:dims}: dimensions and translation ranks & \texttt{checks/ranks.py}, \texttt{checks/translations.py}\\
-Section~\ref{sec:iso}: automorphisms, isomorphism samples, clique numbers & \texttt{constructions/*/audit/family.py}, \texttt{checks/cliques.py}\\
+Table~\ref{tab:dims}: dimensions, $\rho$, $\delta$, $\iota$ & \texttt{checks/ranks.py}, \texttt{translations.py}, \texttt{translations\_exact.py}\\
+Section~\ref{sec:iso}: automorphisms, site partitions, isomorphism samples, clique numbers & \texttt{constructions/*/audit/family.py}, \texttt{checks/aut\_sites.py}, \texttt{cliques.py}\\
 Proposition~\ref{prop:clique}: the case $j=4$ & \texttt{checks/clique704.py}\\
 Proposition~\ref{prop:reach} & \texttt{sweep/stageA.py}, \texttt{stageC.py}, \texttt{stageL.py}\\
 Table~\ref{tab:fate}, steps 1--4 & \texttt{sweep/stageG.py}, \texttt{stageH.py}, \texttt{stageP.py}, \texttt{stageG2s.py}\\
@@ -653,7 +664,7 @@ $0$ & $11$ & $1$ & $(20,28)$ & $(-3,18)$ & $(-23,14)$ & $6$ & $11$ & $1$ & $(13,
 $3$ & $4$ & $1$ & $(-13,5)$ & $(-25,29)$ & $(20,24)$ & $9$ & $10$ & $1$ & $(-13,5)$ & $(-25,29)$ & $(20,24)$ \\
 \bottomrule
 \end{tabular}
-\caption{The $40$ rows of Construction~\ref{con:177}. The remaining rows are the images under $\rho_{177}$ and $\rho_{177}^2$, applied to both sites.}
+\caption{The $40$ rows of Construction~\ref{con:177}. All labels are low, so $d=0$ throughout. The remaining rows are the images under $\rho_{177}$ and $\rho_{177}^2$, applied to the ordered pair of sites: the first label stays with the image of the first site, even when that site has the larger index.}
 \label{tab:177}
 \end{table}
 

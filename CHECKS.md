@@ -15,7 +15,8 @@ The audit and check programs were written from the paper and the notes only. The
 | Character basis: every non-constant component is an isolated character or a triangle, with eigenvalues in {r,s}; counts of Table 1 | `C/srg768_182_20261212/audit/characters.py`, `C/*/audit/rebuild.py` | `characters.log`, `rebuild.log` |
 | Random family members are srg and pairwise non-isomorphic (59, 32, 22, 29 graphs); automorphism group orders | `C/*/audit/family.py` (nauty canonical labelings) | `C/*/audit/family.log` |
 | Clique numbers in Table 3 | `checks/cliques.py` | `checks/cliques.log` |
-| Translation classes and ranks ρ in Table 2 (site translations act on the families) | `checks/translations.py` | `checks/translations.log` |
+| Translation classes in Table 2: ρ, δ, ι and the exact Burnside count of Proposition 4.4 | `checks/translations.py`, `checks/translations_exact.py` | `checks/translations.log`, `checks/translations_exact.log` |
+| Every automorphism of every witness preserves the site partition (Section 9) | `checks/aut_sites.py` | `checks/aut_sites.log` |
 | A₄ labeling of the 768/182 sites; every transversal triple of sites carries one skeleton triangle | `checks/a4.py` | `checks/verify_all.log` |
 
 ## Families (Section 4, Table 2)

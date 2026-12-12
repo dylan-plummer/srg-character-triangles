@@ -1,0 +1,4 @@
+srg704_190_A.g6: dim S 122, dim D (attainable d-vectors) 11, dim S_(d=0) 111, dim Im L 55, dim(Im L cap D) 0
+srg768_182_A.g6: dim S 169, dim D (attainable d-vectors) 60, dim S_(d=0) 109, dim Im L 44, dim(Im L cap D) 8
+srg768_177_A.g6: dim S 146, dim D (attainable d-vectors) 25, dim S_(d=0) 121, dim Im L 60, dim(Im L cap D) 1
+srg768_177_B.g6: dim S 157, dim D (attainable d-vectors) 36, dim S_(d=0) 121, dim Im L 60, dim(Im L cap D) 1

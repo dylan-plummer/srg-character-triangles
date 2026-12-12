@@ -5,9 +5,9 @@ listed as open in [Brouwer's table](https://aeb.win.tue.nl/graphs/srg/srgtab.htm
 
 | parameters | complement | sites | parameter bits | translation classes | non-isomorphic found | folder |
 |---|---|---|---|---:|---|
-| (768,182,46,42) | (768,585,444,450) | 12 × F₂⁶ | 180 | ≈ 2^132 | 59 | `constructions/srg768_182_20261212` |
-| (768,177,36,42) | (768,590,454,450) | 12 × F₂⁶ | 157, 168 | ≈ 2^85, 2^96 | 32 | `constructions/srg768_177_20261212` |
-| (704,190,54,50) | (704,513,372,378) | 11 × F₂⁶ | 132 | ≈ 2^66 | 22 | `constructions/srg704_190_20261212` |
+| (768,182,46,42) | (768,585,444,450) | 12 × F₂⁶ | 180 | 2^132 + 2^80 | 59 | `constructions/srg768_182_20261212` |
+| (768,177,36,42) | (768,590,454,450) | 12 × F₂⁶ | 157, 168 | 2^85 + 2^61, 2^96 + 2^61 | 32 | `constructions/srg768_177_20261212` |
+| (704,190,54,50) | (704,513,372,378) | 11 × F₂⁶ | 132 | 2^66 + 2^55 | 22 | `constructions/srg704_190_20261212` |
 | (672,183,54,48) | (672,488,352,360) | 21 × F₂⁵ | 232 per table | 2^127 | 29 | `constructions/srg672_183_20261212` |
 
 **Mechanism.** Each site carries a Cayley graph. Between sites, a block is given by a few affine equations

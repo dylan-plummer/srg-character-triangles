@@ -1,0 +1,13 @@
+srg768_182_A: |Aut| = 6, generators 2, site partition preserved: True
+srg768_182_B: |Aut| = 2, generators 1, site partition preserved: True
+srg768_182_C: |Aut| = 2, generators 1, site partition preserved: True
+extended182: |Aut| = 1, generators 0, site partition preserved: True
+srg768_177_A: |Aut| = 6, generators 2, site partition preserved: True
+srg768_177_B: |Aut| = 1, generators 0, site partition preserved: True
+srg704_190_A: |Aut| = 11, generators 1, site partition preserved: True
+srg704_190_B: |Aut| = 1, generators 0, site partition preserved: True
+srg672_183_A: |Aut| = 21, generators 2, site partition preserved: True
+srg672_183_B: |Aut| = 42, generators 3, site partition preserved: True
+srg672_183_C: |Aut| = 21, generators 2, site partition preserved: True
+srg672_183_D: |Aut| = 21, generators 2, site partition preserved: True
+srg672_183_E: |Aut| = 1, generators 0, site partition preserved: True
