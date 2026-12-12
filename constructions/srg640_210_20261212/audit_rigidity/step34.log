@@ -1,0 +1,19 @@
+#3-spaces 1395 #2-spaces 651
+== srg640_210_A.g6
+3-space counts: [135, 135, 155, 139, 147, 151, 219, 219, 219, 219]
+union covers all of F2^6 per site: [True, True, True, True, True, True, True, True, True, True]  all translates zero: True
+distinct 60-bit signatures per site: [651, 651, 651, 651, 651, 651, 621, 595, 621, 595]
+  sites 7,9 share 1 signature(s); zero? [np.True_]
+  number of 2-spaces with zero signature per site: [0, 0, 0, 0, 0, 0, 0, 1, 0, 1]
+== srg640_210_D.g6
+3-space counts: [135, 135, 155, 139, 147, 151, 219, 219, 219, 219]
+union covers all of F2^6 per site: [True, True, True, True, True, True, True, True, True, True]  all translates zero: True
+distinct 60-bit signatures per site: [651, 651, 651, 651, 651, 651, 621, 595, 621, 595]
+  sites 7,9 share 1 signature(s); zero? [np.True_]
+  number of 2-spaces with zero signature per site: [0, 0, 0, 0, 0, 0, 0, 1, 0, 1]
+== srg640_210_17e38d6f1a3f3d7c8e72e5a3c25da35da98b6329bbc55ca60a9da.g6
+3-space counts: [135, 135, 155, 139, 147, 151, 219, 219, 219, 219]
+union covers all of F2^6 per site: [True, True, True, True, True, True, True, True, True, True]  all translates zero: True
+distinct 60-bit signatures per site: [651, 651, 651, 651, 651, 651, 621, 595, 621, 595]
+  sites 7,9 share 1 signature(s); zero? [np.True_]
+  number of 2-spaces with zero signature per site: [0, 0, 0, 0, 0, 0, 0, 1, 0, 1]

@@ -1,0 +1,16 @@
+internal blocks = Cay(F2^6, D): True
+quotient degrees 18/24/16 confirmed
+support sizes |E_ij| (i<j): {'01': 15, '02': 12, '03': 15, '04': 15, '05': 15, '06': 15, '07': 15, '08': 12, '09': 12, '12': 15, '13': 12, '14': 15, '15': 15, '16': 12, '17': 15, '18': 15, '19': 12, '23': 15, '24': 15, '25': 15, '26': 12, '27': 12, '28': 15, '29': 15, '34': 15, '35': 15, '36': 15, '37': 12, '38': 12, '39': 15, '45': 12, '46': 15, '47': 12, '48': 15, '49': 12, '56': 12, '57': 15, '58': 12, '59': 15, '67': 15, '68': 15, '69': 15, '78': 15, '79': 15, '89': 15}
+all 20 members have identical Walsh supports; last member differs from A in 636 signed positions
+|linear maps preserving D| = 2160
+closed under composition (spot check 50x2160): True
+set of inverse transposes == set of transposes: True
+# site permutations from S5: 120
+# preserving |E_ij| sizes: 120
+# preserving |U_ij| sizes: 8
+pi (0, 1, 2, 3, 4, 5, 6, 7, 8, 9) local options after U matching: [1, 1, 1, 1, 1, 1, 1, 2, 1, 2]
+   full E-consistent tuples: 1
+identity pi among survivors with U: True
+  pi (0, 1, 2, 3, 4, 5, 6, 7, 8, 9) E-consistent: 1  all identity labels: True
+   site 7 nonidentity option fails (g_i,1)E_ij=E_ij for j in [0, 1, 5, 6, 8, 9]
+   site 9 nonidentity option fails (g_i,1)E_ij=E_ij for j in [2, 3, 5, 6, 7, 8]

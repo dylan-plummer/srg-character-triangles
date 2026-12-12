@@ -1,0 +1,16 @@
+srg640_213_A.g6 component counts by size and product {(3, -1): 20, (4, -1): 75, (3, 1): 90}
+Local signing counts {(2, 64): 15, (3, 32): 15, (0, 64): 6, (0, 192): 9}
+Counts by (triangles per block, valid joint signings) {(7, 32768): 5, (15, 2048): 3, (15, 12288): 2, (0, 32): 15}
+PASS exactly 9 * 2^207 labeled signings for this support
+srg640_213_B.g6 component counts by size and product {(3, -1): 20, (4, -1): 75, (3, 1): 90}
+Local signing counts {(2, 64): 15, (3, 32): 15, (0, 64): 6, (0, 192): 9}
+Counts by (triangles per block, valid joint signings) {(7, 32768): 5, (15, 2048): 3, (15, 12288): 2, (0, 32): 15}
+PASS exactly 9 * 2^207 labeled signings for this support
+srg640_213_C.g6 component counts by size and product {(3, -1): 20, (4, -1): 75, (3, 1): 90}
+Local signing counts {(2, 64): 15, (3, 32): 15, (0, 64): 6, (0, 192): 9}
+Counts by (triangles per block, valid joint signings) {(7, 32768): 5, (15, 2048): 3, (15, 12288): 2, (0, 32): 15}
+PASS exactly 9 * 2^207 labeled signings for this support
+srg640_213_D.g6 component counts by size and product {(3, -1): 20, (4, -1): 75, (3, 1): 90}
+Local signing counts {(2, 64): 15, (3, 32): 15, (0, 64): 6, (0, 192): 9}
+Counts by (triangles per block, valid joint signings) {(7, 32768): 5, (15, 2048): 3, (15, 12288): 2, (0, 32): 15}
+PASS exactly 9 * 2^207 labeled signings for this support

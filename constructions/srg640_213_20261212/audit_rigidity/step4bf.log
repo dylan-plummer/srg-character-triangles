@@ -1,0 +1,8 @@
+srg640_213_A.g6 4-subsets per site: 635376
+cross-site 4+4 zero-sum 8-sets by site pair: {(6, 7): 128}
+  pair (6, 7) all quads affine planes: True  example: [((np.int64(1), np.int64(6), np.int64(33), np.int64(38)), (np.int64(1), np.int64(6), np.int64(33), np.int64(38))), ((np.int64(1), np.int64(6), np.int64(33), np.int64(38)), (np.int64(2), np.int64(5), np.int64(34), np.int64(37)))]
+4-sets lying in some equal-vector class (incl. same site): 1095168
+srg640_213_C.g6 4-subsets per site: 635376
+cross-site 4+4 zero-sum 8-sets by site pair: {(6, 7): 128}
+  pair (6, 7) all quads affine planes: True  example: [((np.int64(0), np.int64(7), np.int64(32), np.int64(39)), (np.int64(0), np.int64(7), np.int64(32), np.int64(39))), ((np.int64(0), np.int64(7), np.int64(32), np.int64(39)), (np.int64(3), np.int64(4), np.int64(35), np.int64(36)))]
+4-sets lying in some equal-vector class (incl. same site): 1095168

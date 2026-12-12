@@ -1,0 +1,4 @@
+t=4 srg(768,59,10,4) m=6 n=12 w=4: 4/8 locally feasible types -> OPTIMAL  e.g. (|D|,comp,a_r,b-,count)=[(7, 63, 0, 7, 12)]
+t=4 srg(768,708,652,660) m=6 n=12 w=4: 3/7 locally feasible types -> OPTIMAL  e.g. (|D|,comp,a_r,b-,count)=[(56, 63, 0, 56, 12)]
+t=4 srg(768,295,102,120) m=6 n=12 w=8: 2/3 locally feasible types -> OPTIMAL  e.g. (|D|,comp,a_r,b-,count)=[(31, 55, 7, 55, 12)]
+t=4 srg(768,472,296,280) m=6 n=12 w=8: 2/4 locally feasible types -> OPTIMAL  e.g. (|D|,comp,a_r,b-,count)=[(32, 55, 1, 0, 12)]

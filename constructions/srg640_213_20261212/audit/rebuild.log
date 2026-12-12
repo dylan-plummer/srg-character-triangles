@@ -1,0 +1,4 @@
+rebuild == A.g6: True  srg(640,213,72,70): True
+quotient eigenvalues [np.int64(-11), np.int64(-11), np.int64(-11), np.int64(-11), np.int64(-11), np.int64(13), np.int64(13), np.int64(13), np.int64(13), np.int64(213)]
+components: {('tri', -1, np.float64(5.0)): 20, (4, 2, (np.float64(-3.0), np.float64(-3.0), np.float64(5.0), np.float64(5.0))): 75, ('tri', 1, np.float64(-3.0)): 90}  bad: 0
+spectrum {np.float64(-11.0): 355, np.float64(13.0): 284, np.float64(213.0): 1}

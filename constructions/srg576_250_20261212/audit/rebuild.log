@@ -1,0 +1,2 @@
+rebuild == A.g6: True  srg(576,250,106,110): True
+components (size, #sites, diagonals): count = {(1, 1, (np.float64(10.0),)): 9, (4, 2, (np.float64(-6.0), np.float64(-6.0), np.float64(2.0), np.float64(2.0))): 90, (3, 3, (np.float64(2.0), np.float64(2.0), np.float64(2.0))): 66}  bad = 0

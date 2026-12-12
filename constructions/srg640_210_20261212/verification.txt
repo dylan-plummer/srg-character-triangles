@@ -1,0 +1,13 @@
+srg640_210_A.g6 7f5fdc1385c9baff201d8eee089ddf76bb521745eb51d6c4dd125c04c8edc850
+  PASS (640,210,66,70) {(1, 66): 67200, (0, 70): 137280}
+  K4 total 7142528 minimum through an edge 593 attained on 4 edges
+srg640_210_B.g6 0de4dc236a5a59f787560bd8b76e70f421411d3bd11fbd72b07e36a3fe7cc59d
+  PASS (640,210,66,70) {(1, 66): 67200, (0, 70): 137280}
+  K4 total 7142144 minimum through an edge 593 attained on 4 edges
+srg640_210_C.g6 35c4568ce0e1d920ab9067f133230e002c0f4af78e581a7ced5744df7043147b
+  PASS (640,210,66,70) {(1, 66): 67200, (0, 70): 137280}
+  K4 total 7143040 minimum through an edge 581 attained on 2 edges
+srg640_210_D.g6 97b47ec5041486ba82a84281ca91e9765f128eae9648c6b78ecb4c17479e0383
+  PASS (640,210,66,70) {(1, 66): 67200, (0, 70): 137280}
+  K4 total 7140736 minimum through an edge 585 attained on 4 edges
+PASS pairwise nonisomorphic

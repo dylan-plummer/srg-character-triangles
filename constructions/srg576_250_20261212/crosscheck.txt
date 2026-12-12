@@ -1,0 +1,7 @@
+srg576_250_A.g6 matrix identity verified, automorphism group order 9
+  Both site translations verified
+  Complement (576,325,184,182) verified
+srg576_250_B.g6 matrix identity verified, automorphism group order 1
+  Complement (576,325,184,182) verified
+srg576_250_C.g6 matrix identity verified, automorphism group order 1
+  Complement (576,325,184,182) verified

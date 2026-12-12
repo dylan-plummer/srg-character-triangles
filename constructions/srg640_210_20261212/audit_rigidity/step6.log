@@ -1,0 +1,8 @@
+character components by size: Counter({3: 102, 4: 81})  labels covered: 630 (expect 630)
+translation equation rank, all support positions: 60 of 630 ; triangle edges only: 60 of 306
+t=[41, 19, 50, 6, 9, 12, 46, 7, 27, 4]: SRG=True same internal=True same support=True sign rule holds=True #sign changes=304 equal to A=False
+t=[11, 55, 53, 8, 30, 11, 54, 7, 15, 28]: SRG=True same internal=True same support=True sign rule holds=True #sign changes=308 equal to A=False
+t=[7, 50, 6, 28, 5, 17, 37, 53, 18, 15]: SRG=True same internal=True same support=True sign rule holds=True #sign changes=312 equal to A=False
+t=[39, 23, 13, 24, 47, 12, 8, 7, 26, 63]: SRG=True same internal=True same support=True sign rule holds=True #sign changes=352 equal to A=False
+t=[54, 40, 59, 58, 46, 38, 31, 23, 31, 10]: SRG=True same internal=True same support=True sign rule holds=True #sign changes=312 equal to A=False
+_A.g6            |Aut|=1 orbits=640

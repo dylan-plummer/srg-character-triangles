@@ -1,0 +1,27 @@
+members: 20
+_A.g6          SRG(640,210,66,70)=True max ANF degree=3 #deg3 coeffs=5488 #deg<=2 coeffs=3158
+_B.g6          SRG(640,210,66,70)=True max ANF degree=3 #deg3 coeffs=5488 #deg<=2 coeffs=3158
+_C.g6          SRG(640,210,66,70)=True max ANF degree=3 #deg3 coeffs=5488 #deg<=2 coeffs=3436
+_D.g6          SRG(640,210,66,70)=True max ANF degree=3 #deg3 coeffs=5488 #deg<=2 coeffs=3360
+_11537a37e32   SRG(640,210,66,70)=True max ANF degree=3 #deg3 coeffs=5488 #deg<=2 coeffs=3278
+_1523d723cab   SRG(640,210,66,70)=True max ANF degree=3 #deg3 coeffs=5488 #deg<=2 coeffs=3474
+_17e38d6f1a3   SRG(640,210,66,70)=True max ANF degree=3 #deg3 coeffs=5488 #deg<=2 coeffs=3310
+_18984a788c1   SRG(640,210,66,70)=True max ANF degree=3 #deg3 coeffs=5488 #deg<=2 coeffs=3424
+_1b636445b3e   SRG(640,210,66,70)=True max ANF degree=3 #deg3 coeffs=5488 #deg<=2 coeffs=3266
+_1c5b7e6279e   SRG(640,210,66,70)=True max ANF degree=3 #deg3 coeffs=5488 #deg<=2 coeffs=3402
+_1d51d20e466   SRG(640,210,66,70)=True max ANF degree=3 #deg3 coeffs=5488 #deg<=2 coeffs=3378
+_1d5817e1585   SRG(640,210,66,70)=True max ANF degree=3 #deg3 coeffs=5488 #deg<=2 coeffs=3520
+_1d8b9cb7589   SRG(640,210,66,70)=True max ANF degree=3 #deg3 coeffs=5488 #deg<=2 coeffs=3422
+_3183d2f5697   SRG(640,210,66,70)=True max ANF degree=3 #deg3 coeffs=5488 #deg<=2 coeffs=3402
+_52821ddad52   SRG(640,210,66,70)=True max ANF degree=3 #deg3 coeffs=5488 #deg<=2 coeffs=3526
+_5b7da73e0e6   SRG(640,210,66,70)=True max ANF degree=3 #deg3 coeffs=5488 #deg<=2 coeffs=3302
+_7f515a0ba01   SRG(640,210,66,70)=True max ANF degree=3 #deg3 coeffs=5488 #deg<=2 coeffs=3308
+_8575c431c8c   SRG(640,210,66,70)=True max ANF degree=3 #deg3 coeffs=5488 #deg<=2 coeffs=3350
+_bba6217f76f   SRG(640,210,66,70)=True max ANF degree=3 #deg3 coeffs=5488 #deg<=2 coeffs=3302
+_ddea825390e   SRG(640,210,66,70)=True max ANF degree=3 #deg3 coeffs=5488 #deg<=2 coeffs=3490
+degree-3 part identical to A for all: True
+members whose deg<=2 part differs from A: 19 of 19
+  A vs _B.g6: differing coeffs by total degree {0: 0, 1: 0, 2: 56}
+  A vs _C.g6: differing coeffs by total degree {0: 60, 1: 484, 2: 2150}
+  A vs _D.g6: differing coeffs by total degree {0: 6, 1: 102, 2: 290}
+internal blocks identical across members: True

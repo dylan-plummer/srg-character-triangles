@@ -1,0 +1,14 @@
+Boolean total degree at most 3 in each block
+Ranks for degrees (3,0) after each site deletion [10, 10, 10, 10, 10, 10, 10, 10, 10, 10]
+Ranks for degrees (2,1) after each site deletion [60, 60, 60, 60, 60, 60, 60, 60, 60, 60]
+3-space counts with zero third difference [135, 135, 155, 139, 147, 151, 219, 219, 219, 219]
+Number of different 2-flat signatures [651, 651, 651, 651, 651, 651, 621, 595, 621, 595]
+Only intersecting signature sets are 7 and 9, with intersection {0}
+Petersen quotient, internal Cayley graphs and Walsh magnitudes verified
+Local linear automorphisms 2160
+Site permutations passing support sizes, then support projections 8 1
+Local options before testing paired labels [1, 1, 1, 1, 1, 1, 1, 2, 1, 2]
+Only identity linear parts preserve the paired labels
+Rank of translation equations 60 using triangle edges alone 60
+PASS local data for the clique obstruction
+PASS isomorphisms are exactly independent site translations acting on the family

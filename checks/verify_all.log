@@ -48,6 +48,59 @@ srg672_183_E.g6 ff7f61924c745b454809ca0e7c7206c5cd4c1d24d436f428af6f067df7f19c40
   K4 total 4653496 minimum through an edge 411 attained on 1 edges
   automorphism order 1 colors 672 colors after fixing vertex 0 672
 PASS pairwise nonisomorphic
+-- srg576_250_20261212
+srg576_250_A.g6 c23500e5436b00879da66ead4bcd5b8fbfcc00f02d16d230be25ae422d771d0b
+  PASS (576,250,106,110) {(0, 110): 93600, (1, 106): 72000}
+  K4 total 27626976 minimum through an edge 2253 attained on 9 edges
+srg576_250_B.g6 2a7d0d9c4b2e368018f2e080cbb4a7bf9e793a61e290cd87e8a4d707387e3864
+  PASS (576,250,106,110) {(0, 110): 93600, (1, 106): 72000}
+  K4 total 27625952 minimum through an edge 2249 attained on 1 edges
+srg576_250_C.g6 9e298d69d33a11b48a1d058e22a2b09fc8f5476069d57305db5d5dfa76c7f132
+  PASS (576,250,106,110) {(0, 110): 93600, (1, 106): 72000}
+  K4 total 27624672 minimum through an edge 2244 attained on 1 edges
+PASS pairwise nonisomorphic
+-- srg576_225_20261212
+srg576_225_A.g6 09839a8e1afba4c53bbb4bbe260c50c78a7bbfd6519c6cfab325c99c47ef67c7
+  PASS (576,225,84,90) {(0, 90): 100800, (1, 84): 64800}
+  K4 total 13314528 minimum through an edge 1168 attained on 18 edges
+srg576_225_B.g6 1e0e2b2a35b1d7a830a652628a8eecf3b8cb520c5a0d751abf35355b2be25094
+  PASS (576,225,84,90) {(0, 90): 100800, (1, 84): 64800}
+  K4 total 13315168 minimum through an edge 1168 attained on 14 edges
+srg576_225_C.g6 b1845613212764c1ccdb994b2af5083eef2c541263e2d45c82a4a0e512f14dae
+  PASS (576,225,84,90) {(0, 90): 100800, (1, 84): 64800}
+  K4 total 13316448 minimum through an edge 1168 attained on 10 edges
+srg576_225_D.g6 19fbfbae74931ccef322561a10b859be6ca76f0fac28c3cb7bea52c1d113f6c4
+  PASS (576,225,84,90) {(0, 90): 100800, (1, 84): 64800}
+  K4 total 13318752 minimum through an edge 1172 attained on 6 edges
+PASS pairwise nonisomorphic
+-- srg640_210_20261212
+srg640_210_A.g6 7f5fdc1385c9baff201d8eee089ddf76bb521745eb51d6c4dd125c04c8edc850
+  PASS (640,210,66,70) {(1, 66): 67200, (0, 70): 137280}
+  K4 total 7142528 minimum through an edge 593 attained on 4 edges
+srg640_210_B.g6 0de4dc236a5a59f787560bd8b76e70f421411d3bd11fbd72b07e36a3fe7cc59d
+  PASS (640,210,66,70) {(1, 66): 67200, (0, 70): 137280}
+  K4 total 7142144 minimum through an edge 593 attained on 4 edges
+srg640_210_C.g6 35c4568ce0e1d920ab9067f133230e002c0f4af78e581a7ced5744df7043147b
+  PASS (640,210,66,70) {(1, 66): 67200, (0, 70): 137280}
+  K4 total 7143040 minimum through an edge 581 attained on 2 edges
+srg640_210_D.g6 97b47ec5041486ba82a84281ca91e9765f128eae9648c6b78ecb4c17479e0383
+  PASS (640,210,66,70) {(1, 66): 67200, (0, 70): 137280}
+  K4 total 7140736 minimum through an edge 585 attained on 4 edges
+PASS pairwise nonisomorphic
+-- srg640_213_20261212
+srg640_213_A.g6 2cb66856b2d5202b1d01fde6e3df677d1a86243a6e4f6d44175e51a63c280a4a
+  PASS (640,213,72,70) {(1, 72): 68160, (0, 70): 136320}
+  K4 total 9935296 minimum through an edge 824 attained on 1 edges
+srg640_213_B.g6 cec0da287fdeaf316bc974062058dd069fdfe5372adee90034360e247f07a632
+  PASS (640,213,72,70) {(1, 72): 68160, (0, 70): 136320}
+  K4 total 9934656 minimum through an edge 822 attained on 1 edges
+srg640_213_C.g6 7f31c5e887372260b0d70039a4ea68380af3d58de5d2ebb32b734e3f4c00fb4e
+  PASS (640,213,72,70) {(1, 72): 68160, (0, 70): 136320}
+  K4 total 9935808 minimum through an edge 821 attained on 1 edges
+srg640_213_D.g6 71512b54ea03002e76df8b11636d32ed9c47533187653bd12264cda19caf0ddd
+  PASS (640,213,72,70) {(1, 72): 68160, (0, 70): 136320}
+  K4 total 9935040 minimum through an edge 826 attained on 8 edges
+PASS pairwise nonisomorphic
 extended182.g6 c201b8e9ea5e70de6c1e7c4942e02ca6daaee993eb787754983814a5132fd412
   PASS (768,182,46,42) {(1, 46): 69888, (0, 42): 224640}
   K4 total 3224448 minimum through an edge 241 attained on 1 edges
@@ -79,6 +132,20 @@ rebuild == A.g6 True srg(704,190,54,50) True
 rebuild == A.g6 True srg(672,183,54,48) True
  local values {np.float64(-1.0): [1, 2, 3, 4, 5, 6, 8, 9, 10, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31], np.float64(7.0): [7, 11, 12]}
  components {(3, (np.float64(-1.0),)): 196, (3, (np.float64(7.0),)): 21} bad 0  off-diagonal magnitudes [np.float64(1.0), np.float64(7.0), np.float64(8.0)]
+rebuild == A.g6: True  srg(576,250,106,110): True
+components (size, #sites, diagonals): count = {(1, 1, (np.float64(10.0),)): 9, (4, 2, (np.float64(-6.0), np.float64(-6.0), np.float64(2.0), np.float64(2.0))): 90, (3, 3, (np.float64(2.0), np.float64(2.0), np.float64(2.0))): 66}  bad = 0
+formulas == A.g6: True  srg(576,225,84,90): True
+block degrees: [24, 24, 24, 32]
+srg576_225_A.g6: srg(576,225,84,90) True; components {(4, 2, (np.float64(-7.0), np.float64(-7.0), np.float64(1.0), np.float64(1.0))): 54, (3, 3, (np.float64(1.0), np.float64(1.0), np.float64(1.0))): 111, (1, 1, (np.float64(9.0),)): 18} bad 0; block degrees [24, 32]; |Aut| 9, sites preserved True
+   degree-24 coupling sets (ordered site pairs): {'dim 5, 19 lines': 18, 'dim 5, 15 lines': 18, 'not a flat 15-set class (11 chars)': 18}
+rebuild == A.g6: True  srg(640,210,66,70): True
+quotient eigenvalues [np.int64(-14), np.int64(-14), np.int64(-14), np.int64(-14), np.int64(-14), np.int64(10), np.int64(10), np.int64(10), np.int64(10), np.int64(210)]
+components: {('tri', -1, np.float64(2.0)): 96, (4, 2, (np.float64(-6.0), np.float64(-6.0), np.float64(2.0), np.float64(2.0))): 81, ('tri', 1, np.float64(-6.0)): 6}  bad: 0
+spectrum {np.float64(-14.0): 275, np.float64(10.0): 364, np.float64(210.0): 1}
+rebuild == A.g6: True  srg(640,213,72,70): True
+quotient eigenvalues [np.int64(-11), np.int64(-11), np.int64(-11), np.int64(-11), np.int64(-11), np.int64(13), np.int64(13), np.int64(13), np.int64(13), np.int64(213)]
+components: {('tri', -1, np.float64(5.0)): 20, (4, 2, (np.float64(-3.0), np.float64(-3.0), np.float64(5.0), np.float64(5.0))): 75, ('tri', 1, np.float64(-3.0)): 90}  bad: 0
+spectrum {np.float64(-11.0): 355, np.float64(13.0): 284, np.float64(213.0): 1}
 srg704_190_A.g6: entries 330, rows 110, skeleton triangles 110 (55 mixed), equations 605, rank 538, dim 122, dim with d fixed 111; witness rows/closure ok: True/True
 srg768_182_A.g6: entries 324, rows 108, skeleton triangles 108 (24 mixed), equations 504, rank 479, dim 169, dim with d fixed 109; witness rows/closure ok: True/True
 srg768_177_A.g6: entries 360, rows 120, skeleton triangles 120 (48 mixed), equations 624, rank 574, dim 146, dim with d fixed 121; witness rows/closure ok: True/True
@@ -92,3 +159,4 @@ site triples (distinct groups) carrying triangles: 108  multiplicities [2]  tota
 left multiplications preserving the triangle triples: 12
 right multiplications preserving the triangle triples: 3
 == done
+exit 0

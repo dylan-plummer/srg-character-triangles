@@ -1,0 +1,3 @@
+Sites 0 8 rank 5 signings 32 extensions 4 4 4 4 4 4 4 4
+Sites 3 4 rank 6 signings 64 extensions 4 4 4 4 4 4 4 4
+PASS at least 64 twelve-cliques in each member

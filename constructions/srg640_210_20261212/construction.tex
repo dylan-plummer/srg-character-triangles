@@ -1,0 +1,446 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.84in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,xcolor,hyperref}
+\definecolor{ink}{HTML}{134A67}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,pdftitle={Strongly regular graphs on 640 vertices from the Petersen graph}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Sq}{\mathcal S}
+\newcommand{\head}[1]{\par\medskip{\large\sffamily\bfseries\color{ink}#1}\par}
+\newcommand{\ch}[2]{\chi_{#1}(#2)}
+\newcommand{\bmat}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\page}[1]{\newpage{\Large\sffamily\bfseries\color{ink}#1}\par\medskip}
+\newcommand{\pg}{\mathrm{pg}}
+\begin{document}
+{\LARGE\sffamily\bfseries\color{ink} Strongly regular graphs on 640 vertices}\\[4pt]
+{\large\sffamily\color{ink} From the Petersen graph to $2^{149}$ isomorphism classes}
+
+\textbf{Theorem.} There exists a strongly regular graph with parameters
+$(640,210,66,70)$. The family described here consists of $2^{149}$ isomorphism
+classes. Every member has trivial automorphism group and has no $16$-clique.
+
+The existence claim can be verified directly from any one of the four graph6
+files. Sections 1--4 give a construction and a spectral proof. Section 5 explains
+the count of sign choices, Section 6 excludes a geometric interpretation, and
+Sections 7--8 give a computer-assisted proof of the exact isomorphism count
+within the family.
+
+\head{1\quad Why the Petersen graph appears}
+Label ten sites by the pairs of five letters, in the order
+\[
+\begin{array}{c|cccccccccc}
+ i&0&1&2&3&4&5&6&7&8&9\\\hline
+ e_i&01&12&23&03&02&13&04&14&24&34
+\end{array}
+\]
+Each site contains a copy of $V=\F_2^6$. The quotient we want has diagonal
+18, degree 16 between disjoint pairs, and degree 24 between intersecting pairs.
+If $P$ denotes adjacency of the Petersen graph on the disjoint pairs, then
+\[
+ Q=24J-6I-8P,\qquad \operatorname{Spec}(Q)=\{210^1,10^4,(-14)^5\}.
+\]
+Indeed $P$ has spectrum $3^1,(-2)^4,1^5$, also seen from the five letter
+incidence vectors. Thus the quotient already has the required eigenvalues.
+
+Write integers as bit vectors with the low bit first. Within a site join $x$ to $x+d$ for
+\[
+ D=\{1,2,3,\ 4,8,12,\ 16,32,48,\ 21,42,63,\ 27,45,54,\ 30,39,57\}.
+\]
+Use $\ch u x=(-1)^{u\cdot x}$. In the basis $\chi_u/8$ the internal adjacency
+has diagonal entries $\sum_{d\in D}\ch u d$. For $u\ne0$ these are $2$ except
+on the following 18 labels, where they are $-6$.
+\[
+ M=\{22,23,25,26,29,31,37,38,41,43,46,47,53,55,58,59,61,62\}.
+\]
+The six triples of $D$ are the nonzero vectors of six binary planes. A triple
+contributes 3 if $u$ annihilates it and $-1$ otherwise.
+
+\textbf{The design problem.} The 630 nonconstant characters must supply only
+eigenvalues $10,-14$. We connect them with weights $\pm8$ in triangles and
+squares. Degree 24 blocks use either 15 triangle edges or seven triangle
+edges and two squares. Degree 16 blocks use three squares. The table on the
+next page makes these choices fit at all ten sites. In particular it allows a
+triangle of characters with diagonal $-6$, by reversing the required product
+of its three signs.
+
+\page{2\quad The tables and the adjacency rule}
+For a triple of sites $(i,j,k)$ use the three blocks in order $ij,ik,jk$.
+Write $x,y$ for the vectors at the first and second endpoints of a block. Use
+the transpose in reverse. The ten triples below are the triples of edges of
+triangles of $K_5$. They cover the intersecting pairs exactly once.
+
+\textbf{Four triples on four bits.} The second column gives the three label
+maps by row index $h$. The entries of $L$ are columns of a binary linear map.
+For $z=(p,q,r,s)$ use $\ell_h(z)=Lz+t\,m(z)$.
+\[
+\begin{array}{c|c}
+ (i,j,k)&(h_i,h_j,h_k)\\\hline
+ (0,6,7)&(0,2,2)\\
+ (1,7,8)&(0,3,2)\\
+ (2,8,9)&(1,3,2)\\
+ (3,6,9)&(1,3,3)
+\end{array}\qquad
+\begin{array}{c|c|r|c}
+ h&L&t&m\\\hline
+ 0&(1,2,8,16)&30&ps+qr\\
+ 1&(27,24,18,20)&26&ps+qr\\
+ 2&(1,11,5,16)&43&pq\\
+ 3&(2,7,10,32)&23&pq
+\end{array}
+\]
+Write $q_m$ for the quadratic with mask $m$ on $(pq,pr,ps,qr,qs,rs)$,
+low bit first. For the three blocks take $f=q_{26},q_{22},q_{12}$ in order.
+With $\ell,\ell'$ the maps at the two ends, put
+\begin{equation}
+ W=\sum_z(-1)^{f(z)}\ch{\ell(z)}x\ch{\ell'(z)}y,\qquad 8B=4-W .
+\end{equation}
+
+\textbf{Six triples on three bits.} Here $\ell,\ell'$ are linear, with columns
+listed below. For $\rho=(d,e,h)$ write $R_\rho(p,q,r)=dqr+epr+hpq$.
+Use $f=R_\rho$ except on the \emph{first edge} of each of the \emph{first three}
+rows, where $f=R_\rho+p+q$. Use the $\rho$ and arguments $(u,a,v,b)$ in block order.
+{\small
+\[
+\begin{array}{c|ccc|c}
+ (i,j,k)&L_i&L_j&L_k&(\rho_{ij},\rho_{ik},\rho_{jk})\\\hline
+ (0,1,4)&(53,23,51)&(31,62,50)&(38,31,11)&(7,2,6)\\
+ (0,3,5)&(31,62,50)&(38,31,56)&(25,41,56)&(7,6,2)\\
+ (1,2,5)&(53,23,51)&(37,43,15)&(26,38,16)&(2,7,6)\\
+ (2,3,4)&(19,33,48)&(40,2,34)&(40,16,24)&(7,6,1)\\
+ (4,6,8)&(7,2,4)&(19,35,63)&(15,35,48)&(7,6,1)\\
+ (5,7,9)&(6,1,4)&(28,35,44)&(28,35,48)&(7,6,1)
+\end{array}
+\]
+\[
+\begin{array}{c|ccc}
+ (i,j,k)&ij&ik&jk\\\hline
+ (0,1,4)&(41,20,5,11)&(32,25,41,2)&(35,4,29,35)\\
+ (0,3,5)&(5,11,55,10)&(35,4,31,36)&(36,21,53,8)\\
+ (1,2,5)&(32,25,26,7)&(41,20,18,35)&(25,6,15,20)\\
+ (2,3,4)&(44,20,41,2)&(38,9,19,55)&(23,13,13,24)\\
+ (4,6,8)&(22,44,3,53)&(10,43,41,7)&(41,7,3,53)\\
+ (5,7,9)&(21,61,26,5)&(32,18,26,5)&(37,10,51,10)
+\end{array}
+\]}
+With $W$ as in (1), now summing over all three-bit vectors, put
+\begin{align}
+ \Sq(u,a,v,b)&=\ch u x\ch v y(-1)^{(a\cdot x)(b\cdot y)},\notag\\
+ 8B&=4-W+2\Sq(u,a,v,b)\notag\\
+ &\qquad -2(-1)^{f(\rho)}\Sq(u+\ell(\rho),a,v+\ell'(\rho),b).
+\end{align}
+
+\page{The disjoint pairs and the binary check}
+\textbf{Fifteen Petersen edges.} Each row gives a directed pair of sites,
+one common direction $a$ and three triples $U,X,Y$. The block from $i$ to $j$
+is given by
+\begin{equation}
+ 8B=2+2\sum_{t=1}^3\Sq(U_t,a,X_t,X_t+Y_t).
+\end{equation}
+\[
+\begin{array}{c|r|ccc}
+ (i,j)&a&U&X&Y\\\hline
+ (0,2)&1&(10,48,58)&(22,41,63)&(23,53,34)\\
+ (0,8)&2&(28,40,52)&(26,47,53)&(29,38,59)\\
+ (0,9)&3&(25,37,60)&(3,54,53)&(6,60,58)\\
+ (1,3)&3&(25,37,60)&(17,52,37)&(28,51,47)\\
+ (1,6)&1&(10,48,58)&(25,31,6)&(55,62,9)\\
+ (1,9)&2&(28,40,52)&(22,43,61)&(25,46,55)\\
+ (2,6)&20&(10,39,45)&(26,47,53)&(29,38,59)\\
+ (2,7)&20&(8,32,40)&(22,43,61)&(25,46,55)\\
+ (3,7)&35&(15,22,25)&(53,3,54)&(58,6,60)\\
+ (3,8)&35&(14,19,29)&(25,31,6)&(55,62,9)\\
+ (5,4)&44&(11,19,24)&(25,46,55)&(26,47,53)\\
+ (4,7)&45&(15,17,30)&(23,41,62)&(29,38,59)\\
+ (4,9)&45&(14,18,28)&(23,41,62)&(29,38,59)\\
+ (5,6)&1&(12,34,46)&(22,37,51)&(23,43,60)\\
+ (5,8)&45&(9,23,30)&(22,51,37)&(23,60,43)
+\end{array}
+\]
+These formulas complete graph A. For instance vertex $64i+x$ has internal
+neighbors $64i+(x+d)$ with binary addition inside the parentheses.
+
+\head{3\quad All entries are zero or one}
+\textbf{Four bits.} A quadratic with mask $m$ has nonsingular polar form when
+$\operatorname{pf}(m)=m_0m_5+m_1m_4+m_2m_3=1$, by expanding its determinant.
+Its sum of signs has magnitude four after any linear perturbation. Indeed,
+squaring the sum and grouping by the difference of the two arguments kills
+each nonzero difference by cancellation. The zero difference contributes 16.
+
+In (1) the first two edges have masks in $\{22,23,26,27\}$ after adding
+either or both label contributions $12,1$. The third has mask 12 or 13.
+All six masks have $\operatorname{pf}=1$, so $W=\pm4$.
+
+\textbf{Three bits.} The polar form of $R_\rho$ has radical $\langle\rho\rangle$.
+Put $b_0=f(\rho)+\ell(\rho)\cdot x+\ell'(\rho)\cdot y$. Squaring the sum as
+above gives $W^2=8(1+(-1)^{b_0})$. The two square contributions in (2)
+sum to $2\Sq(u,a,v,b)(1-(-1)^{b_0})$. Thus $8B$ is always $4\pm4$.
+
+\textbf{Disjoint pairs.} Each of $U,X,Y$ sums to zero in $V$. The common $a$
+makes the product of the three signs in (3) equal to one. Their sum is 3 or
+$-1$, as required.
+
+\page{4\quad Why the parameters are correct}
+For a site pair the adjacency block has the form
+\[
+ B(x,y)=\frac18\left(c+\sum_{(u,v)\in E} s_{uv}\ch u x\ch v y\right),
+ \qquad s_{uv}\in\{1,-1\}.
+\]
+Here $c=3$ on intersecting pairs and $c=2$ on disjoint ones. The $z=0$ term
+of $W$ is 1. The remaining terms have nonzero labels at both ends, using
+\begin{equation}
+ 2\Sq(u,a,v,b)=\sum_{\alpha,\beta\in\F_2}
+ (-1)^{\alpha\beta}\ch{u+\alpha a}x\ch{v+\beta b}y.
+\end{equation}
+Thus each block has constant row and column sums $8c$. On the normalized
+site characters the cross entries are $8s_{uv}$. The constants give $Q$.
+
+\textbf{Checking the partition.} Here is a short way to check the labels
+in the tables. At each site take the nonzero images of its maps in the triples,
+once per triple. Each $\Sq$ contributes $\{u,u+a\}$ on the left and
+$\{v,v+b\}$ on the right, using the shifted arguments for the second square
+in (2). These lists partition $1,\ldots,63$. One pair of each square lies in $M$
+and the opposite pair lies outside it. The counts below give intermediate checks.
+\[
+\begin{array}{c|rrrrrrrrrr}
+ i&0&1&2&3&4&5&6&7&8&9\\\hline
+ \text{triangle labels}&29&29&29&29&21&21&37&37&37&37\\
+ \text{of these in }M&4&4&2&2&2&4&0&0&0&0\\
+ \text{square pairs outside }M&10&10&9&9&13&14&4&4&4&4\\
+ \text{square pairs in }M&7&7&8&8&8&7&9&9&9&9
+\end{array}
+\]
+
+\textbf{Triangles.} A common nonzero $z$ matches three labels. In (1) the
+three exponents sum to zero and all labels lie outside $M$. In (2) the three
+radicals sum to 3 in the first three rows and to zero in the others. Thus the
+sum of the exponents is $(p+q)(1+r)$ in the first three rows, zero otherwise.
+It is 1 exactly when all three labels belong to $M$, at $z=1,2$ in those rows.
+The product of the three edge signs $-(-1)^{f(z)}$ is therefore negative on
+96 triangles of diagonal 2 and positive on six of diagonal $-6$. Changing
+basis signs gives $10I-8J$ and $-14I+8J$ respectively.
+
+\textbf{Squares.} Each term (4) has a $2\times2$ Hadamard sign matrix $H$.
+There are $18\cdot2+15\cdot3=81$ such squares. Each gives a matrix
+\[
+ C=\bmat{2I_2&8H\\8H^\top&-6I_2},\qquad (C+2I_4)^2=144I_4 .
+\]
+Adding the quotient gives $210^1,10^{364},(-14)^{275}$. The adjacency matrix
+therefore satisfies
+\[
+ (A-10I)(A+14I)=\frac{(210-10)(210+14)}{640}J=70J .
+\]
+In particular $A^2=140I-4A+70J$, proving the existence assertion.
+
+\page{5\quad All signs on this support}
+Fix the internal graph, quotient, nonzero positions $E$ and cross magnitudes.
+We describe all sign choices that yield an SRG with these parameters.
+Each character component must satisfy $(C-10I)(C+14I)=0$. On a triangle
+this forces the product in Section 4, by looking at an off-diagonal entry.
+On a square it forces $HH^\top=2I$, hence negative product. Every such
+square replaces $\Sq$ by
+\[
+ (-1)^{\gamma+\alpha(a\cdot x)+\beta(b\cdot y)}\Sq(u,a,v,b).
+\]
+The eight choices give the eight Hadamard sign matrices in (4).
+
+\textbf{Four-bit triples.} Choose the first two masks as 26 and 22 in either
+order and optionally toggle bit 0 of each independently. Use their binary
+sum for the third mask. Add arbitrary linear forms to the first two exponents
+and their sum to the third. This gives $2^{3+8}$ choices per triple.
+The binary and triangle tests still hold.
+
+To see completeness, encode the fifteen signs by a Boolean function $f$ with
+$f(0)=0$, as in (1). Each row $(L,t)$ has rank five. We can therefore vary
+the linear part in the exponent freely, independently of the lift terms.
+All Walsh sums of $f$ have magnitude four. This forces $\deg f\le2$.
+Indeed its weight is even, and the weight on each coordinate hyperplane
+$z_i=0$ is even since its sum of signs is half the sum of two Walsh values.
+These parities give the degree-four and degree-three coefficients.
+Testing the 64 masks with $\operatorname{pf}$, the first two must each lie in
+$\{22,23,26,27\}$ to allow both lifts. Their sum must pass the third
+edge test, forcing one from each of $\{22,23\}$ and $\{26,27\}$.
+
+\textbf{Three-bit triples.} Add arbitrary linear forms to the first two $f$'s
+and their sum to the third. Use the updated $f(\rho)$ in (2). On each edge
+apply the same three free square bits to both squares. This gives $2^{6+9}$
+choices per triple.
+
+Conversely binary entries require $4\mid W$ since the squares together
+contribute $0$ or $\pm4$. Thus $f$ has even weight and degree at most two.
+A linear $f$ would force the two signed square contributions to agree everywhere,
+since $W=0$ or $8$. This is impossible on disjoint character supports. For a
+quadratic with radical generator $r$, the product of the two signed square
+values must be $-(-1)^{f(r)+\ell(r)\cdot x+\ell'(r)\cdot y}$ by the binary
+test. Comparing linear parts gives
+$\ell(r+\rho)\in\langle a\rangle$ and $\ell'(r+\rho)\in\langle b\rangle$.
+On every edge at least one of $a,b$ lies outside its map image, by the tables.
+Thus $r=\rho$. The relative signs of the two squares and the quadratic part
+are forced, and the triangle products fix the sum of the linear parts.
+
+\textbf{Petersen edges.} The three signs in (3) must have product one. Thus the
+three $\gamma$'s sum to zero, the three $\alpha$'s sum to zero and the three
+$\beta$'s coincide, since the three nonzero $X_t+Y_t$ sum to zero and span a
+plane. There are $2^5$ choices per edge. Uniqueness of Walsh coefficients
+distinguishes all the choices. The total is $2^{4\cdot11+6\cdot15+15\cdot5}=2^{209}$.
+
+\page{6\quad No member is geometric}
+The parameters are those of the point graph of a possible $\pg(15,13,5)$.
+We show that none of our graphs contains a line of the required size.
+This makes no assertion about existence of the geometry itself.
+
+Suppose a clique of size 16 has indicator $v$. Then
+$w=v-\frac{16}{640}\mathbf1$ satisfies
+\[
+ w^\top Aw=16\cdot15-210\cdot16^2/640=10\,w^\top w.
+\]
+Thus $Aw=10w$. Let $n_{ij}$ be the clique size at the site indexed by the
+\emph{letters} $i,j$. Its vector of ten counts lies in the sum of the constant
+and 10-eigenspaces of $Q$. This is the span of the five star indicators of
+$K_5$. Indeed $P$ sends the indicator of a star to twice the indicator
+of its complement. Hence
+\[
+ n_{ij}=a_i+a_j,\qquad \sum_{i=0}^4 a_i=4 .
+\]
+
+Use the unnormalized character sums of the clique at each site. These are
+eight times the corresponding nonconstant coefficients of $w$. On each square,
+write $y$ for the two sums at diagonal 2 and $z$ for those at diagonal $-6$.
+The eigenvector equation says $y=Hz$. Both entries of $z$ have the parity
+of the same site count. Therefore both entries of $y$ are even. Every site has
+a square pair outside $M$, so all $n_{ij}$ are even.
+
+It follows that $2a_i=n_{ij}+n_{ik}-n_{jk}$ is even and the five integers $a_i$
+have the same parity. Their sum is four, so all are even. If one is negative,
+the other four must each be at least its absolute value and the sum is at least
+six. The only possibilities up to permutation are $(2,2,0,0,0)$ and
+$(4,0,0,0,0)$.
+
+\textbf{Two letters of weight two.} A site of size two has a disjoint site
+of size zero, using the two remaining zero letters. On their Petersen edge
+all six character sums at the occupied end must vanish, since $H$ is invertible.
+Those labels include a triple summing to zero, either $U$ or $X$ in (3).
+If two points differ by $d$, vanishing requires $u\cdot d=1$ for every label
+in the triple. Summing the three equations gives a contradiction.
+
+\textbf{One letter of weight four.} A whole star consists of sites of size
+four. At least one of these has index $6,7,8$ or $9$. Each of its three
+Petersen neighbors is empty. At indices 6 and 8 the labels forced to vanish
+include $\{6,9,51,60\}$, and at 7 and 9 they include $\{3,6,54,60\}$.
+A local four-clique is a translate of a plane from the six triples of $D$.
+Indeed the induced graph on $D$ is exactly those six disjoint triangles.
+In the order of these triples the first label set contains annihilators
+$60,51,6,51,9,6$, and the second contains $60,3,3,54,54,6$.
+An annihilating label gives a sum of magnitude four, again a contradiction.
+
+
+\page{7\quad Recovering the sites from the graph}
+We now prove the isomorphism count. The finite checks in this and the next
+section are implemented in \texttt{rigidity.py} using only one graph6 file and
+the decoder in \texttt{verify.py}. The key is that every member has the same
+terms of total degree three in its Boolean adjacency polynomials.
+
+\textbf{An invariant of sign changes.} In each block take the multilinear
+polynomial for the entry as a function of the twelve input bits. Over the
+integers, a character is a product of factors $1-2x_i$. Thus a coefficient
+of degree $d$ in a character product is divisible by $2^d$. Dividing by eight
+and reducing modulo two kills all degrees above three, and a sign change
+cannot affect degree three. The internal blocks are fixed and have degree at
+most three by the subset transform. All subsequent polynomial calculations
+are over $\F_2$.
+
+\textbf{The binary code.} Let $C$ be the binary row span of adjacency. On each
+site call the seven monomials of degrees zero and one low, and the remaining
+monomials high. Apply the subset transform in both variables of every block
+to obtain the coefficient matrix $T$. Explicitly, the coefficient at subsets
+$S,U$ is $\sum_{s\subseteq S,\,u\subseteq U}B(s,u)$. The row transform is
+invertible, and the column transform expresses the words of $C$ in monomial
+coordinates.
+
+The high-row, low-column matrix has rank 70 even after deleting the rows of
+any one site. The following checks suffice for each of the ten deletions.
+\[
+ \begin{array}{c|c|c}
+ \text{row degree}&\text{column degree}&\text{rank}\\\hline
+ 3&0&10\\
+ 2&1&60
+ \end{array}
+\]
+The $(3,1)$ part and the high-high part vanish. Both tested ranks involve
+only the invariant cubic terms. Consequently $C$ contains every function
+which is affine on each site independently. Also the subcode supported
+on a single site consists \emph{exactly} of the affine functions there.
+Indeed the transpose rank condition shows that no nonzero combination
+of the 70 low rows can have zero high coordinates on all other sites.
+
+\textbf{Intrinsic sets of eight points.} Join two vertices in an auxiliary
+graph if they belong to an eight-element set whose adjacency rows sum
+to zero modulo two. The affine subcode forces every nonempty intersection
+with a site to have even size and vector sum zero. A pair cannot have sum
+zero. Thus an eight-set is internal or is split $4+4$, with each four-set
+an affine plane.
+
+Inside each site, take all three-dimensional linear spaces $H$ for which the
+sum of the eight rows indexed by $H$ vanishes. This third difference depends
+only on cubic terms, so all translates also work. Enumerating the 1395
+spaces in each site gives respectively
+\[
+ 135,\ 135,\ 155,\ 139,\ 147,\ 151,\ 219,\ 219,\ 219,\ 219 .
+\]
+In each case their union is the whole site in local coordinates. Hence every
+two vertices in the same site are joined in the auxiliary graph.
+
+\page{8\quad The isomorphism count}
+To test a split $4+4$, sum rows on a plane $\{0,u,v,u+v\}$ and retain the
+linear coefficients on the ten target sites. This 60-bit vector is unchanged
+by translating the plane. Only terms of degree two in the source and one
+in the target can contribute. Thus these vectors also work for every signing.
+For the 651 directions in each site the numbers of distinct vectors are
+\[
+ 651,\ 651,\ 651,\ 651,\ 651,\ 651,\ 621,\ 595,\ 621,\ 595.
+\]
+The only two lists with a common vector are those at sites 7 and 9, sharing
+only zero. As the two planes in a split must give equal vectors, the auxiliary
+components are the sites, with at most one merged pair. If merged, split
+the 128 vertices by their neighbor counts to the components of size 64.
+The counts are constant within each site and site 1 distinguishes 7 from 9
+by 24 versus 16. This recovers the site partition intrinsically.
+
+\textbf{Local maps.} An isomorphism permutes the sites and induces an affine
+map at each by the single-site subcode in Section 7. Its linear part preserves
+$D$. The site permutation preserves $P$, so is induced by a permutation of
+the five letters. Indeed the stars are the only independent sets of size
+four in $P$, and their pairwise intersections identify the sites.
+
+For clarity, the following are the remaining small enumeration steps.
+Let $E_{ij}$ be the ordered label support from site $i$ to $j$, and $U_{ij}$
+its projection on the first coordinate. Recover it by retaining the nonzero
+entries of $W B_{ij} W$ away from $(0,0)$, where $W_{u,x}=\ch u x$ here.
+\begin{enumerate}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\item Enumerate the 2160 invertible linear maps preserving $D$ by extending
+the images of $1,2,4,8,16,32$ in order. Require membership in $D$ to be
+preserved on the span at each step. On character labels use the inverse
+transposes, equivalently the list of all transposes.
+\item Of the 120 letter permutations, eight preserve the sizes $|U_{ij}|$.
+For each resulting site permutation $\pi$, retain at $i$ the label maps
+$g_i$ satisfying $g_i U_{ij}=U_{\pi(i)\pi(j)}$ for every $j\ne i$.
+Only the identity $\pi$ works at all sites. There is one choice at every
+site except 7 and 9, with two each. At these two sites the nonidentity
+choice fails $(g_i,1)E_{i5}=E_{i5}$.
+\end{enumerate}
+
+\textbf{Translations.} Only independent site translations remain, and they
+preserve the family by Section 5. They change a cross sign by
+$(-1)^{u\cdot t_i+v\cdot t_j}$. The rows with $u,v$ in positions $i,j$ have
+rank 60, even restricting to triangle edges. Thus every stabilizer is
+trivial, and every class has exactly $2^{60}$ labelings in this family.
+This proves the count $2^{209-60}=2^{149}$. The script \texttt{classify.py}
+fixes 60 independent triangle parameters to zero to give one representative
+per class.
+
+\par\small\textsf{Parameter reference}\quad
+\href{https://aeb.win.tue.nl/graphs/srg/srgtab601-650.html}{A.\ E.\ Brouwer, Strongly regular graphs, orders 601--650}.
+\end{document}
+

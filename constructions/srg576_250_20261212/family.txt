@@ -1,0 +1,2 @@
+PASS exhaustive single-block sign choices {64: 18, 128: 18}
+PASS spectral identity for all 204 unit seeds, zero, all ones, and six mixed seeds

@@ -1,0 +1,40 @@
+== srg640_213_A.g6
+T symmetric: True
+high-high nonzero entries: 0  (3,1) nonzero entries: 0
+rank (3,0) after deleting site k: [10, 10, 10, 10, 10, 10, 10, 10, 10, 10]
+rank (2,1) after deleting site k: [60, 60, 60, 60, 60, 60, 60, 60, 60, 60]
+rank high-row/low-col after deleting site k: [70, 70, 70, 70, 70, 70, 70, 70, 70, 70]
+rank low-rows x high-cols(outside k): [70, 70, 70, 70, 70, 70, 70, 70, 70, 70]
+F2 rank of A: 140  kernel dim: 500
+(i) rank(A + 70 site-affine functions) = 140  rank of affine functions alone = 70
+(ii) dim of words of C supported on site k: [7, 7, 7, 7, 7, 7, 7, 7, 7, 7] (expect 7 each)
+== srg640_213_C.g6
+T symmetric: True
+high-high nonzero entries: 0  (3,1) nonzero entries: 0
+rank (3,0) after deleting site k: [10, 10, 10, 10, 10, 10, 10, 10, 10, 10]
+rank (2,1) after deleting site k: [60, 60, 60, 60, 60, 60, 60, 60, 60, 60]
+rank high-row/low-col after deleting site k: [70, 70, 70, 70, 70, 70, 70, 70, 70, 70]
+rank low-rows x high-cols(outside k): [70, 70, 70, 70, 70, 70, 70, 70, 70, 70]
+F2 rank of A: 140  kernel dim: 500
+(i) rank(A + 70 site-affine functions) = 140  rank of affine functions alone = 70
+(ii) dim of words of C supported on site k: [7, 7, 7, 7, 7, 7, 7, 7, 7, 7] (expect 7 each)
+== srg640_213_11318b8ce1320b8de019a2da542e4cfcd546416631b5481708e01.g6
+T symmetric: True
+high-high nonzero entries: 0  (3,1) nonzero entries: 0
+rank (3,0) after deleting site k: [10, 10, 10, 10, 10, 10, 10, 10, 10, 10]
+rank (2,1) after deleting site k: [60, 60, 60, 60, 60, 60, 60, 60, 60, 60]
+rank high-row/low-col after deleting site k: [70, 70, 70, 70, 70, 70, 70, 70, 70, 70]
+rank low-rows x high-cols(outside k): [70, 70, 70, 70, 70, 70, 70, 70, 70, 70]
+F2 rank of A: 140  kernel dim: 500
+(i) rank(A + 70 site-affine functions) = 140  rank of affine functions alone = 70
+(ii) dim of words of C supported on site k: [7, 7, 7, 7, 7, 7, 7, 7, 7, 7] (expect 7 each)
+== srg640_213_12cc18dc7cacedf42128011b15bb287af461979751238efe37fe.g6
+T symmetric: True
+high-high nonzero entries: 0  (3,1) nonzero entries: 0
+rank (3,0) after deleting site k: [10, 10, 10, 10, 10, 10, 10, 10, 10, 10]
+rank (2,1) after deleting site k: [60, 60, 60, 60, 60, 60, 60, 60, 60, 60]
+rank high-row/low-col after deleting site k: [70, 70, 70, 70, 70, 70, 70, 70, 70, 70]
+rank low-rows x high-cols(outside k): [70, 70, 70, 70, 70, 70, 70, 70, 70, 70]
+F2 rank of A: 140  kernel dim: 500
+(i) rank(A + 70 site-affine functions) = 140  rank of affine functions alone = 70
+(ii) dim of words of C supported on site k: [7, 7, 7, 7, 7, 7, 7, 7, 7, 7] (expect 7 each)

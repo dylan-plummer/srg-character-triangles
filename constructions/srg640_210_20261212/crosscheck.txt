@@ -1,0 +1,8 @@
+srg640_210_A.g6 PASS matrix identities for graph and complement
+  Bliss automorphism group order 1
+srg640_210_B.g6 PASS matrix identities for graph and complement
+  Bliss automorphism group order 1
+srg640_210_C.g6 PASS matrix identities for graph and complement
+  Bliss automorphism group order 1
+srg640_210_D.g6 PASS matrix identities for graph and complement
+  Bliss automorphism group order 1

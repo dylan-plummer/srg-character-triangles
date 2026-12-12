@@ -1,0 +1,37 @@
+#3-spaces 1395 #2-spaces 651
+== srg640_213_A.g6
+3-space counts: [167, 135, 135, 163, 135, 163, 179, 179, 315, 203]
+union covers all of F2^6 per site: [True, True, True, True, True, True, True, True, True, True]  all translates zero: True
+distinct 60-bit signatures per site: [651, 651, 651, 651, 651, 651, 606, 606, 453, 595]
+  sites 1,4 share 1 signature(s); zero? [np.False_]
+  sites 6,7 share 2 signature(s); zero? [np.True_, np.False_]
+  sites 6,8 share 2 signature(s); zero? [np.True_, np.False_]
+  sites 6,9 share 2 signature(s); zero? [np.True_, np.False_]
+  sites 7,8 share 2 signature(s); zero? [np.True_, np.False_]
+  sites 7,9 share 2 signature(s); zero? [np.True_, np.False_]
+  sites 8,9 share 2 signature(s); zero? [np.True_, np.False_]
+  number of 2-spaces with zero signature per site: [0, 0, 0, 0, 0, 0, 1, 1, 3, 1]
+== srg640_213_D.g6
+3-space counts: [167, 135, 135, 163, 135, 163, 179, 179, 315, 203]
+union covers all of F2^6 per site: [True, True, True, True, True, True, True, True, True, True]  all translates zero: True
+distinct 60-bit signatures per site: [651, 651, 651, 651, 651, 651, 606, 606, 453, 595]
+  sites 1,4 share 1 signature(s); zero? [np.False_]
+  sites 6,7 share 2 signature(s); zero? [np.True_, np.False_]
+  sites 6,8 share 2 signature(s); zero? [np.True_, np.False_]
+  sites 6,9 share 2 signature(s); zero? [np.True_, np.False_]
+  sites 7,8 share 2 signature(s); zero? [np.True_, np.False_]
+  sites 7,9 share 2 signature(s); zero? [np.True_, np.False_]
+  sites 8,9 share 2 signature(s); zero? [np.True_, np.False_]
+  number of 2-spaces with zero signature per site: [0, 0, 0, 0, 0, 0, 1, 1, 3, 1]
+== srg640_213_1ae43c5dd41ffe0134d56e7a147c8b1c7336fbe90f13f1a499a48.g6
+3-space counts: [167, 135, 135, 163, 135, 163, 179, 179, 315, 203]
+union covers all of F2^6 per site: [True, True, True, True, True, True, True, True, True, True]  all translates zero: True
+distinct 60-bit signatures per site: [651, 651, 651, 651, 651, 651, 606, 606, 453, 595]
+  sites 1,4 share 1 signature(s); zero? [np.False_]
+  sites 6,7 share 2 signature(s); zero? [np.True_, np.False_]
+  sites 6,8 share 2 signature(s); zero? [np.True_, np.False_]
+  sites 6,9 share 2 signature(s); zero? [np.True_, np.False_]
+  sites 7,8 share 2 signature(s); zero? [np.True_, np.False_]
+  sites 7,9 share 2 signature(s); zero? [np.True_, np.False_]
+  sites 8,9 share 2 signature(s); zero? [np.True_, np.False_]
+  number of 2-spaces with zero signature per site: [0, 0, 0, 0, 0, 0, 1, 1, 3, 1]

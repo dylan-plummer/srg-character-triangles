@@ -1,0 +1,5 @@
+Direction 1 distinct choices 12288 block counts [192, 192, 192]
+Direction 2 distinct choices 2048 block counts [64, 64, 64]
+Direction 3 distinct choices 32768 block counts [64, 64, 64]
+Direction 4 distinct choices 128 block counts [128]
+PASS all four component types

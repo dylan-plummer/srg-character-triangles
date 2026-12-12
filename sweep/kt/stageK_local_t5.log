@@ -1,0 +1,10 @@
+t=5 srg(320,145,60,70) m=6 n=5 w=4: 0/1 locally feasible types -> INFEASIBLE (no local site)
+t=5 srg(320,174,98,90) m=6 n=5 w=4: 0/1 locally feasible types -> INFEASIBLE (no local site)
+t=5 srg(320,154,78,70) m=6 n=5 w=4: 0/1 locally feasible types -> INFEASIBLE (no local site)
+t=5 srg(320,165,80,90) m=6 n=5 w=4: 0/1 locally feasible types -> INFEASIBLE (no local site)
+t=5 srg(640,284,108,140) m=6 n=10 w=8: 1/1 locally feasible types -> OPTIMAL  e.g. (|D|,comp,a_r,b-,count)=[(28, 35, 28, 35, 10)]
+t=5 srg(640,355,210,180) m=6 n=10 w=8: 1/1 locally feasible types -> OPTIMAL  e.g. (|D|,comp,a_r,b-,count)=[(35, 35, 0, 0, 10)]
+t=5 srg(640,315,170,140) m=6 n=10 w=8: 1/1 locally feasible types -> OPTIMAL  e.g. (|D|,comp,a_r,b-,count)=[(27, 36, 0, 0, 10)]
+t=5 srg(640,324,148,180) m=6 n=10 w=8: 1/1 locally feasible types -> OPTIMAL  e.g. (|D|,comp,a_r,b-,count)=[(36, 36, 27, 36, 10)]
+t=5 srg(832,306,130,102) m=6 n=13 w=8: 1/1 locally feasible types -> OPTIMAL  e.g. (|D|,comp,a_r,b-,count)=[(18, 45, 0, 0, 13)]
+t=5 srg(832,525,320,350) m=6 n=13 w=8: 1/1 locally feasible types -> OPTIMAL  e.g. (|D|,comp,a_r,b-,count)=[(45, 45, 18, 45, 13)]

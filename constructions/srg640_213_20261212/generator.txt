@@ -1,0 +1,4 @@
+Four-bit triples [2048, 2048, 12288, 2048, 12288]
+Three-bit triples [32768, 32768, 32768, 32768, 32768]
+Petersen edges [32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32]
+PASS all local generator choices

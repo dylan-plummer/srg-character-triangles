@@ -1,4 +1,4 @@
-"""Proposition 10.1 (no 20-clique in the 704 family): for each site distance j = 1..5 and each side of the table,
+"""Proposition 12.1 (no 20-clique in the 704 family): for each site distance j = 1..5 and each side of the table,
 list the differences z with bit 16 = 1 and bit 32 = 0 that are orthogonal to the low parts of all six labels on that
 side. The proof needs one side with none for j = 1,2,3,5. Labels are read from the printed table."""
 import re, pathlib

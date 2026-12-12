@@ -1,0 +1,27 @@
+members: 20
+A.g6           SRG(640,213,72,70)=True max ANF degree A+I=3 (A alone: 6) #deg3=6520 #deg<=2=3332
+B.g6           SRG(640,213,72,70)=True max ANF degree A+I=3 (A alone: 6) #deg3=6520 #deg<=2=3326
+C.g6           SRG(640,213,72,70)=True max ANF degree A+I=3 (A alone: 6) #deg3=6520 #deg<=2=3378
+D.g6           SRG(640,213,72,70)=True max ANF degree A+I=3 (A alone: 6) #deg3=6520 #deg<=2=3362
+11318b8ce132   SRG(640,213,72,70)=True max ANF degree A+I=3 (A alone: 6) #deg3=6520 #deg<=2=3272
+12cc18dc7cac   SRG(640,213,72,70)=True max ANF degree A+I=3 (A alone: 6) #deg3=6520 #deg<=2=3362
+1ae43c5dd41f   SRG(640,213,72,70)=True max ANF degree A+I=3 (A alone: 6) #deg3=6520 #deg<=2=3334
+1e1616b7c3a8   SRG(640,213,72,70)=True max ANF degree A+I=3 (A alone: 6) #deg3=6520 #deg<=2=3332
+212bbc39d328   SRG(640,213,72,70)=True max ANF degree A+I=3 (A alone: 6) #deg3=6520 #deg<=2=3302
+2eb06e31efb0   SRG(640,213,72,70)=True max ANF degree A+I=3 (A alone: 6) #deg3=6520 #deg<=2=3322
+3201b0fe557e   SRG(640,213,72,70)=True max ANF degree A+I=3 (A alone: 6) #deg3=6520 #deg<=2=3370
+37a84fdd538e   SRG(640,213,72,70)=True max ANF degree A+I=3 (A alone: 6) #deg3=6520 #deg<=2=3282
+39b70b195ded   SRG(640,213,72,70)=True max ANF degree A+I=3 (A alone: 6) #deg3=6520 #deg<=2=3210
+3c27ee1c9620   SRG(640,213,72,70)=True max ANF degree A+I=3 (A alone: 6) #deg3=6520 #deg<=2=3354
+3f4a55e3a4d4   SRG(640,213,72,70)=True max ANF degree A+I=3 (A alone: 6) #deg3=6520 #deg<=2=3242
+42d1a62d56e2   SRG(640,213,72,70)=True max ANF degree A+I=3 (A alone: 6) #deg3=6520 #deg<=2=3208
+475818b5b5c1   SRG(640,213,72,70)=True max ANF degree A+I=3 (A alone: 6) #deg3=6520 #deg<=2=3316
+a0b0499ef8d7   SRG(640,213,72,70)=True max ANF degree A+I=3 (A alone: 6) #deg3=6520 #deg<=2=3308
+eb3089b06273   SRG(640,213,72,70)=True max ANF degree A+I=3 (A alone: 6) #deg3=6520 #deg<=2=3392
+f6483a8a77ff   SRG(640,213,72,70)=True max ANF degree A+I=3 (A alone: 6) #deg3=6520 #deg<=2=3322
+degree-3 part identical to A for all: True
+members whose deg<=2 part differs from A: 19 of 19
+  A vs B.g6: differing coeffs by total degree {0: 0, 1: 10, 2: 88}
+  A vs C.g6: differing coeffs by total degree {0: 56, 1: 568, 2: 2494}
+  A vs D.g6: differing coeffs by total degree {0: 6, 1: 124, 2: 420}
+internal blocks identical across members: True

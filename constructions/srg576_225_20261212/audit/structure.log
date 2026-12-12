@@ -1,0 +1,8 @@
+srg576_225_A.g6: srg(576,225,84,90) True; components {(4, 2, (np.float64(-7.0), np.float64(-7.0), np.float64(1.0), np.float64(1.0))): 54, (3, 3, (np.float64(1.0), np.float64(1.0), np.float64(1.0))): 111, (1, 1, (np.float64(9.0),)): 18} bad 0; block degrees [24, 32]; |Aut| 9, sites preserved True
+   degree-24 coupling sets (ordered site pairs): {'dim 5, 19 lines': 18, 'dim 5, 15 lines': 18, 'not a flat 15-set class (11 chars)': 18}
+srg576_225_B.g6: srg(576,225,84,90) True; components {(4, 2, (np.float64(-7.0), np.float64(-7.0), np.float64(1.0), np.float64(1.0))): 54, (3, 3, (np.float64(1.0), np.float64(1.0), np.float64(1.0))): 111, (1, 1, (np.float64(9.0),)): 18} bad 0; block degrees [24, 32]; |Aut| 1, sites preserved True
+   degree-24 coupling sets (ordered site pairs): {'dim 5, 19 lines': 18, 'dim 5, 15 lines': 18, 'not a flat 15-set class (11 chars)': 18}
+srg576_225_C.g6: srg(576,225,84,90) True; components {(4, 2, (np.float64(-7.0), np.float64(-7.0), np.float64(1.0), np.float64(1.0))): 54, (3, 3, (np.float64(1.0), np.float64(1.0), np.float64(1.0))): 111, (1, 1, (np.float64(9.0),)): 18} bad 0; block degrees [24, 32]; |Aut| 1, sites preserved True
+   degree-24 coupling sets (ordered site pairs): {'dim 5, 19 lines': 18, 'dim 5, 15 lines': 18, 'not a flat 15-set class (11 chars)': 18}
+srg576_225_D.g6: srg(576,225,84,90) True; components {(4, 2, (np.float64(-7.0), np.float64(-7.0), np.float64(1.0), np.float64(1.0))): 54, (3, 3, (np.float64(1.0), np.float64(1.0), np.float64(1.0))): 111, (1, 1, (np.float64(9.0),)): 18} bad 0; block degrees [24, 32]; |Aut| 1, sites preserved True
+   degree-24 coupling sets (ordered site pairs): {'dim 5, 19 lines': 18, 'dim 5, 15 lines': 18, 'not a flat 15-set class (11 chars)': 18}

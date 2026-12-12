@@ -1,0 +1,14 @@
+t=4 srg(576,175,46,56) m=6 n=9 w=6: 1 site types -> INFEASIBLE
+t=4 srg(576,400,280,272) m=6 n=9 w=6: 1 site types -> INFEASIBLE
+t=4 srg(768,59,10,4) m=6 n=12 w=4: 8 site types -> OPTIMAL
+t=4 srg(768,59,10,4) m=7 n=6 w=4: 15 site types -> OPTIMAL
+t=4 srg(768,708,652,660) m=6 n=12 w=4: 7 site types -> OPTIMAL
+t=4 srg(768,708,652,660) m=7 n=6 w=4: 15 site types -> OPTIMAL
+t=4 srg(768,295,102,120) m=6 n=12 w=8: 3 site types -> OPTIMAL
+t=4 srg(768,295,102,120) m=7 n=6 w=8: 9 site types -> OPTIMAL
+t=4 srg(768,472,296,280) m=6 n=12 w=8: 4 site types -> OPTIMAL
+t=4 srg(768,472,296,280) m=7 n=6 w=8: 9 site types -> OPTIMAL
+t=4 srg(1024,165,8,30) m=7 n=8 w=8: 1 site types -> OPTIMAL
+t=4 srg(1024,165,8,30) m=8 n=4 w=8: 9 site types -> OPTIMAL
+t=4 srg(1024,858,722,702) m=7 n=8 w=8: 1 site types -> OPTIMAL
+t=4 srg(1024,858,722,702) m=8 n=4 w=8: 10 site types -> OPTIMAL

@@ -1,0 +1,2 @@
+PASS typeset sites, internal connection set and all numerical construction rows
+PASS direct evaluation against all 409600 entries of graph A

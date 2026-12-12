@@ -1,0 +1,1 @@
+PASS printed formulas against A, all 9 internal and 36 cross blocks

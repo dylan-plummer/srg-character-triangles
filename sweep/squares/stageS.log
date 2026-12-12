@@ -1,0 +1,75 @@
+srg(208, 45, 8, 10) m=4 n=13 w=4: 1 types -> INFEASIBLE
+srg(208, 162, 126, 126) m=4 n=13 w=4: 1 types -> INFEASIBLE
+srg(288, 41, 4, 6) m=5 n=9 w=4: 3 types -> INFEASIBLE
+srg(288, 42, 6, 6) m=5 n=9 w=4: 4 types -> INFEASIBLE
+srg(288, 245, 208, 210) m=5 n=9 w=4: 4 types -> INFEASIBLE
+srg(288, 246, 210, 210) m=5 n=9 w=4: 3 types -> INFEASIBLE
+srg(352, 36, 0, 4) m=5 n=11 w=4: 1 types -> INFEASIBLE
+srg(352, 39, 6, 4) m=5 n=11 w=4: 4 types -> INFEASIBLE
+srg(352, 312, 276, 280) m=5 n=11 w=4: 4 types -> INFEASIBLE
+srg(352, 315, 282, 280) m=5 n=11 w=4: 2 types -> INFEASIBLE
+srg(448, 162, 66, 54) m=6 n=7 w=8: 2 types -> OPTIMAL  T-=0 T+=95 X=3 (|D|,a_r,b-,b+,count)=[(34, 0, 1, 41, 6), (18, 0, 0, 45, 1)]
+srg(448, 285, 176, 190) m=6 n=7 w=8: 2 types -> OPTIMAL  T-=95 T+=0 X=3 (|D|,a_r,b-,b+,count)=[(29, 21, 41, 1, 6), (45, 18, 45, 0, 1)]
+srg(576, 150, 30, 42) m=6 n=9 w=8: 1 types -> OPTIMAL  T-=134 T+=2 X=6 (|D|,a_r,b-,b+,count)=[(22, 15, 46, 2, 9)]
+srg(576, 175, 46, 56) m=6 n=9 w=8: 1 types -> OPTIMAL  T-=151 T+=7 X=3 (|D|,a_r,b-,b+,count)=[(15, 9, 51, 3, 9)]
+srg(576, 200, 64, 72) m=6 n=9 w=8: 4 types -> OPTIMAL  T-=164 T+=8 X=6 (|D|,a_r,b-,b+,count)=[(8, 3, 56, 4, 9)]
+srg(576, 225, 84, 90) m=6 n=9 w=8: 4 types -> OPTIMAL  T-=108 T+=0 X=54 (|D|,a_r,b-,b+,count)=[(33, 2, 48, 12, 9)]
+srg(576, 250, 106, 110) m=6 n=9 w=8: 2 types -> OPTIMAL  T-=125 T+=57 X=3 (|D|,a_r,b-,b+,count)=[(26, 1, 42, 20, 8), (26, 0, 45, 17, 1)]
+srg(576, 325, 184, 182) m=6 n=9 w=8: 2 types -> OPTIMAL  T-=0 T+=82 X=78 (|D|,a_r,b-,b+,count)=[(37, 0, 20, 42, 1), (37, 1, 17, 45, 8)]
+srg(576, 350, 214, 210) m=6 n=9 w=8: 3 types -> OPTIMAL  T-=32 T+=143 X=6 (|D|,a_r,b-,b+,count)=[(46, 0, 12, 49, 9)]
+srg(576, 375, 246, 240) m=6 n=9 w=8: 4 types -> OPTIMAL  T-=5 T+=158 X=6 (|D|,a_r,b-,b+,count)=[(39, 2, 3, 54, 9)]
+srg(576, 400, 280, 272) m=6 n=9 w=8: 1 types -> OPTIMAL  T-=7 T+=151 X=3 (|D|,a_r,b-,b+,count)=[(48, 0, 3, 51, 9)]
+srg(576, 425, 316, 306) m=6 n=9 w=8: 1 types -> OPTIMAL  T-=2 T+=134 X=6 (|D|,a_r,b-,b+,count)=[(41, 0, 2, 46, 9)]
+srg(640, 153, 44, 34) m=6 n=10 w=8: 2 types -> INFEASIBLE
+srg(640, 153, 44, 34) m=7 n=5 w=8: 12 types -> OPTIMAL  T-=1 T+=131 X=21 (|D|,a_r,b-,b+,count)=[(25, 1, 9, 87, 5)]
+srg(640, 210, 66, 70) m=6 n=10 w=8: 1 types -> OPTIMAL  T-=148 T+=58 X=3 (|D|,a_r,b-,b+,count)=[(18, 0, 45, 18, 10)]
+srg(640, 210, 66, 70) m=7 n=5 w=8: 31 types -> OPTIMAL  T-=130 T+=0 X=40 (|D|,a_r,b-,b+,count)=[(50, 4, 94, 16, 5)]
+srg(640, 213, 72, 70) m=6 n=10 w=8: 1 types -> OPTIMAL  T-=68 T+=138 X=3 (|D|,a_r,b-,b+,count)=[(21, 0, 21, 42, 10)]
+srg(640, 213, 72, 70) m=7 n=5 w=8: 31 types -> OPTIMAL  T-=3 T+=3 X=133 (|D|,a_r,b-,b+,count)=[(53, 1, 55, 55, 5)]
+srg(640, 426, 282, 286) m=6 n=10 w=8: 1 types -> OPTIMAL  T-=138 T+=68 X=3 (|D|,a_r,b-,b+,count)=[(42, 0, 42, 21, 10)]
+srg(640, 426, 282, 286) m=7 n=5 w=8: 31 types -> OPTIMAL  T-=99 T+=0 X=67 (|D|,a_r,b-,b+,count)=[(74, 6, 85, 25, 2), (90, 3, 87, 28, 3)]
+srg(640, 429, 288, 286) m=6 n=10 w=8: 1 types -> OPTIMAL  T-=58 T+=148 X=3 (|D|,a_r,b-,b+,count)=[(45, 0, 18, 45, 10)]
+srg(640, 429, 288, 286) m=7 n=5 w=8: 31 types -> OPTIMAL  T-=3 T+=83 X=73 (|D|,a_r,b-,b+,count)=[(77, 8, 31, 79, 5)]
+srg(640, 486, 366, 378) m=6 n=10 w=8: 2 types -> INFEASIBLE
+srg(640, 486, 366, 378) m=7 n=5 w=8: 12 types -> OPTIMAL  T-=128 T+=15 X=6 (|D|,a_r,b-,b+,count)=[(86, 38, 74, 13, 3), (102, 30, 87, 9, 2)]
+srg(672, 183, 54, 48) m=5 n=21 w=8: 2 types -> OPTIMAL  T-=17 T+=192 X=6 (|D|,a_r,b-,b+,count)=[(7, 0, 3, 28, 21)]
+srg(672, 488, 352, 360) m=5 n=21 w=8: 2 types -> OPTIMAL  T-=192 T+=10 X=6 (|D|,a_r,b-,b+,count)=[(8, 1, 28, 2, 21)]
+srg(704, 37, 0, 2) m=6 n=11 w=4: 1 types -> INFEASIBLE
+srg(704, 190, 54, 50) m=6 n=11 w=8: 3 types -> OPTIMAL  T-=50 T+=175 X=3 (|D|,a_r,b-,b+,count)=[(14, 0, 14, 49, 9), (30, 0, 15, 45, 2)]
+srg(704, 513, 372, 378) m=6 n=11 w=8: 4 types -> OPTIMAL  T-=174 T+=42 X=3 (|D|,a_r,b-,b+,count)=[(33, 2, 48, 12, 11)]
+srg(704, 666, 630, 630) m=6 n=11 w=4: 4 types -> INFEASIBLE
+srg(736, 168, 32, 40) m=5 n=23 w=8: 1 types -> INFEASIBLE
+srg(736, 567, 438, 432) m=5 n=23 w=8: 1 types -> INFEASIBLE
+srg(768, 177, 36, 42) m=6 n=12 w=8: 1 types -> OPTIMAL  T-=192 T+=44 X=6 (|D|,a_r,b-,b+,count)=[(17, 2, 49, 12, 12)]
+srg(768, 177, 36, 42) m=7 n=6 w=8: 21 types -> OPTIMAL  T-=126 T+=0 X=72 (|D|,a_r,b-,b+,count)=[(33, 12, 87, 24, 6)]
+srg(768, 177, 36, 42) m=8 n=3 w=8: 75 types -> OPTIMAL  T-=0 T+=35 X=105 (|D|,a_r,b-,b+,count)=[(65, 75, 70, 105, 3)]
+srg(768, 182, 46, 42) m=6 n=12 w=8: 2 types -> OPTIMAL  T-=0 T+=148 X=72 (|D|,a_r,b-,b+,count)=[(22, 1, 12, 49, 12)]
+srg(768, 182, 46, 42) m=7 n=6 w=8: 23 types -> OPTIMAL  T-=2 T+=76 X=108 (|D|,a_r,b-,b+,count)=[(38, 2, 37, 74, 6)]
+srg(768, 182, 46, 42) m=8 n=3 w=8: 87 types -> OPTIMAL  T-=0 T+=120 X=54 (|D|,a_r,b-,b+,count)=[(54, 28, 36, 156, 3)]
+srg(768, 236, 100, 60) m=8 n=3 w=16: 6 types -> OPTIMAL  T-=0 T+=47 X=6 (|D|,a_r,b-,b+,count)=[(76, 0, 4, 51, 3)]
+srg(768, 531, 354, 396) m=8 n=3 w=16: 6 types -> OPTIMAL  T-=47 T+=0 X=6 (|D|,a_r,b-,b+,count)=[(179, 200, 51, 4, 3)]
+srg(768, 585, 444, 450) m=6 n=12 w=8: 2 types -> OPTIMAL  T-=183 T+=57 X=3 (|D|,a_r,b-,b+,count)=[(41, 1, 49, 12, 1), (41, 2, 46, 15, 11)]
+srg(768, 585, 444, 450) m=7 n=6 w=8: 23 types -> OPTIMAL  T-=182 T+=0 X=30 (|D|,a_r,b-,b+,count)=[(89, 5, 101, 10, 6)]
+srg(768, 585, 444, 450) m=8 n=3 w=8: 87 types -> OPTIMAL  T-=0 T+=0 X=144 (|D|,a_r,b-,b+,count)=[(201, 55, 96, 96, 3)]
+srg(768, 590, 454, 450) m=6 n=12 w=8: 1 types -> OPTIMAL  T-=44 T+=192 X=6 (|D|,a_r,b-,b+,count)=[(46, 0, 12, 49, 12)]
+srg(768, 590, 454, 450) m=7 n=6 w=8: 21 types -> OPTIMAL  T-=0 T+=198 X=18 (|D|,a_r,b-,b+,count)=[(94, 10, 6, 105, 6)]
+srg(768, 590, 454, 450) m=8 n=3 w=8: 75 types -> OPTIMAL  T-=3 T+=16 X=117 (|D|,a_r,b-,b+,count)=[(190, 13, 81, 94, 3)]
+srg(896, 180, 36, 36) m=7 n=7 w=8: 13 types -> OPTIMAL  T-=4 T+=3 X=213 (|D|,a_r,b-,b+,count)=[(36, 1, 66, 51, 1), (20, 0, 62, 64, 6)]
+srg(896, 715, 570, 572) m=7 n=7 w=8: 13 types -> OPTIMAL  T-=8 T+=1 X=198 (|D|,a_r,b-,b+,count)=[(91, 6, 60, 57, 7)]
+srg(960, 126, 6, 18) m=6 n=15 w=8: 1 types -> INFEASIBLE
+srg(960, 137, 28, 18) m=6 n=15 w=8: 2 types -> INFEASIBLE
+srg(960, 822, 702, 714) m=6 n=15 w=8: 2 types -> INFEASIBLE
+srg(960, 833, 724, 714) m=6 n=15 w=8: 1 types -> INFEASIBLE
+srg(1024, 378, 162, 126) m=8 n=4 w=16: 3 types -> OPTIMAL  T-=0 T+=111 X=3 (|D|,a_r,b-,b+,count)=[(90, 0, 0, 90, 1), (122, 1, 0, 85, 1), (122, 0, 3, 82, 2)]
+srg(1024, 645, 392, 430) m=8 n=4 w=16: 3 types -> OPTIMAL  T-=111 T+=0 X=3 (|D|,a_r,b-,b+,count)=[(165, 165, 90, 0, 1), (133, 170, 82, 3, 2), (133, 169, 85, 0, 1)]
+srg(1216, 135, 6, 16) m=6 n=19 w=8: 1 types -> INFEASIBLE
+srg(1216, 162, 18, 22) m=6 n=19 w=8: 1 types -> INFEASIBLE
+srg(1216, 165, 24, 22) m=6 n=19 w=8: 1 types -> INFEASIBLE
+srg(1216, 585, 276, 286) m=6 n=19 w=12: 1 types -> INFEASIBLE
+srg(1216, 594, 294, 286) m=6 n=19 w=12: 1 types -> INFEASIBLE
+srg(1216, 621, 312, 322) m=6 n=19 w=12: 1 types -> INFEASIBLE
+srg(1216, 630, 330, 322) m=6 n=19 w=12: 1 types -> INFEASIBLE
+srg(1216, 1050, 906, 910) m=6 n=19 w=8: 1 types -> INFEASIBLE
+srg(1216, 1053, 912, 910) m=6 n=19 w=8: 1 types -> INFEASIBLE
+srg(1216, 1080, 960, 952) m=6 n=19 w=8: 1 types -> INFEASIBLE
+local-dead (no square changes this): []

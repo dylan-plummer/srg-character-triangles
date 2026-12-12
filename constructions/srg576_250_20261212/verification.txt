@@ -1,0 +1,10 @@
+srg576_250_A.g6 c23500e5436b00879da66ead4bcd5b8fbfcc00f02d16d230be25ae422d771d0b
+  PASS (576,250,106,110) {(0, 110): 93600, (1, 106): 72000}
+  K4 total 27626976 minimum through an edge 2253 attained on 9 edges
+srg576_250_B.g6 2a7d0d9c4b2e368018f2e080cbb4a7bf9e793a61e290cd87e8a4d707387e3864
+  PASS (576,250,106,110) {(0, 110): 93600, (1, 106): 72000}
+  K4 total 27625952 minimum through an edge 2249 attained on 1 edges
+srg576_250_C.g6 9e298d69d33a11b48a1d058e22a2b09fc8f5476069d57305db5d5dfa76c7f132
+  PASS (576,250,106,110) {(0, 110): 93600, (1, 106): 72000}
+  K4 total 27624672 minimum through an edge 2244 attained on 1 edges
+PASS pairwise nonisomorphic

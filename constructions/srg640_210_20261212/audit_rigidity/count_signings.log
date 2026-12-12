@@ -1,0 +1,13 @@
+positions: 630  block sizes: Counter({15: 30, 12: 15})  constants: Counter({3: 30, 2: 15})
+components (nodes,edges): Counter({(3, 3): 102, (4, 4): 81})  nodes covered: 630
+  component type (nodes,edges,#blocks,diag,#allowed,products): (3, 3, 3, (-6, -6, -6), 4, ((1, 4),)) x 6
+  component type (nodes,edges,#blocks,diag,#allowed,products): (3, 3, 3, (2, 2, 2), 4, ((-1, 4),)) x 96
+  component type (nodes,edges,#blocks,diag,#allowed,products): (4, 4, 1, (-6, -6, 2, 2), 8, ((-1, 8),)) x 81
+block groups by size: Counter({1: 15, 3: 10})
+   ('single', 12, 32, 32) x 15
+   ('triple', 15, (64, 64, 192), (64, 64, 192), 2048) x 4
+   ('triple', 7, (64, 64, 64), (64, 64, 64), 32768) x 6
+TOTAL signings = 1 * 2^209;  claimed = MATCH
+graph A sign vector counted: True
+random counted members (counted, SRG, translate counted, translate SRG): [(True, True, True, True), (True, True, True, True), (True, True, True, True), (True, True, True, True)]
+flipping one triangle-edge sign of A: counted = False
