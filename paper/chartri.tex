@@ -42,7 +42,7 @@
 
 \begin{abstract}
 \sloppy
-We construct strongly regular graphs with parameters $(768,182,46,42)$, $(768,177,36,42)$, $(704,190,54,50)$, $(672,183,54,48)$, $(640,210,66,70)$, $(640,213,72,70)$, $(576,225,84,90)$ and $(576,250,106,110)$. The last two are the negative Latin square parameters $\NL_9(24)$ and $\NL_{10}(24)$. None of these parameter sets, nor their complements, was previously realized. The vertex set is a union of copies (sites) of $\F_2^6$ or $\F_2^5$, with a Cayley graph inside each site and blocks between sites given by affine equations and their signed sums. In the basis of binary characters the adjacency matrix splits into isolated characters, \emph{character triangles} ($3\times3$ blocks with entries $\pm8$) and \emph{signed squares} (two characters at one site paired with two at another by a signed Hadamard matrix). A component lemma reads off the spectrum from the diagonals and signs. Signs and matchings of characters satisfy linear equations over $\F_2$, which gives large families. For the two families on $640$ vertices, whose ten sites are the edges of $K_5$, a binary code recovers the sites from the graph, and the families contain exactly $2^{149}$ and $9\cdot2^{147}$ isomorphism classes, all asymmetric. None of the graphs whose automorphism group we computed is vertex-transitive. No member of the $(704,190,54,50)$, $(576,225,84,90)$ and $(640,210,66,70)$ families is the point graph of the partial geometry allowed by its parameters. Counting and parity lemmas turn the method into a screen of Brouwer's table that leaves a handful of open parameter sets, among them $\NL_g(24)$ for $g=6,7,8$.
+We construct strongly regular graphs with parameters $(768,182,46,42)$, $(768,177,36,42)$, $(704,190,54,50)$, $(672,183,54,48)$, $(640,210,66,70)$, $(640,213,72,70)$, $(576,200,64,72)$, $(576,225,84,90)$ and $(576,250,106,110)$. The last three are the negative Latin square parameters $\NL_8(24)$, $\NL_9(24)$ and $\NL_{10}(24)$. None of these parameter sets, nor their complements, was previously realized. The vertex set is a union of copies (sites) of $\F_2^6$ or $\F_2^5$, with a Cayley graph inside each site and blocks between sites given by affine equations and their signed sums. In the basis of binary characters the adjacency matrix splits into isolated characters, \emph{character triangles} ($3\times3$ blocks with entries $\pm8$) and \emph{signed squares} (two characters at one site paired with two at another by a signed Hadamard matrix). A component lemma reads off the spectrum from the diagonals and signs. Signs and matchings of characters satisfy linear equations over $\F_2$, which gives large families. For the two families on $640$ vertices, whose ten sites are the edges of $K_5$, a binary code recovers the sites from the graph, and the families contain exactly $2^{149}$ and $9\cdot2^{147}$ isomorphism classes, all asymmetric. None of the graphs whose automorphism group we computed is vertex-transitive. No member of the $(704,190,54,50)$, $(576,225,84,90)$ and $(640,210,66,70)$ families is the point graph of the partial geometry allowed by its parameters. Counting and parity lemmas turn the method into a screen of Brouwer's table that leaves a handful of open parameter sets, among them $\NL_6(24)$ and $\NL_7(24)$.
 \end{abstract}
 
 \maketitle
@@ -69,15 +69,16 @@ $(640,210,66,70)$ & $210,\ 10^{364},\ (-14)^{275}$ & $209$ & $2^{149}$\,$^\ast$ 
 $(640,213,72,70)$ & $213,\ 13^{284},\ (-11)^{355}$ & $207$, $\times9$ & $9\cdot2^{147}$\,$^\ast$ & $20$ & $1$\\
 $(576,250,106,110)$ & $250,\ 10^{325},\ (-14)^{250}$ & $204$ & $2^{150}$ & $23$ & $1,9$\\
 $(576,225,84,90)$ & $225,\ 9^{350},\ (-15)^{225}$ & $171$ per form & $2^{117}$ per form & $23$ & $1,9$\\
+$(576,200,64,72)$ & $200,\ 8^{375},\ (-16)^{200}$ & $69$ & $2^{19}$ & $23$ & $16$\\
 \bottomrule
 \end{tabular}
 \end{center}
 These parameter sets and their complements are listed as open in~\cite{BrouwerTable}. ($\ast$)~For the two $640$ families the translation classes are exactly the isomorphism classes, and every member has trivial automorphism group (Theorem~\ref{thm:rigid640}). No member of the $(704,190,54,50)$, $(576,225,84,90)$ or $(640,210,66,70)$ family is the point graph of a partial geometry (Propositions~\ref{prop:clique}--\ref{prop:clique640}).
 \end{theorem}
 
-Column `bits' is $\log_2$ of the number of distinct labeled graphs (Proposition~\ref{prop:count}). The next column counts their orbits under site translations (Section~\ref{sec:families}), an upper bound for the number of isomorphism classes that is exact for the two $640$ families. For $(576,225,84,90)$ the counts are per choice of $12^3$ bilinear forms (Section~\ref{sec:576}), and $(640,213,72,70)$ has $9$ choices of masks (Section~\ref{sec:640}). We used the table as of 9 December 2026 and rechecked the sixteen sets on 12 December 2026.
+Column `bits' is $\log_2$ of the number of distinct labeled graphs (Proposition~\ref{prop:count}). The next column counts their orbits under site translations (Section~\ref{sec:families}), an upper bound for the number of isomorphism classes that is exact for the two $640$ families. For $(576,225,84,90)$ the counts are per choice of $12^3$ bilinear forms (Section~\ref{sec:576}), and $(640,213,72,70)$ has $9$ choices of masks (Section~\ref{sec:640}). We used the table as of 9 December 2026 and rechecked the eighteen sets on 12 December 2026.
 
-The eight constructions share one mechanism (Theorem~\ref{thm:triangle}). Sites are copies of $\F_2^m$ carrying Cayley graphs. A block between two sites is the solution set of a few affine equations in $(x,y)\in\F_2^m\times\F_2^m$, or a signed sum of characters. It links a character $\chi_u$ at one site to a possibly different character $\chi_v$ at the other, and in the basis of binary characters the adjacency matrix splits into blocks of size $1$, $3$ and $4$. A $3\times3$ block with constant diagonal and off-diagonal entries $\pm w$ has only two eigenvalues once its sign product is right (Figure~\ref{fig:lift}), and so does a $4\times4$ block pairing two characters at one site with two at another through a signed Hadamard matrix. Figure~\ref{fig:sites} shows the site layouts. No witness is a Cayley graph: their automorphism groups have order at most $42$ (Section~\ref{sec:iso}).
+The nine constructions share one mechanism (Theorem~\ref{thm:triangle}). Sites are copies of $\F_2^m$ carrying Cayley graphs. A block between two sites is the solution set of a few affine equations in $(x,y)\in\F_2^m\times\F_2^m$, or a signed sum of characters. It links a character $\chi_u$ at one site to a possibly different character $\chi_v$ at the other, and in the basis of binary characters the adjacency matrix splits into blocks of size $1$, $3$ and $4$. A $3\times3$ block with constant diagonal and off-diagonal entries $\pm w$ has only two eigenvalues once its sign product is right (Figure~\ref{fig:lift}), and so does a $4\times4$ block pairing two characters at one site with two at another through a signed Hadamard matrix. Figures~\ref{fig:sites} and~\ref{fig:sites2} show the site layouts. No witness is a Cayley graph: their automorphism groups have order at most $42$ (Section~\ref{sec:iso}).
 
 Building strongly regular graphs from copies of an affine structure joined by blocks is an old idea. The constructions of Wallis~\cite{Wallis1971} and Fon-Der-Flaass~\cite{FonDerFlaass2002}, generalized by Muzychuk~\cite{Muzychuk2007}, produce prolific families in this way~\cite{CameronStark2002}. There the blocks between copies come from affine designs and the analysis is combinatorial. Here the blocks are affine subspaces of $\F_2^m\times\F_2^m$ that match different characters, and the analysis is spectral.
 
@@ -162,7 +163,7 @@ For $z=x+y$ the four values $(-1)^{p\cdot z}$, $p\in P$, have product $1$, since
 \begin{figure}[t]
 \centering
 \input{figures/fig_lift.tikz}
-\caption{The mechanism. Blue and orange mark the lifts $f=0,1$ of a low label. (a,b) An entry $(\bar u,\bar v+dh,q)$ of a top-bit row couples both lifts of $\bar u$ to both lifts of $\bar v$, straight or crossed according to $d$ (Lemma~\ref{lem:orient}). (c) Three entries around a triple of sites close up into two character triangles when $d_{ij}+d_{jk}+d_{ik}=0$ (here $d_{ij}=d_{jk}=1$, $d_{ik}=0$). (d) Each triangle is a $3\times3$ block of $T$ (Lemma~\ref{lem:signedK3}).}
+\caption{The two kinds of component. Blue and orange mark the lifts $f=0,1$ of a low label. (a,b) An entry $(\bar u,\bar v+dh,q)$ of a top-bit row couples both lifts of $\bar u$ to both lifts of $\bar v$, straight or crossed according to $d$ (Lemma~\ref{lem:orient}). (c) Three entries around a triple of sites close up into two character triangles when $d_{ij}+d_{jk}+d_{ik}=0$ (here $d_{ij}=d_{jk}=1$, $d_{ik}=0$). (d) Each triangle is a $3\times3$ block of $T$ (Lemma~\ref{lem:signedK3}). (e) A signed square: two characters at each of two sites, coupled by a $2\times2$ Hadamard sign pattern (solid $+w$, dashed $-w$). (f) Its $4\times4$ block (Lemma~\ref{lem:square}).}
 \label{fig:lift}
 \end{figure}
 
@@ -206,7 +207,7 @@ For an equitable partition the span of the constant characters is invariant, and
 \end{proof}
 
 \begin{remark}[Local spectra]\label{rem:local}
-If the sites carry Cayley graphs, the diagonal entries of $T$ are the local eigenvalues $\theta_i(u)$. So under Theorem~\ref{thm:triangle} every non-constant $\theta_i(u)$ lies in $\{r,s,r-w,s+w\}$. Table~\ref{tab:bookkeeping} shows how the multiplicities add up in the eight constructions.
+If the sites carry Cayley graphs, the diagonal entries of $T$ are the local eigenvalues $\theta_i(u)$. So under Theorem~\ref{thm:triangle} every non-constant $\theta_i(u)$ lies in $\{r,s,r-w,s+w\}$. Table~\ref{tab:bookkeeping} shows how the multiplicities add up in the nine constructions.
 \end{remark}
 
 \begin{table}[t]
@@ -222,6 +223,7 @@ $(704,190,54,50)$ & $k,\ r^{10}$ & $s^{33}$ & $55\colon\ r^{110},\ s^{55}$ & $16
 $(672,183,54,48)$ & $k,\ r^{6},\ s^{14}$ & --- & $21\colon\ r^{42},\ s^{21}$ & $196\colon\ r^{196},\ s^{392}$ & --- & $k,\ 15^{244},\ (-9)^{427}$\\
 $(576,250,106,110)$ & $k,\ r^{4},\ s^{4}$ & $r^{9}$ & $66\colon\ r^{132},\ s^{66}$ & --- & $90\colon\ r^{180},\ s^{180}$ & $k,\ 10^{325},\ (-14)^{250}$\\
 $(576,225,84,90)$ & $k,\ r^{2},\ s^{6}$ & $r^{18}$ & $111\colon\ r^{222},\ s^{111}$ & --- & $54\colon\ r^{108},\ s^{108}$ & $k,\ 9^{350},\ (-15)^{225}$\\
+$(576,200,64,72)$ & $k,\ s^{8}$ & $r^{27}$ & $168\colon\ r^{336},\ s^{168}$ & $12\colon\ r^{12},\ s^{24}$ & --- & $k,\ 8^{375},\ (-16)^{200}$\\
 $(640,210,66,70)$ & $k,\ r^{4},\ s^{5}$ & --- & $96\colon\ r^{192},\ s^{96}$ & $6\colon\ r^{6},\ s^{12}$ & $81\colon\ r^{162},\ s^{162}$ & $k,\ 10^{364},\ (-14)^{275}$\\
 $(640,213,72,70)$ & $k,\ r^{4},\ s^{5}$ & --- & $20\colon\ r^{40},\ s^{20}$ & $90\colon\ r^{90},\ s^{180}$ & $75\colon\ r^{150},\ s^{150}$ & $k,\ 13^{284},\ (-11)^{355}$\\
 \bottomrule
@@ -230,11 +232,18 @@ $(640,213,72,70)$ & $k,\ r^{4},\ s^{5}$ & --- & $20\colon\ r^{40},\ s^{20}$ & $9
 \label{tab:bookkeeping}
 \end{table}
 
-\begin{figure}[p]
+\begin{figure}[t]
 \centering
-\scalebox{0.76}{\input{figures/fig_sites.tikz}}
-\caption{Site layouts. Nodes are sites (copies of $\F_2^6$; of $\F_2^5$ in (d)), shaded discs mark groups of three sites, and line styles give the block between two sites (degree in brackets). (a,b) Same sites and cross-group blocks, different blocks inside the groups. (c) Two top-bit rows on every pair. (d) Plane blocks inside groups, plain rows elsewhere. (e,f) Sites $\F_3^2$: each small grid shows one parallel class of lines in the style of its blocks, with direction and degree; $R$ is the rook graph and $R'$ the union of the lines in direction $(1,2)$. (g,h) Sites are the edges of $K_5$ (sides of the pentagon outside, diagonals inside); each triangle of $K_5$ is drawn in the style of its triple, and the dashed lines are the edges of the Petersen graph $P$. Below each panel: $|D|$ and the quotient $Q$.}
+\scalebox{0.9}{\input{figures/fig_sites_a.tikz}}
+\caption{Site layouts with groups of sites. Nodes are sites (copies of $\F_2^6$; of $\F_2^5$ in (d)), shaded discs mark groups of three sites, and line styles give the block between two sites (degree in brackets). (a,b) Same sites and cross-group blocks, different blocks inside the groups. (c) Two top-bit rows on every pair. (d) Plane blocks inside groups, plain rows elsewhere. Below each panel: $|D|$ and the quotient $Q$.}
 \label{fig:sites}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\scalebox{0.9}{\input{figures/fig_sites_b.tikz}}
+\caption{Site layouts on $\F_3^2$ and on the edges of $K_5$ (sites are copies of $\F_2^6$). (a,b) Each small grid shows one parallel class of lines of $\F_3^2$ in the style of its blocks, with direction and degree; $R$ is the rook graph and $R'$ the union of the lines in direction $(1,2)$. (c) Every pair of sites carries a block of degree $24$ with triangles only, and the triangles of frequency $u$ run along the lines of an affine plane on the sites that depends on $u$. Each small grid shows the four lines through site $0$ (black, in the center) of this plane; for $u=4$ these are the lines of $\F_3^2$ itself. (d,e) The sites are the edges of $K_5$ (sides of the pentagon outside, diagonals inside); each triangle of $K_5$ is drawn in the style of its triple, and the dashed lines are the edges of the Petersen graph $P$. Below each panel: $|D|$ and the quotient $Q$.}
+\label{fig:sites2}
 \end{figure}
 
 %=====================================================================
@@ -383,9 +392,9 @@ The degree is $7+2\cdot16+18\cdot8=183$. The quotient is $Q=-9I_{21}+8(I_7\otime
 Here there are no lifts. A set of sign changes preserves the hypotheses exactly when it changes an even number of signs in every block (a plain row stays even, a plane block odd) and in every triangle. These sets are the cycles of the bipartite graph whose vertices are the $210$ site pairs and the $217$ triangles and whose edges are the $651$ couplings. That graph has eight components, one $K_{3,4}$ for each group and one more, so the dimension is $651-427+8=232$. Different sign lists give different labeled graphs. The tables of three further templates, with witnesses B, C, D, and a sign change E of A, are given only as data in the repository.
 
 %=====================================================================
-\section{The negative Latin square graphs \texorpdfstring{$\NL_{10}(24)$}{NL10(24)} and \texorpdfstring{$\NL_9(24)$}{NL9(24)}}\label{sec:576}
+\section{The negative Latin square graphs \texorpdfstring{$\NL_{10}(24)$}{NL10(24)}, \texorpdfstring{$\NL_9(24)$}{NL9(24)} and \texorpdfstring{$\NL_8(24)$}{NL8(24)}}\label{sec:576}
 
-The negative Latin square graphs $\NL_g(n)$ have parameters $(n^2,\,g(n+1),\,g^2+3g-n,\,g^2+g)$~\cite{Mesner1967,BvM2022}. For $n=24$ the eigenvalues are $g$ and $g-24$, so $w=8$ for every $g$. Both constructions below take the nine points of the affine plane $\F_3^2$ as sites, with $m=6$ (Figure~\ref{fig:sites}(e,f)). Site $(i,j)$ is numbered $i+3j$, and the block from site $c$ to $c+h_k$ is $B_k(x,y)$ for the four directions $h_1=(1,0)$, $h_2=(0,1)$, $h_3=(1,1)$, $h_4=(1,2)$, with the transpose in reverse. Both use triangles along the lines of $\F_3^2$ and signed squares, written with
+The negative Latin square graphs $\NL_g(n)$ have parameters $(n^2,\,g(n+1),\,g^2+3g-n,\,g^2+g)$~\cite{Mesner1967,BvM2022}. For $n=24$ the eigenvalues are $g$ and $g-24$, so $w=8$ for every $g$. All three constructions below take the nine points of the affine plane $\F_3^2$ as sites, with $m=6$ (Figure~\ref{fig:sites2}(a--c)). Site $(i,j)$ is numbered $i+3j$, and the block from site $c$ to $c+h_k$ is $B_k(x,y)$ for the four directions $h_1=(1,0)$, $h_2=(0,1)$, $h_3=(1,1)$, $h_4=(1,2)$, with the transpose in reverse. The first two use triangles along the lines of $\F_3^2$ and signed squares, written with
 \[
  \mathrm{Sq}(u,a,v,b)=\chi_u(x)\chi_v(y)(-1)^{(a\cdot x)(b\cdot y)},\qquad 2\,\mathrm{Sq}(u,a,v,b)=\sum_{\alpha,\beta\in\F_2}(-1)^{\alpha\beta}\chi_{u+\alpha a}(x)\chi_{v+\beta b}(y),
 \]
@@ -433,6 +442,45 @@ In $B_1$ and $B_2$ the labels are quadratic in $z$, and the exponent of each cha
 
 The rook blocks $B_1,B_2$ have degree $24$, and their coupling sets at each site are flat $15$-sets of dimension $5$ (Theorem~\ref{thm:deg24}): those of $B_1$ and $B_2$ belong to the classes with $19$ and $15$ lines (computer-assisted). The cross term of $\sigma_1$ may be replaced, on each of the three lines in direction $h_1$, by one of $12$ invertible bilinear forms in $(p,q)$ and $(r,s)$ compatible with $\tau_1$, and the remaining signs varied. This gives $12^3\cdot2^{171}$ labeled graphs, an affine space in the coupling signs for each choice of forms. Site translations act on it freely, with rank $54$, so there are $2^{117}$ translation classes per choice of forms (computer-assisted).
 
+\textbf{A uniform quotient.} In Constructions~\ref{con:250} and~\ref{con:225} the cross degree depends on the direction of a pair of sites, and the triangles run along the lines of $\F_3^2$. In the third construction every pair of sites has cross degree $24$, so $Q=24J-16I$ with eigenvalues $200$ and $(-16)^8$, and each character frequency carries its own affine plane on the sites.
+
+\begin{construction}[$\NL_8(24)$]\label{con:200}
+Write a vertex of site $i=i_0+3i_1\in\F_3^2$ as $(x,r)\in\F_2^4\times\F_2^2$, numbered $64i+16r+x$.
+\begin{itemize}
+\item \emph{Local graph.} $(x,r)\sim(y,s)$ when $r=s$ and $x,y$ differ in the bit $x_2$: four copies of $K_{8,8}$, so $D=\{4,5,6,7,12,13,14,15\}$.
+\item \emph{Cross blocks.} For $u=(a,b,c,d)\in\F_2^4$ let $m(u)=(a,b,c,d,ab,ac,ad,bc,bd,cd)$ and $[h](u)=h\cdot m(u)$ for a $10$-bit mask $h$, least significant bit first. For $i\ne j$ let $e=j-i\in\{1,\dots,8\}$, $H_{ij}=(X_e,\,Y_e\oplus192\cdot[i_1=2])$ and $h_{ij}(u)=([H_{ij,1}](u),[H_{ij,2}](u))\in\F_2^2$, where
+\[
+X=(199,199,12,1,10,14,9,0),\qquad Y=(13,205,456,226,295,267,486,32).
+\]
+With the symmetric masks $q_{ij}$ below, join $(i,x,r)$ and $(j,y,s)$ when $W_f(x+y)=-4$, where
+\[
+f(u)=[q_{ij}](u)+r\cdot h_{ij}(u)+s\cdot h_{ji}(u),\qquad W_f(z)=\sum_{u\in\F_2^4}(-1)^{f(u)+z\cdot u}.
+\]
+{\small\[
+\begin{array}{c|rrrrrrrr}
+ i\backslash j&1&2&3&4&5&6&7&8\\ \hline
+0&848&864&656&656&912&656&192&192\\
+1& &660&912&657&670&198&593&705\\
+2& & &665&927&662&717&562&661\\
+3& & & &925&592&660&973&788\\
+4& & & & &937&791&596&294\\
+5& & & & & &460&228&663\\
+6& & & & & & &917&668\\
+7& & & & & & & &877
+\end{array}
+\]}
+\end{itemize}
+We call this graph A.
+\end{construction}
+
+For every pair $i<j$ and all $r,s$ the quadratic part of $f$ has nonsingular polar form, so $W_f=\pm4$ and the block is $(4-W_f(x+y))/8$, binary of degree $24$. In the characters $\chi_{u,b}(x,r)=(-1)^{u\cdot x+b\cdot r}$ the block from $j$ to $i$ is
+\[
+\tfrac38J-\tfrac18\sum_{u\ne0}(-1)^{[q_{ij}](u)}\,\chi_{u,h_{ij}(u)}\chi_{u,h_{ji}(u)}^{\top},
+\]
+so a coupling keeps the frequency $u$ and changes only the $r$-part of the label. The local eigenvalue is $8=r$ at $u=0$, $-8=s+w$ at $u=4$ and $0=r-w$ otherwise. For fixed $u\ne0$, the map $j\mapsto h_{ij}(u)$ is two-to-one at every site $i$, and the resulting pairs close up into the twelve lines of an affine plane of order $3$ on the sites. So the $36$ characters of frequency $u$ form twelve triangles along these lines, and on each of them the three masks sum to $[u=4]$: the sign product is $-1$ for $u\ne4$ and $+1$ for $u=4$. Nine different planes occur. The $27$ characters with $u=0$, $b\ne0$ are isolated, and Theorem~\ref{thm:triangle} applies with $168+12$ triangles and no squares.
+
+The masks $q_{ij}$ may be changed by masks whose quadratic parts lie in the span of those of $H_{ij}$ and $H_{ji}$, subject to the $180$ triangle equations with zero right side. This gives $2^{69}$ labeled graphs, an affine space in the coupling signs. Site translations stay in it and act with rank $50$, the simultaneous translations of $x$ acting trivially, so there are $2^{19}$ translation classes (computer-assisted). The uniform quotient explains why $\NL_8(24)$ escapes the condition $g\equiv1\pmod3$ of the rook quotient (Section~\ref{sec:open}).
+
 %=====================================================================
 \section{Ten sites on the edges of \texorpdfstring{$K_5$}{K5}: two graphs on \texorpdfstring{$640$}{640} vertices}\label{sec:640}
 
@@ -443,7 +491,7 @@ Both constructions of this section take the ten $2$-subsets of $\{0,\dots,4\}$ a
  e_i&01&12&23&03&02&13&04&14&24&34
 \end{array}
 \]
-with $m=6$ and $w=8$ (Figure~\ref{fig:sites}(g,h)). Two sites are disjoint pairs exactly when they are adjacent in the Petersen graph $P$. The blocks have degree $24$ between intersecting pairs and $16$ between disjoint pairs, so that
+with $m=6$ and $w=8$ (Figure~\ref{fig:sites2}(d,e)). Two sites are disjoint pairs exactly when they are adjacent in the Petersen graph $P$. The blocks have degree $24$ between intersecting pairs and $16$ between disjoint pairs, so that
 \[
 Q=24J-(24-k_0)I-8P,
 \]
@@ -510,6 +558,10 @@ $(576,225,84,90)$ & A & $9$ & $13{,}314{,}528$ & $9$\\
  & B & $1$ & $13{,}315{,}168$ & $9$\\
  & C & $1$ & $13{,}316{,}448$ & $9$\\
  & D & $1$ & $13{,}318{,}752$ & $9$\\
+$(576,200,64,72)$ & A & $16$ & $5{,}654{,}336$ & $8$\\
+ & B & $16$ & $5{,}654{,}336$ & $8$\\
+ & C & $16$ & $5{,}656{,}768$ & $8$\\
+ & D & $16$ & $5{,}653{,}824$ & $8$\\
 $(640,210,66,70)$ & A & $1$ & $7{,}142{,}528$ & $10$\\
  & B & $1$ & $7{,}142{,}144$ & $10$\\
  & C & $1$ & $7{,}143{,}040$ & $10$\\
@@ -524,8 +576,8 @@ $(640,213,72,70)$ & A & $1$ & $9{,}935{,}296$ & $12$\\
 \label{tab:witness}
 \end{table}
 
-The witnesses of each parameter set are distinguished by their numbers of $4$-cliques, except the $(768,182,46,42)$ witnesses A and B. Those are separated by the minimum number of $4$-cliques through an edge ($240$ and $242$). Canonical labelings computed with nauty~\cite{nauty} show that the sampled members counted in Theorem~\ref{thm:main} (witnesses and random members; for $(768,182,46,42)$, $40$ with $d=0$ and $15$ lifted ones) are pairwise non-isomorphic.
-In the three families with top-bit rows, the translation by $h$ at every site is an automorphism of every member with all $d=0$. All $40$ sampled members of $(768,182,46,42)$ with $d=0$ have $|\Aut|=2$, and the other sampled members have trivial automorphism group. In $(672,183,54,48)$, A, C and D have $\Aut=G$ acting by left translation, B has $G\times C_2$, and the random members have trivial or small groups. In both $576$ families graph A has $\Aut\cong C_3\times C_3$, the translations of $\F_3^2$, and the other sampled members are asymmetric. Every automorphism of every witness maps sites onto sites. For the two $640$ families this is a theorem, which also gives the exact number of isomorphism classes.
+The witnesses of each parameter set are distinguished by their numbers of $4$-cliques, except two pairs: the $(768,182,46,42)$ witnesses A and B are separated by the minimum number of $4$-cliques through an edge ($240$ and $242$), and the $(576,200,64,72)$ witnesses A and B by their numbers of $8$-cliques ($632$ and $672$). Canonical labelings computed with nauty~\cite{nauty} show that the sampled members counted in Theorem~\ref{thm:main} (witnesses and random members; for $(768,182,46,42)$, $40$ with $d=0$ and $15$ lifted ones) are pairwise non-isomorphic.
+In the three families with top-bit rows, the translation by $h$ at every site is an automorphism of every member with all $d=0$. All $40$ sampled members of $(768,182,46,42)$ with $d=0$ have $|\Aut|=2$, and the other sampled members have trivial automorphism group. In $(672,183,54,48)$, A, C and D have $\Aut=G$ acting by left translation, B has $G\times C_2$, and the random members have trivial or small groups. In the $\NL_9(24)$ and $\NL_{10}(24)$ families graph A has $\Aut\cong C_3\times C_3$, the translations of $\F_3^2$, and the other sampled members are asymmetric; every sampled member of the $\NL_8(24)$ family has $\Aut\cong C_2^4$, the simultaneous translations of $x$. Every automorphism of every witness maps sites onto sites. For the two $640$ families this is a theorem, which also gives the exact number of isomorphism classes.
 
 \begin{theorem}[computer-assisted]\label{thm:rigid640}
 In each of the two families of Section~\ref{sec:640}, two members are isomorphic if and only if they differ by independent translations of the ten sites. These translations act freely. Hence the families contain exactly $2^{209-60}=2^{149}$ and $9\cdot2^{207-60}=9\cdot2^{147}$ isomorphism classes, and every member has trivial automorphism group.
@@ -644,7 +696,8 @@ $(208,45,8,10)$ & $16$ ($4$) & step 2\\
 $(288,41,4,6)$, $(288,42,6,6)$ & $32$ ($4$) & Proposition~\ref{prop:288}\\
 $(352,36,0,4)$, $(352,39,6,4)$ & $32$ ($4$) & step 2\\
 $(448,162,66,54)$ & $64$ ($8$) & open\\
-$(576,150,30,42)$, $(576,200,64,72)$ & $64$ ($8$) & open\\
+$(576,150,30,42)$ & $64$ ($8$) & open\\
+$\mathbf{(576,200,64,72)}$ & $64$ ($8$) & realized\\
 $(576,175,46,56)$ & $64$ ($8$) & open$^\ast$\\
 $\mathbf{(576,225,84,90)}$, $\mathbf{(576,250,106,110)}$ & $64$ ($8$) & realized\\
 $(640,153,44,34)$ & $64$ / $128$ ($8$) & step 3 / open (steps 1--3)\\
@@ -719,7 +772,7 @@ Let $A$ span $\F_2^k$ with $k\ge7$. Since $|A\cup(A+A)|\le120<2^k-1$, some $t\ne
 \section{Open questions}\label{sec:open}
 
 \begin{enumerate}
-\item Are any of the open parameter sets in Table~\ref{tab:fate} realized by flat blocks, in particular $\NL_g(24)$ for $g=6,7,8$? With sites $\F_3^2$ and block degree depending only on whether two sites share a row or column, as in Construction~\ref{con:250}, the quotient has eigenvalues $g$ and $g-24$ only for $g\equiv1\pmod3$, which singles out $\NL_7(24)$ (local degree $15$, cross degrees $16$ and $24$).
+\item Are any of the open parameter sets in Table~\ref{tab:fate} realized by flat blocks, in particular $\NL_6(24)$ and $\NL_7(24)$? With sites $\F_3^2$, the quotient shapes of Section~\ref{sec:576} have eigenvalues $g$ and $g-24$ only if $g\equiv1\pmod3$ for the rook quotient, $g\equiv0$ or $2$ for the quotient of Construction~\ref{con:225}, and $g\equiv2$ for the uniform quotient. For $\NL_7(24)$ the rook quotient needs local degree $15$ and cross degrees $16$ and $24$; for $\NL_6(24)$ the second shape needs local degree $6$, degree $24$ along one parallel class and $16$ elsewhere.
 \item The proof of Theorem~\ref{thm:triangle} allows larger components whose $\pm w$-signed graphs have exactly two eigenvalues, for instance $K_t$ with all products negative (gap $tw$), or larger signed Hadamard blocks. These and other block types, non-Cayley local graphs, and sites over odd prime fields are not covered by the screen of Section~\ref{sec:reach}.
 \item How many isomorphism classes do the families of Sections~\ref{sec:768-182}--\ref{sec:576} contain? The cubic invariance behind Theorem~\ref{thm:rigid640} holds for every construction with $w=8$, so the same argument may give exact counts.
 \item The Petersen layout of Section~\ref{sec:640} realizes both parameter sets with $v=640$ and $r-s=24$ that are open with squares at site size $64$. Which other quotients built from association schemes on the sites, beyond $\F_3^2$ and $K_5$, carry such constructions?

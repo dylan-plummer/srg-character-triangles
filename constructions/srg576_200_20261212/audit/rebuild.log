@@ -1,0 +1,5 @@
+rebuild == A.g6: True  srg(576,200,64,72): True
+quotient eigenvalues [np.int64(-16), np.int64(-16), np.int64(-16), np.int64(-16), np.int64(-16), np.int64(-16), np.int64(-16), np.int64(-16), np.int64(200)]
+components: {('tri', -1, np.float64(0.0), 'u!=4'): 168, ('tri', 1, np.float64(-8.0), 'u=4'): 12, (1, (np.float64(8.0),), 'u=0'): 27}  bad: 0
+each frequency: 12 site triples covering every site pair once (an affine plane): True  distinct planes: 9  use counts: [1, 1, 1, 1, 1, 1, 3, 3, 3]
+spectrum {np.float64(-16.0): 200, np.float64(8.0): 375, np.float64(200.0): 1}

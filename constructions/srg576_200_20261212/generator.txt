@@ -1,0 +1,6 @@
+Triangle equation rank 175
+Combined rank 291 dimension 69
+srg576_200_A.g6 index 0
+srg576_200_B.g6 index 5726720
+srg576_200_C.g6 index 590295810358705651711
+srg576_200_D.g6 index 42

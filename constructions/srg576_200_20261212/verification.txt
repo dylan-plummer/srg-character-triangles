@@ -1,0 +1,8 @@
+srg576_200_A.g6 0daa55fcfe74d5f94978a9bffcb23a8f22f0b6cfe9ded542395511d2032004bc
+576 degrees 200, 57600 edges with 64 common neighbors, 108000 nonedges with 72 common neighbors, 632 8-cliques
+srg576_200_B.g6 eade1cc834513733610759c4fa538b0bb1389cbba2a47e1b6fe0789d8ef75a5a
+576 degrees 200, 57600 edges with 64 common neighbors, 108000 nonedges with 72 common neighbors, 672 8-cliques
+srg576_200_C.g6 42078aa41cc2304c26db9b326f3a3d47b22cb6a84782f671b3cffcea9c739f95
+576 degrees 200, 57600 edges with 64 common neighbors, 108000 nonedges with 72 common neighbors, 584 8-cliques
+srg576_200_D.g6 43b9c16419f558810f3f4dc2701a6084a5c1da125ae9a5e7dd5b60956bb05de5
+576 degrees 200, 57600 edges with 64 common neighbors, 108000 nonedges with 72 common neighbors, 544 8-cliques

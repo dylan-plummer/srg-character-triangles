@@ -1,0 +1,6 @@
+9 different planes, use counts [1, 1, 1, 1, 1, 1, 3, 3, 3]
+180 triangle equations, rank 175
+All polar checks passed, dimensions [(1, 27), (2, 9)]
+Triangle equation rank 175
+Combined rank 291 dimension 69
+Generators independent, every homogeneous equation passed, all files reproduced

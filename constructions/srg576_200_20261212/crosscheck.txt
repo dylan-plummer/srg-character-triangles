@@ -1,0 +1,4 @@
+srg576_200_A.g6 both matrix identities passed, |Aut| = 16
+srg576_200_B.g6 both matrix identities passed, |Aut| = 16
+srg576_200_C.g6 both matrix identities passed, |Aut| = 16
+srg576_200_D.g6 both matrix identities passed, |Aut| = 16

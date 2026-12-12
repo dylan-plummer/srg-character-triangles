@@ -73,6 +73,15 @@ srg576_225_D.g6 19fbfbae74931ccef322561a10b859be6ca76f0fac28c3cb7bea52c1d113f6c4
   PASS (576,225,84,90) {(0, 90): 100800, (1, 84): 64800}
   K4 total 13318752 minimum through an edge 1172 attained on 6 edges
 PASS pairwise nonisomorphic
+-- srg576_200_20261212
+srg576_200_A.g6 0daa55fcfe74d5f94978a9bffcb23a8f22f0b6cfe9ded542395511d2032004bc
+576 degrees 200, 57600 edges with 64 common neighbors, 108000 nonedges with 72 common neighbors, 632 8-cliques
+srg576_200_B.g6 eade1cc834513733610759c4fa538b0bb1389cbba2a47e1b6fe0789d8ef75a5a
+576 degrees 200, 57600 edges with 64 common neighbors, 108000 nonedges with 72 common neighbors, 672 8-cliques
+srg576_200_C.g6 42078aa41cc2304c26db9b326f3a3d47b22cb6a84782f671b3cffcea9c739f95
+576 degrees 200, 57600 edges with 64 common neighbors, 108000 nonedges with 72 common neighbors, 584 8-cliques
+srg576_200_D.g6 43b9c16419f558810f3f4dc2701a6084a5c1da125ae9a5e7dd5b60956bb05de5
+576 degrees 200, 57600 edges with 64 common neighbors, 108000 nonedges with 72 common neighbors, 544 8-cliques
 -- srg640_210_20261212
 srg640_210_A.g6 7f5fdc1385c9baff201d8eee089ddf76bb521745eb51d6c4dd125c04c8edc850
   PASS (640,210,66,70) {(1, 66): 67200, (0, 70): 137280}
@@ -138,6 +147,11 @@ formulas == A.g6: True  srg(576,225,84,90): True
 block degrees: [24, 24, 24, 32]
 srg576_225_A.g6: srg(576,225,84,90) True; components {(4, 2, (np.float64(-7.0), np.float64(-7.0), np.float64(1.0), np.float64(1.0))): 54, (3, 3, (np.float64(1.0), np.float64(1.0), np.float64(1.0))): 111, (1, 1, (np.float64(9.0),)): 18} bad 0; block degrees [24, 32]; |Aut| 9, sites preserved True
    degree-24 coupling sets (ordered site pairs): {'dim 5, 19 lines': 18, 'dim 5, 15 lines': 18, 'not a flat 15-set class (11 chars)': 18}
+rebuild == A.g6: True  srg(576,200,64,72): True
+quotient eigenvalues [np.int64(-16), np.int64(-16), np.int64(-16), np.int64(-16), np.int64(-16), np.int64(-16), np.int64(-16), np.int64(-16), np.int64(200)]
+components: {('tri', -1, np.float64(0.0), 'u!=4'): 168, ('tri', 1, np.float64(-8.0), 'u=4'): 12, (1, (np.float64(8.0),), 'u=0'): 27}  bad: 0
+each frequency: 12 site triples covering every site pair once (an affine plane): True  distinct planes: 9  use counts: [1, 1, 1, 1, 1, 1, 3, 3, 3]
+spectrum {np.float64(-16.0): 200, np.float64(8.0): 375, np.float64(200.0): 1}
 rebuild == A.g6: True  srg(640,210,66,70): True
 quotient eigenvalues [np.int64(-14), np.int64(-14), np.int64(-14), np.int64(-14), np.int64(-14), np.int64(10), np.int64(10), np.int64(10), np.int64(10), np.int64(210)]
 components: {('tri', -1, np.float64(2.0)): 96, (4, 2, (np.float64(-6.0), np.float64(-6.0), np.float64(2.0), np.float64(2.0))): 81, ('tri', 1, np.float64(-6.0)): 6}  bad: 0

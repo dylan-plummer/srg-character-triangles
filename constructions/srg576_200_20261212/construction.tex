@@ -1,0 +1,167 @@
+\documentclass[11pt]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,microtype}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\F}{\mathbb F}
+\newcommand{\srg}{\operatorname{srg}}
+\newcommand{\bits}{\F_2}
+\begin{document}
+\begin{center}
+{\Large\bfseries Nine affine planes for an $\srg(576,200,64,72)$}\\[5pt]
+Construction and finite certificate \quad 12 December 2026
+\end{center}
+
+\textbf{Result.} There exists a strongly regular graph with parameters
+$(576,200,64,72)$, of negative Latin square type $\mathrm{NL}_8(24)$.
+The construction below gives $2^{69}$ distinct labelled graphs and at least
+four isomorphism classes. The
+\href{https://aeb.win.tue.nl/graphs/srg/srgtab551-600.html}{table of Brouwer}
+lists the row with a question mark.
+
+\section*{The construction}
+Take vertices $(i,x,r)$ in $\F_3^2\times\bits^4\times\bits^2$.
+Write $i=i_0+3i_1$ and perform site arithmetic in $\F_3^2$.
+Represent binary vectors by integers with the first coordinate in the least
+significant bit. We use $\oplus$ for binary addition.
+Within each site, join precisely the pairs with equal $r$ and
+distinct third bits of $x$. Each site therefore contains four disjoint
+copies of $K_{8,8}$.
+
+For $u=(a,b,c,d)$ in $\bits^4$ put
+\[
+ m(u)=(a,b,c,d,ab,ac,ad,bc,bd,cd),\qquad [h](u)=h\cdot m(u).
+\]
+Here $h$ encodes ten coefficients, again least significant first.
+Use the two lists indexed by the nonzero site differences $1,\ldots,8$
+\[
+ X=(199,199,12,1,10,14,9,0),\qquad
+ Y=(13,205,456,226,295,267,486,32).
+\]
+For $i\ne j$ put $e=j-i$ and define
+\[
+ H_{ij}=(X_e,Y_e\oplus 192\,{\bf1}_{i_1=2}),\qquad
+ h_{ij}(u)=\big([H_{ij,1}](u),[H_{ij,2}](u)\big).
+\]
+The symmetric array $q$ is given by its upper triangle.
+\[
+\begin{array}{c|rrrrrrrr}
+ i\backslash j&1&2&3&4&5&6&7&8\\ \hline
+0&848&864&656&656&912&656&192&192\\
+1& &660&912&657&670&198&593&705\\
+2& & &665&927&662&717&562&661\\
+3& & & &925&592&660&973&788\\
+4& & & & &937&791&596&294\\
+5& & & & & &460&228&663\\
+6& & & & & & &917&668\\
+7& & & & & & & &877
+\end{array}
+\]
+For vertices $(i,x,r),(j,y,s)$ at different sites set
+\[
+ f(u)=[q_{ij}](u)+r\cdot h_{ij}(u)+s\cdot h_{ji}(u),\qquad
+ W_f(z)=\sum_{u\in\bits^4}(-1)^{f(u)+z\cdot u}.
+\]
+Join these vertices if $W_f(x+y)=-4$. This is the entire rule for graph A.
+The array, lists and formula suffice to reproduce it without a search.
+
+\newpage
+\section*{Two finite checks}
+For a coefficient mask $p$ let $\bar p$ be its last six coefficients.
+The alternating polar matrix of $[p]$ has upper triangle $\bar p$. Its
+determinant over $\bits$ equals
+$P(\bar p)=p_4p_9+p_5p_8+p_6p_7$, indexing from zero.
+For $i<j$ let $L_{ij}$ be the span of the four projected masks
+from $H_{ij},H_{ji}$. The table satisfies
+\[
+ P(\bar q_{ij}+v)=1\qquad(v\in L_{ij}). \tag{1}
+\]
+There are 27 spaces of dimension one and nine of dimension two.
+Consequently $W_f(z)^2=16$ for every $z$.
+Indeed, in the square of the Walsh sum, group the pairs of summands
+by the difference $w$ of their arguments. For nonzero $w$ the polar form
+gives a nonconstant linear character whose sum vanishes.
+
+For each nonzero $u$, the eight neighbors $j$ of each site $i$ fall into
+four pairs according to $h_{ij}(u)$. A pair $j,k$ at $i$ also gives the
+pairs $i,k$ at $j$ and $i,j$ at $k$. Thus the edges of $K_9$ split into
+twelve triangles, the lines of an affine plane of order three. On each
+of them the table satisfies
+\[
+ [q_{ij}\oplus q_{jk}\oplus q_{ki}](u)={\bf1}_{u=4}. \tag{2}
+\]
+Among the fifteen planes, nine are distinct. Six occur once each, and
+three occur three times each. Here is pseudocode for both finite checks.
+\begin{verbatim}
+for i < j:
+    for r,s in {0,1,2,3} x {0,1,2,3}:
+        p = q[i,j]
+        for (t,H) in [(r,H[i,j]), (s,H[j,i])]:
+            if t & 1: p = p XOR H[1]
+            if t & 2: p = p XOR H[2]
+        assert P(p >> 4) == 1
+for u in 1,...,15:
+    for i in 0,...,8:
+        for b in 0,...,3:
+            R = [j for j != i if h[i,j](u) == b]
+            assert length(R) == 2
+            j,k = R
+            partner[i,j] = k
+            partner[i,k] = j
+    for i < j:
+        k = partner[i,j]
+        assert k == partner[j,i]
+        assert [q[i,j] XOR q[j,k] XOR q[k,i]](u) == (u == 4)
+\end{verbatim}
+The file \texttt{audit.py} checks these identities by computing the
+spaces in (1) and recovering the triangles in (2).
+
+\newpage
+\section*{Proof of strong regularity}
+By (1) the adjacency entry across sites is $(4-W_f(x+y))/8$.
+On a site use the orthogonal basis of characters
+$\chi_{u,b}(x,r)=(-1)^{u\cdot x+b\cdot r}$.
+Since $f(0)=0$, the block from $j$ to $i$ is
+\[
+ \frac38 J_{64}-\frac18\sum_{u\ne0}
+ (-1)^{[q_{ij}](u)}
+ \chi_{u,h_{ij}(u)}\,\chi_{u,h_{ji}(u)}^{\mathsf T}.
+\]
+Each character has squared norm 64. Each block therefore has row
+sum 24, and the nonconstant couplings have magnitude 8.
+On site constants the quotient is $24J_9-16I_9$, giving degree 200
+and eight eigenvalues $-16$.
+
+Within a site the character eigenvalue is $8$ at $u=0$, $-8$ at $u=4$
+and zero otherwise. The 27 characters with $u=0$ and $b\ne0$
+are uncoupled. For each $u\ne0$, (2) divides the 36 remaining characters
+at that frequency into twelve signed triangles. When $u\ne4$ the product
+of edge signs is negative, so changing basis signs gives $-8(J_3-I_3)$.
+At $u=4$ the product is positive and we obtain $-8I_3+8(J_3-I_3)$.
+The former has spectrum $8,8,-16$ and the latter $8,-16,-16$.
+Thus the full spectrum is $200^1,8^{375},(-16)^{200}$. In particular
+\[
+ (A-8I)(A+16I)=\frac{(200-8)(200+16)}{576}J=72J.
+\]
+This proves the claimed parameters. Complementing gives $(576,375,246,240)$.
+
+\section*{Freedom in the signs}
+Change the 36 masks $q_{ij}$ by masks $p_{ij}$. Require
+$\bar p_{ij}\in L_{ij}$ and impose (2) on the changes with zero right side.
+The first condition permutes the elements tested in (1). The second
+preserves all sign products. The 180 triangle equations have binary rank
+175 in 360 unknowns. Appending the rows for
+$\bar p_{ij}\perp L_{ij}^{\perp}$ raises the rank to 291, as checked
+in \texttt{audit.py}. The resulting space has dimension 69.
+Different choices give different labelled graphs, since the displayed
+block expansion recovers every sign and the ten squarefree monomials
+are linearly independent as functions on $\bits^4$.
+
+The exported graphs A, B, C and D contain 632, 672, 584 and 544
+cliques of size eight respectively, proving pairwise nonisomorphism. Each admits
+the sixteen simultaneous translations of $x$. Computation with
+Bliss gives full automorphism order 16 for each, so these four graphs
+are not vertex-transitive. The number of isomorphism classes in the
+whole family is unknown.
+\end{document}
